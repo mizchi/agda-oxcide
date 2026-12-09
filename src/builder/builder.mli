@@ -1,0 +1,10 @@
+(** A reusable, single-owner byte builder. Published strings never alias it. *)
+type t
+
+val create : initial_capacity:int -> limit:int -> t
+val length : t -> int [@@zero_alloc]
+val capacity : t -> int [@@zero_alloc]
+val clear : t -> unit [@@zero_alloc]
+val append_slice : t -> string -> start:int -> length:int -> unit
+val append : t -> string -> unit
+val contents : t -> string

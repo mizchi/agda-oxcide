@@ -7,3 +7,23 @@
  (name tree_test)
  (modules tree_test)
  (libraries agx_core))
+
+(test
+ (name bump_test)
+ (modules bump_test)
+ (libraries agx_core))
+
+(test
+ (name builder_test)
+ (modules builder_test)
+ (libraries agx_core))
+
+(test
+ (name interner_test)
+ (modules interner_test)
+ (libraries agx_core))
+
+(test
+ (name allocation_test)
+ (modules allocation_test)
+ (libraries agx_core))
