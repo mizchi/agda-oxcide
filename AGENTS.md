@@ -1,7 +1,9 @@
 # Working agreements
 
 - Write source, documentation, diagnostics, tests, and commit messages in English.
-- Start feature work on a branch and open one pull request per feature.
+- Work directly on `main` with small commits and frequent pushes until the
+  project owner changes this policy. Existing contributor pull requests can be
+  reviewed and merged without changing that delivery policy.
 - Make small commits using Conventional Commits. Never prefix titles with `[codex]`.
 - Record decisions, rationale, evidence, and open questions in `docs/logs/`.
 - Use lowercase `snake_case` for authored filenames, except standard names such
@@ -15,6 +17,10 @@
   Prefer small functions over long monolithic test blocks. Preserve exhaustive
   boundary coverage when improving readability.
 - Treat performance as a design constraint. Measure before claiming an improvement.
+- Own performance-critical data structures and algorithms in this repository.
+  Bound externally driven work, retained memory, collision chains, recursion,
+  queues, and output. Treat resource exhaustion and cancellation as distinct from
+  semantic errors; never cache an incomplete check as successful.
 - Keep OxCaml code free of third-party OCaml/opam dependencies. The bundled
   standard library and runtime are allowed. Keep the Rust Cranelift bridge and
   developer-only executables distinct from the production runtime dependency graph.

@@ -20,8 +20,9 @@ CI uses the same `just` recipes and caches the toolchains by runner architecture
 and configuration. A cache hit still runs `just setup`, `just check`, and
 `just oracle`. The Testbox workflow uses the same setup and build recipes.
 
-Follow the setup with one branch and pull request per feature so each change can
-be reviewed and verified on its own.
+Follow the project owner's current delivery policy. The contributor proposal
+included one branch and pull request per feature; the owner has explicitly
+authorized continued small commits and direct pushes to main in this session.
 
 On Apple Silicon, the first `just setup` built the local switch and the second
 found all three pinned packages installed. `just check` passed, including native
