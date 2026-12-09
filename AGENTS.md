@@ -11,8 +11,12 @@
   `source.ml`, `source.mli`, `source.agda`, and `source_test.ml`.
 - Keep Agda specifications and proofs beside the implementation they describe.
   Do not create a root-level proof directory.
-- Keep shared libraries under `lib/` as explicit workspace packages. Colocate
-  unit tests with their library; reserve `tests/` for cross-library tests and fixtures.
+- Keep language-independent libraries under `lib/`. Put lexing, parsing, and
+  lossless surface views under `syntax/`; put resolution, elaboration, the
+  checking kernel, and semantic queries under `semantics/`. Services for checking,
+  proving, formatting, linting, and language-server features share these layers.
+  Product entrypoints belong in `apps/`; `tools/` is developer orchestration only.
+  Colocate unit tests with implementations; reserve `tests/` for integration and fixtures.
 - Express tests as named behavioral cases with clear expected and actual values.
   Prefer small functions over long monolithic test blocks. Preserve exhaustive
   boundary coverage when improving readability.

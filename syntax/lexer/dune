@@ -1,6 +1,6 @@
 (library
  (name lexer)
- (public_name agx-lexer)
+ (public_name agx-syntax.lexer)
  (modules lexer)
  (libraries agx-source agx-tree agx-utf8)
  (ocamlopt_flags
@@ -9,7 +9,7 @@
 (test
  (name lexer_test)
  (modules lexer_test)
- (libraries agx-lexer agx-test-support))
+ (libraries agx-syntax.lexer agx-test-support))
 
 (install
  (section lib)

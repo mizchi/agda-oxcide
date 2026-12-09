@@ -12,7 +12,6 @@ specifications beside implementation sources and retain the project's MIT notice
 | `byte_scan` | Scalar and SWAR byte search | None |
 | `incremental` | Typed dependency queries and result backdating | None |
 | `interner` | Owner-scoped canonical spellings | `source` |
-| `lexer` | Lossless token arrays, source positions, and lexical diagnostics | `source`, `tree`, `utf8` |
 | `source` | Immutable source snapshots and byte ranges | None |
 | `test_support` | Named cases and assertions for unit tests | None; test-only package |
 | `tree` | Lossless green/red storage and structural queries | `source` |
