@@ -58,14 +58,27 @@ jobs:
           primary-key: nix-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('flake.nix', 'flake.lock') }}
           save: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           gc-max-store-size-linux: 5G
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        id: opam-cache
+        with:
+          path: |
+            ~/.opam
+            _opam
+          key: opam-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('justfile', 'flake.nix', 'flake.lock') }}
       - name: Build and retain the pinned developer environment
-        run: |
-          mkdir -p .tools
-          nix develop --profile .tools/ci-profile --command true
-      - name: Check original modules, specifications, and native tests
-        run: nix develop --command tools/check.sh all
+        shell: bash
+        run: nix develop --command just setup 2>&1 | tee .tools/check_logs/toolchain.txt
+      - name: Check build, formatting, fixtures, specifications, and native tests
+        run: nix develop --command just check
       - name: Establish the upstream oracle smoke baseline
-        run: nix develop --command tools/check.sh oracle
+        run: nix develop --command just oracle
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.opam-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.opam
+            _opam
+          key: ${{ steps.opam-cache.outputs.cache-primary-key }}
       - name: Retain verification and oracle evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

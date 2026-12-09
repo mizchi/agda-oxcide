@@ -200,7 +200,7 @@ let check_proofs agda =
 
 let check_native () =
   if not (contains (run [ "ocamlopt"; "-help" ]) "-extension-universe") then
-    fail "native checks require OxCaml; use nix develop";
+    fail "native checks require OxCaml. Run just setup and just test.";
   Printf.printf "OxCaml %s%!" (run [ "ocamlopt"; "-version" ]);
   print_string (run [ "dune"; "build"; "@all" ]);
   print_string (run [ "dune"; "runtest"; "--force" ]);

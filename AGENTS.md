@@ -1,7 +1,7 @@
 # Working agreements
 
 - Write source, documentation, diagnostics, tests, and commit messages in English.
-- Work directly on `main` until the project owner changes this policy.
+- Start feature work on a branch and open one pull request per feature.
 - Make small commits using Conventional Commits. Never prefix titles with `[codex]`.
 - Record decisions, rationale, evidence, and open questions in `docs/logs/`.
 - Use lowercase `snake_case` for authored filenames, except standard names such
