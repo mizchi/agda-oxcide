@@ -4,7 +4,8 @@ Date: 2026-12-09
 
 ## Decisions
 
-- Use `agox` as the CLI name and OxCaml as the implementation language.
+- Use `agx` as the CLI name and OxCaml as the implementation language. The owner
+  changed the original name from `agox` to `agx` before implementation began.
 - Work directly on `main` with small Conventional Commits. Write everything in
   English and retain decisions in this directory.
 - Share immutable source snapshots, lossless red/green syntax, and checked HIR

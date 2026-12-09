@@ -1,4 +1,4 @@
-# agox
+# agx
 
 An OxCaml implementation of an integrated Agda toolchain, designed around shared
 in-memory infrastructure, explicit resource ownership, and independently checked
@@ -13,6 +13,6 @@ established. See [the roadmap](docs/roadmap.md) for acceptance criteria and
 
 `nix develop` supplies a pinned OxCaml compiler, Dune, Agda, and Python without
 modifying the user's global toolchain. These are developer dependencies;
-distributed `agox` executables must not require opam, Dune, Nix, Rust, or Agda.
+distributed `agx` executables must not require opam, Dune, Nix, Rust, or Agda.
 
 All source and project documentation is written in English.

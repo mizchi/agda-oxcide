@@ -86,6 +86,6 @@ cross-language comparisons provide additional evidence, not a replacement for
 refinement. Foreign code, the compiler, OS I/O, and hardware remain explicit trust
 boundaries until covered by an appropriate argument.
 
-Phase 2 checks the repository's Agda specifications using agox and independently
+Phase 2 checks the repository's Agda specifications using agx and independently
 compares results with pinned upstream Agda. Circular self-acceptance is not evidence
 of soundness.
