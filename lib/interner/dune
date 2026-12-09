@@ -1,0 +1,19 @@
+(library
+ (name interner)
+ (public_name agx-interner)
+ (modules interner)
+ (libraries agx-source)
+ (ocamlopt_flags (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name interner_test)
+ (modules interner_test)
+ (libraries interner))
+
+(install
+ (section lib)
+ (files interner.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))

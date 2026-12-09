@@ -1,0 +1,18 @@
+(library
+ (name builder)
+ (public_name agx-builder)
+ (modules builder)
+ (ocamlopt_flags (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name builder_test)
+ (modules builder_test)
+ (libraries builder))
+
+(install
+ (section lib)
+ (files builder.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))

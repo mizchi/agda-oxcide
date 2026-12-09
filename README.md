@@ -54,6 +54,14 @@ checks; it does not rerun the external compiler's full suite on every source edi
 
 All source and project documentation is written in English.
 
+## Workspace
+
+Shared infrastructure lives in [`lib/`](lib/README.md) as separate Dune packages.
+Each library keeps its implementation, interface, Agda specification, and unit
+tests together. [`tests/`](tests/_fixtures/README.md) contains cross-library tests
+and the pinned compatibility corpus; `tools/` contains developer orchestration.
+The root `dune-workspace` connects the packages and their declared dependencies.
+
 ## License
 
 Original agx code is [MIT licensed](LICENSE). External fixtures and dependencies

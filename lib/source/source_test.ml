@@ -1,5 +1,3 @@
-open Agx_core
-
 let require condition message = if not condition then failwith message
 
 let reference_replace source start removed inserted =

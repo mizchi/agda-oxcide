@@ -1,5 +1,3 @@
-open Agx_core
-
 let iterations = 100000
 
 (* Keep the calls observable while measuring the callee instead of a constant

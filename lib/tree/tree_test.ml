@@ -1,5 +1,3 @@
-open Agx_core
-
 let require condition message = if not condition then failwith message
 let unwrap = function Some value -> value | None -> failwith "missing view"
 let rejects action = try action (); false with Invalid_argument _ -> true
