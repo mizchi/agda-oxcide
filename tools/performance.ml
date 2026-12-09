@@ -1,6 +1,17 @@
-type workload = { name : string; run : int -> int; results : int array }
+type document_work = {
+  statistics : unit -> Workspace.statistics;
+  expect_reuse : bool;
+}
+
+type workload = {
+  name : string;
+  run : int -> int;
+  results : int array;
+  document_work : document_work option;
+}
 
 let variants = 4
+let workload name run results = { name; run; results; document_work = None }
 
 let[@inline always] repeat operation inputs iterations =
   let checksum = ref 0 in
@@ -33,8 +44,8 @@ let scans (scenario, position) =
       results
   in
   [
-    { name = "scan_scalar_" ^ scenario; run = scan_scalar inputs; results };
-    { name = "scan_swar_" ^ scenario; run = scan_swar inputs; results };
+    workload ("scan_scalar_" ^ scenario) (scan_scalar inputs) results;
+    workload ("scan_swar_" ^ scenario) (scan_swar inputs) results;
   ]
 
 type source_input = { source : Source.t; start : int; expected : string }
@@ -75,14 +86,18 @@ let sources () =
       results
   in
   [
-    { name = "source_equal"; run = source_equal inputs; results };
-    { name = "source_copy"; run = source_copy inputs; results };
+    workload "source_equal" (source_equal inputs) results;
+    workload "source_copy" (source_copy inputs) results;
   ]
 
 let checked = function
-  | Ok result -> Check.declarations result
+  | Ok result -> result
   | Error (diagnostic : Check.diagnostic) ->
-      failwith ("checking benchmark: " ^ diagnostic.message)
+      failwith
+        (Printf.sprintf "fixture at %d:%d: %s" diagnostic.line diagnostic.column
+           diagnostic.message)
+
+let checked_declarations result = Check.declarations (checked result)
 
 let checking_sources level =
   Array.init variants (fun variant ->
@@ -136,39 +151,31 @@ let checking () =
     Workspace.change input.workspace input.document
       ~version:(Workspace.version input.document + 1)
       source;
-    checked (Workspace.check input.document)
+    checked_declarations (Workspace.check input.document)
   in
   [
-    {
-      name = "check_fresh";
+    workload "check_fresh"
+      (repeat (fun source -> checked_declarations (Check.run source)) originals)
       results;
-      run = repeat (fun source -> checked (Check.run source)) originals;
-    };
-    {
-      name = "check_cached";
+    workload "check_cached"
+      (repeat
+         (fun input -> checked_declarations (Workspace.check input.document))
+         cached)
       results;
-      run =
-        repeat (fun input -> checked (Workspace.check input.document)) cached;
-    };
-    {
-      name = "check_noop_update";
+    workload "check_noop_update"
+      (repeat (fun input -> update input input.identical) noop)
       results;
-      run = repeat (fun input -> update input input.identical) noop;
-    };
-    {
-      name = "check_changed";
+    workload "check_changed"
+      (repeat
+         (fun input ->
+           let source =
+             if Workspace.version input.document land 1 = 1 then
+               input.alternative
+             else input.original
+           in
+           update input source)
+         changed)
       results;
-      run =
-        repeat
-          (fun input ->
-            let source =
-              if Workspace.version input.document land 1 = 1 then
-                input.alternative
-              else input.original
-            in
-            update input source)
-          changed;
-    };
   ]
 
 let workloads () =
@@ -179,6 +186,109 @@ let workloads () =
       ("miss", fun _ -> scan_size);
     ]
   @ sources () @ checking ()
+
+let fixture_declarations = 128
+
+let agda_fixture ~edited =
+  let output = Buffer.create 8192 in
+  Buffer.add_string output
+    "{-# OPTIONS --safe --without-K #-}\n\n\
+     module dependent128 where\n\n\
+     -- A chain of dependent identities α → α\n\n";
+  for index = 0 to fixture_declarations - 1 do
+    Printf.bprintf output "id%03d : (A : Set) → A → A\n" index;
+    if index = 0 then Printf.bprintf output "id%03d A value = value\n\n" index
+    else
+      let predecessor =
+        if edited && index = fixture_declarations - 1 then 0 else index - 1
+      in
+      Printf.bprintf output "id%03d A value = id%03d A value\n\n" index
+        predecessor
+  done;
+  Buffer.contents output
+
+let scan source =
+  let tokens = checked (Check.scan source) in
+  if Lexer.has_errors tokens then failwith "fixture has lexical errors";
+  tokens
+
+let sum_operations operation iterations =
+  let checksum = ref 0 in
+  for index = 0 to iterations - 1 do
+    checksum := !checksum + operation index
+  done;
+  !checksum
+
+type document_change = Warm | Noop | Edit
+
+let workspace_workload name change source edited =
+  let workspace = Workspace.create () in
+  let document =
+    Workspace.open_document workspace ~uri:"file:///dependent128.agda"
+      ~version:0 source
+  in
+  ignore (checked (Workspace.check document));
+  let same_bytes =
+    Source.text source |> Bytes.of_string |> Bytes.to_string |> Source.of_string
+  in
+  let run iterations =
+    let start = Workspace.version document in
+    let check index =
+      let version = start + index + 1 in
+      let requested =
+        match change with
+        | Warm -> source
+        | Noop -> same_bytes
+        | Edit -> if version land 1 = 1 then edited else source
+      in
+      (match change with
+      | Warm -> ()
+      | Noop | Edit -> Workspace.change workspace document ~version requested);
+      let result = checked (Workspace.check document) in
+      (match change with
+      | Warm | Noop -> ()
+      | Edit ->
+          let current = Check.syntax result |> Surface.tokens |> Lexer.source in
+          if current != requested then
+            failwith (name ^ ": checked a stale document revision"));
+      Check.declarations result
+    in
+    sum_operations check iterations
+  in
+  {
+    name;
+    run;
+    results = Array.make variants fixture_declarations;
+    document_work =
+      Some
+        {
+          statistics = (fun () -> Workspace.statistics document);
+          expect_reuse = change <> Edit;
+        };
+  }
+
+let agda_workloads () =
+  let source = Source.of_string (agda_fixture ~edited:false) in
+  let edited = Source.of_string (agda_fixture ~edited:true) in
+  let tokens = scan source in
+  let surface = checked (Check.parse tokens) in
+  let stage name count operation =
+    workload name
+      (sum_operations (fun _ -> operation ()))
+      (Array.make variants count)
+  in
+  [
+    stage "agda_lex" (Lexer.count tokens) (fun () -> Lexer.count (scan source));
+    stage "agda_parse" fixture_declarations (fun () ->
+        List.length (Surface.declarations (checked (Check.parse tokens))));
+    stage "agda_typing" fixture_declarations (fun () ->
+        Check.declarations (checked (Check.from_surface surface)));
+    stage "agda_check" fixture_declarations (fun () ->
+        Check.declarations (checked (Check.run source)));
+    workspace_workload "agda_warm" Warm source edited;
+    workspace_workload "agda_noop" Noop source edited;
+    workspace_workload "agda_edit" Edit source edited;
+  ]
 
 let check_checksum workload iterations actual =
   let cycle = Array.fold_left ( + ) 0 workload.results in
@@ -194,7 +304,21 @@ let check_checksum workload iterations actual =
 let now_ns () =
   Runtime_events.Timestamp.get_current () |> Runtime_events.Timestamp.to_int64
 
-let measure iterations sample workload =
+let read_work workload run =
+  match workload.document_work with
+  | None -> (run (), None)
+  | Some work ->
+      let before = work.statistics () in
+      let result = run () in
+      let after = work.statistics () in
+      let scans = after.scans - before.scans in
+      let parses = after.parses - before.parses in
+      let checks = after.checks - before.checks in
+      if work.expect_reuse && (scans <> 0 || parses <> 0 || checks <> 0) then
+        failwith (workload.name ^ ": recomputed an unchanged document");
+      (result, Some (scans, parses, checks))
+
+let timed iterations workload () =
   let cpu_start = Sys.time () in
   let wall_start = now_ns () in
   let before = Gc.allocated_bytes () in
@@ -202,23 +326,36 @@ let measure iterations sample workload =
   let allocated = Gc.allocated_bytes () -. before in
   let wall_ns = Int64.sub (now_ns ()) wall_start in
   let cpu_ns = (Sys.time () -. cpu_start) *. 1e9 in
-  check_checksum workload iterations checksum;
-  Printf.printf "%s,%d,%d,%Ld,%.0f,%.0f,%.6f,%d\n%!" workload.name sample
-    iterations wall_ns cpu_ns allocated
-    (allocated /. float_of_int iterations)
-    checksum
+  (checksum, wall_ns, cpu_ns, allocated)
 
-let benchmark ~iterations ~warmup ~runs selected =
+let measure ~report_work iterations sample workload =
+  let (checksum, wall_ns, cpu_ns, allocated), counters =
+    read_work workload (timed iterations workload)
+  in
+  check_checksum workload iterations checksum;
+  Printf.printf "%s,%d,%d,%Ld,%.0f,%.0f,%.6f,%d" workload.name sample iterations
+    wall_ns cpu_ns allocated
+    (allocated /. float_of_int iterations)
+    checksum;
+  (if report_work then
+     match counters with
+     | None -> print_string ",,,"
+     | Some (scans, parses, checks) ->
+         Printf.printf ",%d,%d,%d" scans parses checks);
+  print_newline ()
+
+let benchmark ~report_work ~iterations ~warmup ~runs selected =
   List.iter
     (fun workload ->
       for _ = 1 to warmup do
         check_checksum workload iterations (workload.run iterations)
       done)
     selected;
-  print_endline
-    "workload,sample,iterations,wall_ns,cpu_ns,allocated_bytes,bytes_per_op,checksum";
+  Printf.printf
+    "workload,sample,iterations,wall_ns,cpu_ns,allocated_bytes,bytes_per_op,checksum%s\n"
+    (if report_work then ",scans,parses,checks" else "");
   for sample = 1 to runs do
-    List.iter (measure iterations sample) selected
+    List.iter (measure ~report_work iterations sample) selected
   done
 
 type heap = Minor | Major
@@ -281,18 +418,19 @@ let profile ~iterations ~sampling_rate workload =
         (if frames = "" then "  <no debug frames>\n" else frames))
     stacks
 
-let usage = "Usage: performance <list|bench|profile> [WORKLOAD] [OPTIONS]"
+let usage =
+  "Usage: performance <list|fixture|bench|bench-agda|profile> [WORKLOAD] \
+   [OPTIONS]"
 
-let positive label target value =
+let positive label value =
   if value <= 0 then raise (Arg.Bad (label ^ " must be positive"));
-  target := value
+  value
 
-type mode = Benchmark | Profile
+type suite = Small | Agda
+type mode = Benchmark of suite | Profile
 
 let parse_and_run mode =
-  let iterations =
-    ref (match mode with Benchmark -> 20_000 | Profile -> 100_000)
-  in
+  let iterations = ref None in
   let warmup = ref 2 in
   let runs = ref 7 in
   let sampling_rate = ref 0.01 in
@@ -303,14 +441,14 @@ let parse_and_run mode =
   in
   let options =
     ( "--iterations",
-      Arg.Int (positive "iterations" iterations),
+      Arg.Int (fun value -> iterations := Some (positive "iterations" value)),
       " Operations per batch" )
     ::
     (match mode with
-    | Benchmark ->
+    | Benchmark _ ->
         [
           ( "--runs",
-            Arg.Int (positive "runs" runs),
+            Arg.Int (fun value -> runs := positive "runs" value),
             " Number of measured batches" );
           ( "--warmup",
             Arg.Int
@@ -332,18 +470,24 @@ let parse_and_run mode =
   in
   let argv = Array.sub Sys.argv 1 (Array.length Sys.argv - 1) in
   Arg.parse_argv ~current:(ref 0) argv options select usage;
-  let all = workloads () in
-  let find name =
+  let find all name =
     match List.find_opt (fun workload -> workload.name = name) all with
     | Some workload -> workload
     | None -> raise (Arg.Bad ("unknown workload: " ^ name))
   in
   match mode with
-  | Benchmark ->
-      let selected =
-        match !name with None -> all | Some name -> [ find name ]
+  | Benchmark suite ->
+      let all, default =
+        match suite with
+        | Small -> (workloads (), 20_000)
+        | Agda -> (agda_workloads (), 64)
       in
-      benchmark ~iterations:!iterations ~warmup:!warmup ~runs:!runs selected
+      let selected =
+        match !name with None -> all | Some name -> [ find all name ]
+      in
+      let iterations = Option.value !iterations ~default in
+      benchmark ~report_work:(suite = Agda) ~iterations ~warmup:!warmup
+        ~runs:!runs selected
   | Profile ->
       let name =
         match !name with
@@ -351,15 +495,25 @@ let parse_and_run mode =
         | None ->
             raise (Arg.Bad "profile requires a workload from performance list")
       in
-      profile ~iterations:!iterations ~sampling_rate:!sampling_rate (find name)
+      let all, default =
+        if String.starts_with ~prefix:"agda_" name then (agda_workloads (), 64)
+        else (workloads (), 100_000)
+      in
+      let iterations = Option.value !iterations ~default in
+      profile ~iterations ~sampling_rate:!sampling_rate (find all name)
 
 let () =
   try
     match Array.to_list Sys.argv with
     | [ _; "--help" ] -> print_endline usage
     | [ _; "list" ] ->
-        List.iter (fun workload -> print_endline workload.name) (workloads ())
-    | _ :: "bench" :: _ -> parse_and_run Benchmark
+        List.iter
+          (fun workload -> print_endline workload.name)
+          (workloads () @ agda_workloads ())
+    | [ _; "fixture" ] -> print_string (agda_fixture ~edited:false)
+    | [ _; "fixture"; "edited" ] -> print_string (agda_fixture ~edited:true)
+    | _ :: "bench" :: _ -> parse_and_run (Benchmark Small)
+    | _ :: "bench-agda" :: _ -> parse_and_run (Benchmark Agda)
     | _ :: "profile" :: _ -> parse_and_run Profile
     | _ -> raise (Arg.Bad usage)
   with

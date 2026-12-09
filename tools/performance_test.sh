@@ -24,6 +24,19 @@ printf '%s\n' "$bench" | awk -F, '
 partial=$("$performance" bench scan_scalar_early --iterations 5 --warmup 0 --runs 1)
 printf '%s\n' "$partial" | grep -Eq '^scan_scalar_early,1,5,.*,[0-9]+\.[0-9]+,11$'
 
+agda=$("$performance" bench-agda --iterations 3 --warmup 0 --runs 2)
+printf '%s\n' "$agda" | awk -F, '
+  BEGIN { split("agda_lex agda_parse agda_typing agda_check agda_warm agda_noop agda_edit", names, " ") }
+  NR == 1 { if ($9 != "scans" || $10 != "parses" || $11 != "checks") exit 1; next }
+  $3 != 3 || $4 <= 0 || $5 < 0 || $6 < 0 { exit 1 }
+  $1 == "agda_lex" && $8 <= 384 { exit 1 }
+  $1 != "agda_lex" && $8 != 384 { exit 1 }
+  /^agda_(warm|noop),/ && ($9 != "0" || $10 != "0" || $11 != "0") { exit 1 }
+  $1 == "agda_edit" && ($9 !~ /^[0-9]+$/ || $10 !~ /^[0-9]+$/ || $11 != "3") { exit 1 }
+  { counts[$1]++ }
+  END { if (length(counts) != 7) exit 1; for (i in names) if (counts[names[i]] != 2) exit 1 }
+'
+
 profile=$("$performance" profile source_copy --iterations 64 --sampling-rate 1)
 printf '%s\n' "$profile" | grep -Eq '^profile: workload=source_copy iterations=64 sampling_rate=1 checksum=32 word_samples=[1-9][0-9]*$'
 printf '%s\n' "$profile" | grep -Eq 'source\.ml|copy_slice'
@@ -39,6 +52,7 @@ expect_usage_error() {
 
 expect_usage_error bench missing_workload
 expect_usage_error bench --iterations 0
+expect_usage_error bench-agda scan_scalar_early
 expect_usage_error profile
 expect_usage_error profile source_copy --sampling-rate nan
 echo "performance: checksums, allocation counters, sampled stacks, and CLI validation passed"

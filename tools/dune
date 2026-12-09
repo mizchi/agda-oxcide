@@ -10,6 +10,8 @@
  (libraries
   agx-byte-scan
   agx-source
+  agx-syntax.lexer
+  agx-syntax.surface
   agx-services.check
   agx-services.workspace
   runtime_events)

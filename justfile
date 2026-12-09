@@ -47,6 +47,17 @@ oracle:
 bench *args:
     @{{ run }} dune exec --profile release tools/performance.exe -- bench "$@"
 
+# Produce CSV samples from the Agda checking stages and workspace queries.
+[positional-arguments]
+bench-agda *args:
+    @{{ run }} dune exec --profile release tools/performance.exe -- bench-agda "$@"
+
+# Record raw benchmark samples, fixture hashes, and a summary.
+[positional-arguments]
+benchmark output=".tools/benchmarks":
+    @{{ run }} dune build --profile release apps/agx/agx.exe tools/performance.exe
+    @node tools/benchmark.mjs _build/default/apps/agx/agx.exe _build/default/tools/performance.exe "$1"
+
 # Report sampled heap allocation sites for a named workload.
 [positional-arguments]
 profile *args:
