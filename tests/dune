@@ -1,0 +1,4 @@
+(test
+ (name source_test)
+ (modules source_test)
+ (libraries agx_core))
