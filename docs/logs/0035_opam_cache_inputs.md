@@ -1,4 +1,4 @@
-# 0027: scope opam cache keys to toolchain setup
+# 0035: scope opam cache keys to toolchain setup
 
 The opam cache stores the compiler, Dune, and OCamlFormat together with their
 switch metadata. Keep their version pins and installation commands in
