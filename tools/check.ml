@@ -227,7 +227,7 @@ let check_dependencies () =
   if !seen = 0 then fail "dependency report contained no dependency declarations";
   print_endline "dependencies: only bundled Unix and repository-owned OCaml libraries"
 
-let usage = "Usage: dune exec tools/check.exe -- <all|native|proofs|fixtures|oracle|naming|dependencies> [--agda PATH]"
+let usage = "Usage: tools/check.sh <all|native|proofs|fixtures|oracle|naming|dependencies> [--agda PATH]"
 
 let main () =
   let action, agda = match Array.to_list Sys.argv with
