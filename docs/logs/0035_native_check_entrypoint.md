@@ -11,7 +11,7 @@ Read source through a reusable byte buffer and the owned builder. Add a byte-sli
 append API that copies directly from that buffer; later input mutation cannot
 alter published builder contents. Check exact EOF at the byte limit. Default
 budgets cap each file at 16 MiB, aggregate input at 64 MiB, file count at 1024,
-and shared kernel fuel at one million steps. Carry remaining fuel across
+and shared type-checking fuel at one million steps. Carry remaining fuel across
 successful files and stop on the first failure. Bound diagnostic display text.
 
 Expose statuses 0 success, 1 rejected source, 2 invalid usage, 3 exhausted budget,

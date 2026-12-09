@@ -31,5 +31,5 @@ following a moving branch. Upstream Agda provides native release binaries.
 ## Open work
 
 The architecture is an implementation contract, not completed functionality.
-Package compatibility, a sound dependent kernel, HIR lowering, runtime ownership,
+Package compatibility, a sound dependent type checker, HIR lowering, runtime ownership,
 incrementality, and standalone releases require separate evidence.

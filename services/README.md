@@ -6,10 +6,10 @@ reuse these in-process APIs; developer orchestration remains under `tools/`.
 
 | Service | Behavior | Public library |
 | --- | --- | --- |
-| `check` | Source-to-kernel checking with byte-origin diagnostics | `agx-services.check` |
+| `check` | Source-to-type checking with byte-origin diagnostics | `agx-services.check` |
 | `format` | Bounded trivia edits and a single forward rendering pass | `agx-services.format` |
 | `lint` | Ordered style/goal diagnostics with shared formatting fixes | `agx-services.lint` |
-| `prove` | Bounded introduction/assumption search with kernel rechecking | `agx-services.prove` |
+| `prove` | Bounded introduction/assumption search with type rechecking | `agx-services.prove` |
 
 Only the documented dependent-function subset currently checks. Unsupported
 declarations and unresolved goals fail; upstream package compatibility is not

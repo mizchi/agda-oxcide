@@ -32,8 +32,8 @@ let rec synthesize remaining expected names =
         match name with
         | Some name
           when (not (List.mem name seen))
-               && Kernel.accepts expected (Kernel.Var index) ->
-            Some (Kernel.Var index)
+               && Typing.accepts expected (Typing.Var index) ->
+            Some (Typing.Var index)
         | _ ->
             assumption (index + 1)
               (match name with None -> seen | Some name -> name :: seen)
@@ -42,13 +42,13 @@ let rec synthesize remaining expected names =
   match assumption 0 [] names with
   | Some term -> Some term
   | None -> (
-      match Kernel.visibility expected with
+      match Typing.visibility expected with
       | None -> None
       | Some visibility ->
           let name = fresh names in
           Option.map
-            (fun body -> Kernel.Lam (visibility, body))
-            (synthesize remaining (Kernel.enter expected) (Some name :: names)))
+            (fun body -> Typing.Lam (visibility, body))
+            (synthesize remaining (Typing.enter expected) (Some name :: names)))
 
 let render names term =
   let builder = Builder.create ~initial_capacity:128 ~limit:(1024 * 1024) in
@@ -58,16 +58,16 @@ let render names term =
     Builder.append builder text
   in
   let rec print names = function
-    | Kernel.Var index -> (
+    | Typing.Var index -> (
         match List.nth_opt names index with
         | Some (Some name) -> append name
         | _ -> raise Search_limit)
-    | Kernel.Lam (visibility, body) ->
+    | Typing.Lam (visibility, body) ->
         let name = fresh names in
         append "λ ";
-        if visibility = Kernel.Implicit then append "{";
+        if visibility = Typing.Implicit then append "{";
         append name;
-        if visibility = Kernel.Implicit then append "}";
+        if visibility = Typing.Implicit then append "}";
         append " → ";
         print (Some name :: names) body
     | _ -> raise Search_limit

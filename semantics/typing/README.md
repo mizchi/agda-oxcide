@@ -1,4 +1,4 @@
-# Dependent checking kernel
+# Dependent type checker
 
 Check a predicative dependent function calculus with explicit/implicit Pi types,
 lambda abstraction, application, de Bruijn variables, and previously checked
@@ -23,5 +23,5 @@ or a bound on total resident memory. Normalization first checks its input.
 The safe specification establishes dependent identity examples and a universe
 successor law. It does not prove the OxCaml checker sound, complete, or equivalent
 to Agda. Data, records, metas, universe polymorphism, cubical primitives, and the
-rest of Agda are not implemented in this kernel slice. Those features must not be
+rest of Agda are not implemented in this slice. Those features must not be
 silently accepted by a surface service.

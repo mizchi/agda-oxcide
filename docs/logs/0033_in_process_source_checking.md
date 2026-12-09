@@ -4,8 +4,8 @@ Date: 2026-12-09
 
 Resolve source-owned names through canonical symbols and direct global slots.
 Use checked expected-type cursors to elaborate explicit parameters and omitted
-implicit lambdas. Do not duplicate the kernel normalizer in elaboration. Publish
-a global name only after the kernel checks the complete definition. Unknown or
+implicit lambdas. Do not duplicate the type checker normalizer in elaboration. Publish
+a global name only after the type checker checks the complete definition. Unknown or
 recursive references, duplicate declarations, invalid types, and goals fail.
 
 Compose these stages in `services/check`. Return checked syntax/semantics on

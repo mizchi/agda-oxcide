@@ -7,7 +7,7 @@
   agx-source
   agx-syntax.lexer
   agx-syntax.surface
-  agx-semantics.kernel
+  agx-semantics.typing
   agx-semantics.elaborator
   agx-services.check)
  (ocamlopt_flags

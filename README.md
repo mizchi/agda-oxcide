@@ -80,7 +80,7 @@ After `just build`, try the native entrypoint directly:
 _build/default/apps/agx/agx.exe check tests/_fixtures/owned/identity.agda
 ```
 
-Use `-` for standard input. Source byte limits, shared kernel work budgets, and
+Use `-` for standard input. Source byte limits, shared type-checking work budgets, and
 distinct error exit statuses are documented in [the CLI](apps/agx/README.md).
 Unsupported declarations and unresolved goals fail explicitly.
 
@@ -96,7 +96,7 @@ All source and project documentation is written in English.
 
 Shared infrastructure lives in [`lib/`](lib/README.md) as separate Dune packages.
 [`syntax/`](syntax/README.md) owns lossless language syntax; `semantics/` owns
-resolution, elaboration, the checking kernel, and semantic queries as implemented.
+resolution, elaboration, the type checker, and semantic queries as implemented.
 Checking, proof assistance, formatting, linting, language-server features, and
 native compilation share those layers. Native lowering consumes checked semantics.
 Each library keeps its implementation, interface, Agda specification, and unit

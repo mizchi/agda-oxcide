@@ -9,11 +9,12 @@
 - Use lowercase `snake_case` for authored filenames, except standard names such
   as `README.md`, `AGENTS.md`, and tool-required names. Align module basenames:
   `source.ml`, `source.mli`, `source.agda`, and `source_test.ml`.
+- Name components by their concrete responsibility, such as `semantics/typing`.
 - Keep Agda specifications and proofs beside the implementation they describe.
   Do not create a root-level proof directory.
 - Keep language-independent libraries under `lib/`. Put lexing, parsing, and
   lossless surface views under `syntax/`; put resolution, elaboration, the
-  checking kernel, and semantic queries under `semantics/`. Services for checking,
+  type checker, and semantic queries under `semantics/`. Services for checking,
   proving, formatting, linting, and language-server features share these layers.
   Product entrypoints belong in `apps/`; `tools/` is developer orchestration only.
   Colocate unit tests with implementations; reserve `tests/` for integration and fixtures.

@@ -1,5 +1,5 @@
 {-# OPTIONS --safe --without-K #-}
-module kernel where
+module typing where
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Agda.Builtin.Equality using (_≡_; refl)
 

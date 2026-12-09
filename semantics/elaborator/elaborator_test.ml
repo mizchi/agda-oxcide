@@ -8,7 +8,7 @@ let rejected text =
     ~matches:(function Elaborator.Error _ -> true | _ -> false)
     (fun () -> ignore (check text))
 
-let explicit_and_implicit_identity_use_the_same_kernel () =
+let explicit_and_implicit_identity_use_the_same_typing () =
   let checked =
     check
       "module identity where\n\
@@ -47,8 +47,8 @@ let failures_are_not_checked_modules () =
 let () =
   run "elaborator"
     [
-      case "explicit and implicit identity use one kernel"
-        explicit_and_implicit_identity_use_the_same_kernel;
+      case "explicit and implicit identity use one typing"
+        explicit_and_implicit_identity_use_the_same_typing;
       case "definitions reference only checked globals"
         definitions_can_reference_checked_globals;
       case "named hidden parameters bind source names"

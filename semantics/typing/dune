@@ -1,0 +1,15 @@
+(library
+ (name typing)
+ (public_name agx-semantics.typing)
+ (modules typing)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name typing_test)
+ (modules typing_test)
+ (libraries agx-semantics.typing agx-test-support))
+
+(install
+ (section lib)
+ (files typing.agda))

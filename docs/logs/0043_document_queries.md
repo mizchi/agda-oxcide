@@ -10,7 +10,7 @@ Equal full-text updates preserve published source identity. An unrelated file
 update does not rerun analysis. Changed text replaces source-owned results;
 equality is deliberately not based only on declaration counts or diagnostics,
 which would retain stale byte origins. Every semantic query still uses the
-checking kernel. A failed check never returns an earlier successful snapshot.
+type checker. A failed check never returns an earlier successful snapshot.
 
 Open documents, lifetime URI identities, URI spelling bytes, source bytes per
 document, aggregate current source bytes, and semantic work have separate caps.

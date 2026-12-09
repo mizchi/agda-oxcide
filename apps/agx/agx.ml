@@ -82,7 +82,7 @@ let execute mode arguments =
           " Maximum source bytes per file" );
         ( "--max-steps",
           Arg.Int (nonnegative "max-steps" remaining_steps),
-          " Shared kernel work budget" );
+          " Shared typing work budget" );
       ]
   in
   Arg.parse_argv ~current:(ref 0) arguments options

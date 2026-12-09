@@ -1,4 +1,4 @@
-type t = { kernel : Kernel.t; declarations : int }
+type t = { typing : Typing.t; declarations : int }
 type diagnostic = { token : int; message : string }
 
 exception Error of diagnostic
@@ -11,7 +11,7 @@ type context = {
 }
 
 let declarations result = result.declarations
-let kernel result = result.kernel
+let typing result = result.typing
 let fail token message = raise (Error { token; message })
 
 let symbol context index =
@@ -41,24 +41,24 @@ let introduce context locals (binder : Surface.binder) =
   Option.map (symbol context) binder.name :: locals
 
 let visibility = function
-  | Surface.Explicit -> Kernel.Explicit
-  | Surface.Implicit -> Kernel.Implicit
+  | Surface.Explicit -> Typing.Explicit
+  | Surface.Implicit -> Typing.Implicit
 
 let rec lower context locals depth (expression : Surface.expression) =
   if depth > 128 then raise Resource_exhausted;
   match expression.form with
-  | Surface.Universe level -> Kernel.Sort level
+  | Surface.Universe level -> Typing.Sort level
   | Surface.Name index -> (
       let symbol = symbol context index in
       match local 0 locals symbol with
-      | Some index -> Kernel.Var index
+      | Some index -> Typing.Var index
       | None ->
           let global = context.globals.(slot context symbol) in
           if global < 0 then
             fail index
               ("unbound or unsupported name: "
               ^ Interner.text context.names symbol);
-          Kernel.Global global)
+          Typing.Global global)
   | Surface.Goal -> fail expression.first "unsolved goal"
   | Surface.Group inner -> lower context locals (depth + 1) inner
   | Surface.Function (binder, domain, codomain) ->
@@ -66,21 +66,21 @@ let rec lower context locals depth (expression : Surface.expression) =
       let codomain =
         lower context (introduce context locals binder) (depth + 1) codomain
       in
-      Kernel.Pi (visibility binder.visibility, domain, codomain)
+      Typing.Pi (visibility binder.visibility, domain, codomain)
   | Surface.Lambda (binder, body) ->
-      Kernel.Lam
+      Typing.Lam
         ( visibility binder.visibility,
           lower context (introduce context locals binder) (depth + 1) body )
   | Surface.Application (mode, fn, argument) ->
       let fn = lower context locals (depth + 1) fn in
       let argument = lower context locals (depth + 1) argument in
-      Kernel.App (visibility mode, fn, argument)
+      Typing.App (visibility mode, fn, argument)
 
 type solver =
-  Kernel.expected ->
+  Typing.expected ->
   string option list ->
   Surface.expression ->
-  Kernel.term option
+  Typing.term option
 
 let rec body context solve expected locals depth parameters
     (expression : Surface.expression) =
@@ -100,16 +100,16 @@ let rec body context solve expected locals depth parameters
           | None -> fail expression.first "unsolved goal"))
   | [], _ -> lower context locals depth expression
   | parameter :: rest, _ -> (
-      match Kernel.visibility expected with
-      | Some Kernel.Implicit when parameter.visibility = Surface.Explicit ->
-          Kernel.Lam
-            ( Kernel.Implicit,
-              body context solve (Kernel.enter expected) (None :: locals)
+      match Typing.visibility expected with
+      | Some Typing.Implicit when parameter.visibility = Surface.Explicit ->
+          Typing.Lam
+            ( Typing.Implicit,
+              body context solve (Typing.enter expected) (None :: locals)
                 (depth + 1) parameters expression )
       | Some required when required = visibility parameter.visibility ->
-          Kernel.Lam
+          Typing.Lam
             ( required,
-              body context solve (Kernel.enter expected)
+              body context solve (Typing.enter expected)
                 (introduce context locals parameter)
                 (depth + 1) rest expression )
       | Some _ ->
@@ -118,7 +118,7 @@ let rec body context solve expected locals depth parameters
       | None -> fail expression.first "too many function parameters")
 
 let check ?(max_steps = 1_000_000) ?solve file =
-  let kernel = Kernel.create ~max_steps () in
+  let typing = Typing.create ~max_steps () in
   let context =
     {
       tokens = Surface.tokens file;
@@ -134,18 +134,18 @@ let check ?(max_steps = 1_000_000) ?solve file =
         fail declaration.name "duplicate declaration";
       let annotation = lower context [] 0 declaration.signature in
       let expected =
-        try Kernel.prepare kernel annotation
-        with Kernel.Error error ->
-          fail declaration.signature.first (Kernel.error_message error)
+        try Typing.prepare typing annotation
+        with Typing.Error error ->
+          fail declaration.signature.first (Typing.error_message error)
       in
       let term =
         body context solve expected [] 0 declaration.parameters declaration.body
       in
       let global =
-        try Kernel.define_prepared expected ~body:term
-        with Kernel.Error error ->
-          fail declaration.body.first (Kernel.error_message error)
+        try Typing.define_prepared expected ~body:term
+        with Typing.Error error ->
+          fail declaration.body.first (Typing.error_message error)
       in
       context.globals.(index) <- global)
     (Surface.declarations file);
-  { kernel; declarations = Kernel.globals kernel }
+  { typing; declarations = Typing.globals typing }

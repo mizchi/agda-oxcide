@@ -15,7 +15,7 @@ with its decoder. The safe model establishes width/recovery progress only, not a
 bit-level refinement proof.
 
 Build a lossless token store borrowing immutable source bytes, followed by typed
-surface views and a checking kernel. Preserve trivia, byte origins, malformed
+surface views and a type checker. Preserve trivia, byte origins, malformed
 input, and layout information. Unsupported declarations and incomplete goals must
 fail checking explicitly. No subprocess invocation of upstream Agda belongs in
 agx; upstream remains an independent test oracle.

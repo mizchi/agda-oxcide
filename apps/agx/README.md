@@ -6,7 +6,7 @@ fail explicitly. This is not yet a full Agda compiler or package checker.
 
 Input uses a reusable byte buffer and the owned builder without a temporary
 string per read. Defaults bound each file to 16 MiB, aggregate source to 64 MiB,
-file count to 1024, and shared kernel work to one million steps. Reading verifies
+file count to 1024, and shared type-checking work to one million steps. Reading verifies
 EOF even at the exact byte limit. Diagnostics retain byte origins and print
 bounded single-line messages. No developer executable is invoked by agx.
 

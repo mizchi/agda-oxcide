@@ -42,7 +42,7 @@ resource diagnostic; they must not accept unchecked terms, become semantic type
 errors, or poison cached successful results. Recoverability after cancellation
 or exhaustion belongs in the conformance suite. Parallelism must remain bounded
 by a shared request/workspace budget rather than multiplying per-worker limits.
-The dependent kernel must account for reduction/unfolding steps, metavariables,
+The dependent type checker must account for reduction/unfolding steps, metavariables,
 constraints, and search branches. Batch charges may amortize checks over known
 bounded SIMD/SWAR or traversal chunks; each chunk must still have a finite work
 bound and a cancellation checkpoint. Wall-clock deadlines alone do not provide
@@ -51,7 +51,7 @@ deterministic work accounting.
 This commit protects the interner's specified dimensions. Existing tree storage
 can retain arbitrarily large source snapshots, structural traversal has no work
 budget, and incremental dependency validation is recursive and unbounded. No
-Agda kernel, input sandbox, process memory limit, preemptive callback timeout,
+Agda type checking, input sandbox, process memory limit, preemptive callback timeout,
 or complete end-to-end DoS defense exists yet. Arbitrary developer callbacks
 cannot be interrupted merely by placing cooperative checks around them. Track
 and close these gaps as the corresponding implementations land.

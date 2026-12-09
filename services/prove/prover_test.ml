@@ -30,11 +30,11 @@ let unprovable_and_malicious_candidates_never_publish () =
   require
     (Result.is_error (prove "bad : (A : Set) → A\nbad = ?"))
     "an arbitrary inhabitant was invented";
-  let solve _ _ _ = Some (Kernel.Sort 0) in
+  let solve _ _ _ = Some (Typing.Sort 0) in
   match Check.run ~solve (Source.of_string "bad : Set\nbad = ?") with
   | Error diagnostic ->
       equal_string ~expected:"type mismatch" diagnostic.message
-  | Ok _ -> fail "a callback bypassed kernel checking"
+  | Ok _ -> fail "a callback bypassed typing checking"
 
 let search_limits_are_distinct_from_no_candidate () =
   match

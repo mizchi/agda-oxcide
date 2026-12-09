@@ -38,7 +38,7 @@ validated layout-aware surface result rather than simply ignoring all trivia.
 
 The semantic representation is HIR: scoped dependent terms, declaration identities,
 metavariables, universe constraints, and erasure information. Bidirectional
-elaboration and a small checking kernel are distinct trust boundaries. Reduction
+elaboration and a small type checker are distinct trust boundaries. Reduction
 uses shared closures and environments; conversion checks reduce only as needed.
 Metavariable solutions, transparency, reduction policy, and universe constraints
 are dependencies of checking queries, not hidden mutable global state.

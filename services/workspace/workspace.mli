@@ -22,7 +22,7 @@ val create :
   unit ->
   t
 (** Single-owner session. Defaults: 128 open documents, 4096 lifetime URI
-    identities, 16 MiB per source, 64 MiB current source bytes, and 1M kernel
+    identities, 16 MiB per source, 64 MiB current source bytes, and 1M typing
     steps per check/proof query. Query caches have additional bounded overhead. *)
 
 val open_document : t -> uri:string -> version:int -> Source.t -> document

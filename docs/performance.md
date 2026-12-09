@@ -13,7 +13,7 @@ under test and the compiler's bundled `Runtime_events` library.
 - Use `strict` when the contract must include all exceptional paths. The default
   check permits allocation on paths that escape by raising with a backtrace. Use
   `opt` when the contract relies on optimization and build with
-  `-zero-alloc-check all` to enforce it. Keep `assume` out of measured kernels.
+  `-zero-alloc-check all` to enforce it. Keep `assume` out of measured hot paths.
 - Treat a runtime allocation delta as evidence about the exercised input. The
   native `allocation_test` remains the regression check for the existing hot
   paths. The performance smoke test also compares two algorithms on identical

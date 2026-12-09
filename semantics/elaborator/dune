@@ -7,7 +7,7 @@
   agx-source
   agx-syntax.lexer
   agx-syntax.surface
-  agx-semantics.kernel)
+  agx-semantics.typing)
  (ocamlopt_flags
   (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
 

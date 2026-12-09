@@ -14,7 +14,7 @@ let declarations result = Elaborator.declarations result.semantics
 let syntax result = result.syntax
 
 let remaining_steps result =
-  Kernel.remaining_steps (Elaborator.kernel result.semantics)
+  Typing.remaining_steps (Elaborator.typing result.semantics)
 
 (* Used only on a lexical failure, once per request. Normal checking reads the
    positions already stored on tokens. Byte offsets remain the diagnostic origin. *)
@@ -89,7 +89,7 @@ let guard action =
   try action ()
   with
   | Lexer.Resource_exhausted _ | Surface.Resource_exhausted
-  | Elaborator.Resource_exhausted | Kernel.Resource_exhausted _
+  | Elaborator.Resource_exhausted | Typing.Resource_exhausted _
   | Interner.Resource_exhausted _ | Interner.Capacity_exhausted
   ->
     Error

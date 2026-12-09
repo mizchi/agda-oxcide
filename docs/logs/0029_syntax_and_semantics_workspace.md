@@ -8,7 +8,7 @@ expose it as `agx-syntax.lexer` inside the syntax package. Keep language-indepen
 UTF-8, allocation, interning, storage, and query primitives in `lib/`.
 
 Syntax owns lexing, parsing, layout, and lossless surface views. Semantics owns
-resolution, elaboration, the checking kernel, checked terms, and semantic queries.
+resolution, elaboration, the type checker, checked terms, and semantic queries.
 Checking, proving, formatting, linting, language-server features, and native
 compilation share these layers. User workflows belong in `services/`, product
 entrypoints in `apps/`, native backends in `backends/`, and developer orchestration
