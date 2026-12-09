@@ -80,6 +80,16 @@ jobs:
             ~/.opam
             _opam
           key: ${{ steps.opam-cache.outputs.cache-primary-key }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: matrix.arch == 'x64' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        with:
+          node-version: '24.22.2'
+          package-manager-cache: false
+      - name: Record agx benchmarks
+        if: matrix.arch == 'x64' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        env:
+          AGX_BENCH_RUNNER: ${{ matrix.runner }}
+        run: nix develop --command just benchmark .tools/check_logs/benchmarks
       - name: Retain verification and oracle evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

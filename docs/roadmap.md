@@ -24,12 +24,11 @@ stage records its own result; missing stages fail the completion gate.
 
 ### Performance TODOs
 
-- [ ] Establish an agx baseline once its file-processing entry point can handle
-  selected pinned Agda fixtures. Profile that entry point and measure each
-  implemented stage on cold runs, warm runs, and single-file edits. Record the
-  fixture revision, build profile, machine, accepted results and diagnostics,
-  and raw samples for elapsed time, CPU time, heap allocation, and peak RSS.
-  Record upstream Agda separately on equivalent completed workloads.
+- [x] Collect the initial CLI, checking-stage, same-revision, and single-edit
+  benchmarks on owned inputs. See [performance measurements](performance.md).
+- [ ] Add selected pinned Agda packages after agx can check them. Record
+  equivalent upstream outcomes separately. Measure cold and warm project runs,
+  retained workspace memory, and recomputation across document dependencies.
 - [ ] Design performance targets after measuring the baseline. Set budgets for
   cold checking, tail latency after edits, and memory on each reference
   platform. Identify the hot functions that need compile-time `[@zero_alloc]`

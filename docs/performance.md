@@ -1,9 +1,67 @@
 # Allocation and timing measurements
 
-Use the compile-time allocation contracts on hot functions and measure specific
-workloads separately. The performance executable uses native OxCaml with `-O3`,
-`-g`, and `-zero-alloc-check all`. It uses repository-owned libraries and the
-compiler's bundled `Runtime_events` library.
+## Project metrics
+
+| User operation | Measurements | First benchmark coverage |
+| --- | --- | --- |
+| Check a file from the CLI | Fresh-process wall and CPU time, peak RSS, exit status, and accepted declarations | The owned identity module and a deterministic module with 128 dependent definitions |
+| Process source in an existing session | Time, heap allocation, and work for scanning, parsing, elaboration with type checking, and the entire source-to-check path | Each stage plus the full check on the generated module |
+| Query again or edit a document | Median and tail latency, heap allocation, and the number of scan, parse, and check executions | Cached check, byte-identical replacement, and one edited definition through `Workspace` |
+| Format, lint, or fill a goal | Time and allocation per request, output edits or diagnostics, search work, and whether proof candidates pass type checking | Add representative fixtures and validate their output before timing |
+| Serve editor requests | Request latency, bytes processed, canceled work, and validated cache reuse | Add open, change, and diagnostics round trips through the native language server |
+| Maintain a long editing session | Peak RSS, live heap after full collection, bytes retained by caches, and resource refusals as documents and revisions accumulate | Track once a representative long-lived workload is available |
+| Check a project and build or run it | Equivalent upstream outcomes, cold and warm project time, single-file edit latency, peak RSS, and per-stage CPU and allocation. Add lowering time, artifact size, and runtime for native builds | Add when the corresponding Agda package and native workflows are implemented |
+
+Correctness is a condition of every comparison. CLI samples require the expected
+exit status and declaration count. In-process samples check their result counts.
+Workspace samples record the scan, parse, and check execution counts. Repeated
+requests at the same contents must leave all three counters unchanged. A changed
+revision must return a result owned by that source. The edited fixture changes
+one definition and measures the current whole-document recheck with the two
+source snapshots prepared before timing. Keep diagnostic and rejection cases in
+the correctness suite. Compare against upstream Agda once both tools complete
+the same workload.
+
+## Continuous collection
+
+From the checkout, run `just benchmark` with Node.js 24 and `/usr/bin/time`
+available on Linux or macOS. The recipe uses only Node's bundled modules and
+builds both binaries in the native release profile before measuring. Raw CSV, a
+Markdown summary, the generated fixture, and JSON metadata go into a timestamped directory
+under `.tools/benchmarks/`. Use `just benchmark path/to/results` for another
+destination outside tracked source directories.
+
+| Output | Sample | Memory metric |
+| --- | --- | --- |
+| `cli.csv` | One fresh `agx check` process for wall time and a paired process for CPU time and peak RSS, after three warmups per fixture | Per-process peak RSS in bytes |
+| `agda.csv` | One batch per source stage and document query, with time divided by operations in the summary | OCaml heap bytes allocated per operation |
+| `edits.csv` | One source replacement and recheck per sample, after warmup | OCaml heap bytes allocated per edit |
+| `small.csv` | One batch per primitive or 1–4 declaration source-check workload | OCaml heap bytes allocated per operation |
+
+The x64 verification job collects the same suite after checks on successful
+pushes and manual CI runs on `main`. The job summary shows the medians and p95,
+and the `verification-x64-<sha>` artifact retains raw samples, toolchain, runner
+environment, and fixture identities for 30 days. PR CI runs the benchmark's
+correctness smoke test. Full sampling has no timing threshold.
+
+The CLI runs with the OS page cache warmed normally. The resource measurement
+invokes `/usr/bin/time` separately from the direct wall sample. Its CPU clock
+output is quantized to 10 ms and may be zero on small files. Use the native
+in-process CPU samples to compare work at shorter timescales.
+
+Keep the [initial source-check baseline](benchmarks/2026_12_09_source_check/README.md)
+as the reference for the small workloads. Compare the continuous x64 samples
+within each workload and runner configuration before setting budgets.
+
+Compare matching fixture hashes, profile, compiler, runner, and measurement
+scope. The p95 for batched workloads describes the distribution of batch
+averages. The p95 for `edits.csv` describes individual edits. Use raw samples
+to assess noise and set budgets only after collecting repeated reference runs.
+
+The performance executable uses native OxCaml with `-O3`, `-g`, and
+`-zero-alloc-check all`. `just bench-agda` runs just the production checking
+stages and workspace workloads. To locate allocations for a checking stage,
+run `just profile agda_check --iterations 64`.
 
 ## Allocation contracts
 
@@ -59,7 +117,8 @@ For comparisons, keep the compiler, flags, inputs, host, and GC settings fixed.
 Keep raw batches and checksums and compare medians and spread for the same
 workload. Use longer batches if the measurement overhead is visible. To compare
 different revisions without timing Dune or Nix startup, prebuild each binary and
-run it directly. The benchmark measures synthetic infrastructure operations.
+run it directly. The primitive and small source-check workloads use deterministic
+synthetic inputs.
 
 ## Allocation profiler
 
