@@ -27,9 +27,9 @@ the same workload.
 From the checkout, run `just benchmark` with Node.js 24 and `/usr/bin/time`
 available on Linux or macOS. The recipe uses only Node's bundled modules and
 builds both binaries in the native release profile before measuring. Raw CSV, a
-Markdown summary, the generated fixture, and JSON metadata go into a timestamped directory
-under `.tools/benchmarks/`. Use `just benchmark path/to/results` for another
-destination outside tracked source directories.
+Markdown summary, the generated fixture, and JSON metadata go into a timestamped
+directory under `.tools/benchmarks/`. Use `just benchmark path/to/results` for
+another destination outside tracked source directories.
 
 | Output | Sample | Memory metric |
 | --- | --- | --- |
@@ -62,6 +62,8 @@ The performance executable uses native OxCaml with `-O3`, `-g`, and
 `-zero-alloc-check all`. `just bench-agda` runs just the production checking
 stages and workspace workloads. To locate allocations for a checking stage,
 run `just profile agda_check --iterations 64`.
+See the [deferred lossless tree example](benchmarks/2026_12_09_deferred_tree/README.md)
+for a comparison with the workload and release profile held constant.
 
 ## Allocation contracts
 

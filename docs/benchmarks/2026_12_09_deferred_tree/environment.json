@@ -1,0 +1,55 @@
+{
+  "reference_commit": "95303d0e3d04f6b7efd4c8b284d7851d87b8e7cf",
+  "candidate_commit": "24418da655e05c4a951d2085d336f6575c418983",
+  "captured_utc": "2026-12-09T10:30:26.726Z",
+  "platform": "Darwin 25.6.0 arm64",
+  "cpu": "Apple M5",
+  "logical_cpus": 10,
+  "memory_bytes": 34359738368,
+  "ocamlopt_version": "5.4.0+ox",
+  "dune_version": "3.22.2",
+  "profile": "release",
+  "explicit_ocamlopt_flags": [
+    "-g",
+    "-O3",
+    "-zero-alloc-check all"
+  ],
+  "gc_settings": {
+    "OCAMLRUNPARAM": null,
+    "CAMLRUNPARAM": null
+  },
+  "workload": "In-process reading of a 128-definition source snapshot through Check.run, without requesting the green tree.",
+  "fixture_sha256": "4c4e874df3adf181b503ee888412dba6392be5e85d2350e74760e8c9fa9c4dc3",
+  "executable_sha256": {
+    "eager": "bac64eb09590c5f09460bac82ef754e8c3d3af938b168fd1d3ae3a5920e59e50",
+    "deferred": "9d0091f58b439d8974aefad01fc5c474b83479ea5e7df6a291ec6810f573bacf"
+  },
+  "benchmark_arguments": [
+    "bench-agda",
+    "agda_check",
+    "--iterations",
+    "128",
+    "--warmup",
+    "3",
+    "--runs",
+    "15"
+  ],
+  "order": [
+    [
+      "eager",
+      "deferred"
+    ],
+    [
+      "deferred",
+      "eager"
+    ],
+    [
+      "eager",
+      "deferred"
+    ],
+    [
+      "deferred",
+      "eager"
+    ]
+  ]
+}
