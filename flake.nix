@@ -19,7 +19,7 @@
           };
         in {
           default = pkgs.mkShell {
-            packages = [ compiler pkgs.ocamlPackages.dune_3 pkgs.agda pkgs.python3 ];
+            packages = [ compiler pkgs.ocamlPackages.dune_3 pkgs.agda pkgs.jq pkgs.coreutils ];
           };
         });
     };

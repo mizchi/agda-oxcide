@@ -38,9 +38,14 @@ established. See [the roadmap](docs/roadmap.md) for acceptance criteria and
 
 ## Development
 
-`nix develop` supplies a pinned OxCaml compiler, Dune, Agda, and Python without
+`nix develop` supplies a pinned OxCaml compiler, Dune, Agda, and verification utilities without
 modifying the user's global toolchain. These are developer dependencies;
 distributed `agx` executables must not require opam, Dune, Nix, Rust, or Agda.
+
+Run `dune exec tools/check.exe -- all` inside that environment for module tests,
+safe specifications, fixture provenance, and filename checks. Run
+`dune exec tools/check.exe -- oracle` for the upstream compatibility smoke baseline.
+Development checks are implemented in OxCaml under `tools/`; Python is not required.
 
 All source and project documentation is written in English.
 
