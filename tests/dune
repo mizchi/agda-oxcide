@@ -27,3 +27,13 @@
  (name allocation_test)
  (modules allocation_test)
  (libraries agx_core))
+
+(test
+ (name byte_scan_test)
+ (modules byte_scan_test)
+ (libraries agx_core))
+
+(test
+ (name incremental_test)
+ (modules incremental_test)
+ (libraries agx_core))

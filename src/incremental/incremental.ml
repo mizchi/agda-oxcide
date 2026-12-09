@@ -1,0 +1,110 @@
+type engine = { mutable revision : int; mutable next_id : int; mutable active : reader list }
+and reader = { engine : engine; mutable open_ : bool; mutable dependencies : dependency list;
+  seen : (int, unit) Hashtbl.t }
+and dependency = Dependency : 'a query * int -> dependency
+and 'a recipe = Input | Derived of (reader -> 'a)
+and 'a query = { engine : engine; id : int; equal : 'a -> 'a -> bool; recipe : 'a recipe;
+  mutable value : 'a option; mutable dependencies : dependency list;
+  mutable verified_at : int; mutable changed_at : int; mutable running : bool;
+  mutable executions : int }
+and 'a input = 'a query
+
+exception Cycle of int
+
+let create () = { revision = 0; next_id = 0; active = [] }
+
+let fresh_id engine =
+  if engine.next_id = max_int then invalid_arg "Incremental: identity space exhausted";
+  let id = engine.next_id in
+  engine.next_id <- id + 1;
+  id
+
+let input engine ~equal value =
+  { engine; id = fresh_id engine; equal; recipe = Input; value = Some value;
+    dependencies = []; verified_at = engine.revision; changed_at = engine.revision;
+    running = false; executions = 0 }
+
+let source input = input
+
+let derive engine ~equal compute =
+  { engine; id = fresh_id engine; equal; recipe = Derived compute; value = None;
+    dependencies = []; verified_at = -1; changed_at = -1; running = false; executions = 0 }
+
+let same_engine expected actual =
+  if expected != actual then invalid_arg "Incremental: mixed engines"
+
+let set engine (input : 'a input) value =
+  same_engine engine input.engine;
+  if engine.active <> [] then invalid_arg "Incremental.set: mutation during a query";
+  match input.recipe, input.value with
+  | Input, Some previous ->
+      if not (input.equal previous value) then begin
+        if engine.revision = max_int then invalid_arg "Incremental: revision space exhausted";
+        engine.revision <- engine.revision + 1;
+        input.value <- Some value;
+        input.changed_at <- engine.revision;
+        input.verified_at <- engine.revision
+      end
+  | _ -> invalid_arg "Incremental.set: expected an input"
+
+let cached query = match query.value with
+  | Some value -> value
+  | None -> failwith "Incremental: verified query has no result"
+
+let rec ensure : type a. a query -> a = fun query ->
+  if query.running then raise (Cycle query.id);
+  if query.verified_at = query.engine.revision then cached query
+  else match query.recipe with
+  | Input -> query.verified_at <- query.engine.revision; cached query
+  | Derived compute ->
+      query.running <- true;
+      Fun.protect ~finally:(fun () -> query.running <- false) (fun () ->
+        let unchanged = Option.is_some query.value
+          && List.for_all (fun (Dependency (dependency, observed)) ->
+            let _ = ensure dependency in
+            dependency.changed_at = observed) query.dependencies
+        in
+        if unchanged then begin
+          query.verified_at <- query.engine.revision;
+          cached query
+        end else begin
+          let reader = { engine = query.engine; open_ = true; dependencies = [];
+            seen = Hashtbl.create 16 } in
+          let previous_active = query.engine.active in
+          query.engine.active <- reader :: previous_active;
+          query.executions <- min (max_int - 1) query.executions + 1;
+          let result = Fun.protect ~finally:(fun () ->
+            reader.open_ <- false;
+            query.engine.active <- previous_active) (fun () -> compute reader) in
+          (* Compare before publishing. Exceptions never install partial results.
+             Equal results preserve their identity and original change revision. *)
+          let value, changed_at = match query.value with
+            | Some previous when query.equal previous result -> previous, query.changed_at
+            | _ -> result, query.engine.revision
+          in
+          query.value <- Some value;
+          query.changed_at <- changed_at;
+          query.dependencies <- List.rev reader.dependencies;
+          query.verified_at <- query.engine.revision;
+          value
+        end)
+
+let read (reader : reader) (query : 'a query) =
+  same_engine reader.engine query.engine;
+  if not reader.open_ then invalid_arg "Incremental.read: expired reader";
+  (match reader.engine.active with
+  | current :: _ when current == reader -> ()
+  | _ -> invalid_arg "Incremental.read: reader belongs to another evaluation");
+  let value = ensure query in
+  if not (Hashtbl.mem reader.seen query.id) then begin
+    Hashtbl.add reader.seen query.id ();
+    reader.dependencies <- Dependency (query, query.changed_at) :: reader.dependencies
+  end;
+  value
+
+let get engine (query : 'a query) =
+  same_engine engine query.engine;
+  if engine.active <> [] then invalid_arg "Incremental.get: use the supplied reader in a query";
+  ensure query
+
+let executions query = query.executions
