@@ -1,0 +1,36 @@
+{
+  "code_commit": "1b46155773ec5e40e574a73e9f39cb529938125d",
+  "captured_utc": "2026-12-09 10:02:51 UTC",
+  "platform": "Darwin 25.4.0 arm64",
+  "cpu": "Apple M5 Pro",
+  "logical_cpus": 15,
+  "memory_bytes": 51539607552,
+  "ocamlopt_version": "5.4.0+ox",
+  "dune_version": "3.22.2",
+  "profile": "release",
+  "explicit_ocamlopt_flags": [
+    "-g",
+    "-O3",
+    "-zero-alloc-check all"
+  ],
+  "executable_sha256": "d04da6c3b3bf79d5cd53b9659c2e682dfecf14320a837a60c7224cf112ff0e1b",
+  "benchmark_arguments": [
+    "bench",
+    "--iterations",
+    "20000",
+    "--warmup",
+    "2",
+    "--runs",
+    "11"
+  ],
+  "allocation_profile_arguments": [
+    "profile",
+    "check_fresh",
+    "--iterations",
+    "10000",
+    "--sampling-rate",
+    "0.001"
+  ],
+  "conditions": "Shared workstation; no CPU affinity or frequency control. No explicit GC options passed by the benchmark invocation. All measured batches retained.",
+  "scope": "Synthetic implemented subset: one through four universe-valued definitions. Not a package benchmark or an upstream Agda comparison."
+}

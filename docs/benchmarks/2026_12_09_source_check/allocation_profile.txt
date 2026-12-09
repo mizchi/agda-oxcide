@@ -1,0 +1,925 @@
+profile: workload=check_fresh iterations=10000 sampling_rate=0.001 checksum=25000 word_samples=10666
+heap=minor word_samples=1752
+Raised by primitive operation at Tree.token in file "lib/tree/tree.ml", lines 62-68, characters 4-131
+Called from Lexer.tree.(fun) in file "syntax/lexer/lexer.ml" (inlined), lines 441-442, characters 8-95
+Called from Stdlib__Array.init in file "array.ml" (inlined), line 87, characters 22-27
+Called from Lexer.tree in file "syntax/lexer/lexer.ml", lines 432-442, characters 4-423
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 11-60
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=842
+Raised by primitive operation at Tree.token in file "lib/tree/tree.ml", line 67, characters 20-37
+Called from Lexer.tree.(fun) in file "syntax/lexer/lexer.ml" (inlined), lines 441-442, characters 8-95
+Called from Stdlib__Array.init in file "array.ml" (inlined), line 87, characters 22-27
+Called from Lexer.tree in file "syntax/lexer/lexer.ml", lines 432-442, characters 4-423
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 11-60
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=812
+Raised by primitive operation at Lexer.grow.extend in file "syntax/lexer/lexer.ml" (inlined), line 185, characters 19-42
+Called from Lexer.grow in file "syntax/lexer/lexer.ml", line 192, characters 20-41
+Called from Lexer.emit in file "syntax/lexer/lexer.ml", line 196, characters 2-13
+Called from Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), line 426, characters 4-19
+Called from Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), lines 399-428, characters 9-760
+Called from Check.scan.(fun) in file "services/check/check.ml" (inlined), line 105, characters 49-79
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.scan in file "services/check/check.ml", line 105, characters 29-80
+Called from Check.run in file "services/check/check.ml" (inlined), line 129, characters 14-38
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=805
+Raised by primitive operation at Lexer.grow.extend in file "syntax/lexer/lexer.ml" (inlined), line 185, characters 19-42
+Called from Lexer.grow in file "syntax/lexer/lexer.ml", line 193, characters 22-45
+Called from Lexer.emit in file "syntax/lexer/lexer.ml", line 196, characters 2-13
+Called from Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), line 426, characters 4-19
+Called from Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), lines 399-428, characters 9-760
+Called from Check.scan.(fun) in file "services/check/check.ml" (inlined), line 105, characters 49-79
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.scan in file "services/check/check.ml", line 105, characters 29-80
+Called from Check.run in file "services/check/check.ml" (inlined), line 129, characters 14-38
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=782
+Raised by primitive operation at Lexer.grow.extend in file "syntax/lexer/lexer.ml" (inlined), line 185, characters 19-42
+Called from Lexer.grow in file "syntax/lexer/lexer.ml", line 189, characters 20-47
+Called from Lexer.emit in file "syntax/lexer/lexer.ml", line 196, characters 2-13
+Called from Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), line 426, characters 4-19
+Called from Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), lines 399-428, characters 9-760
+Called from Check.scan.(fun) in file "services/check/check.ml" (inlined), line 105, characters 49-79
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.scan in file "services/check/check.ml", line 105, characters 29-80
+Called from Check.run in file "services/check/check.ml" (inlined), line 129, characters 14-38
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=758
+Raised by primitive operation at Lexer.grow.extend in file "syntax/lexer/lexer.ml" (inlined), line 185, characters 19-42
+Called from Lexer.grow in file "syntax/lexer/lexer.ml", line 191, characters 22-45
+Called from Lexer.emit in file "syntax/lexer/lexer.ml", line 196, characters 2-13
+Called from Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), line 426, characters 4-19
+Called from Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), lines 399-428, characters 9-760
+Called from Check.scan.(fun) in file "services/check/check.ml" (inlined), line 105, characters 49-79
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.scan in file "services/check/check.ml", line 105, characters 29-80
+Called from Check.run in file "services/check/check.ml" (inlined), line 129, characters 14-38
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=699
+Raised by primitive operation at Lexer.grow.extend in file "syntax/lexer/lexer.ml" (inlined), line 185, characters 19-42
+Called from Lexer.grow in file "syntax/lexer/lexer.ml", line 190, characters 21-43
+Called from Lexer.emit in file "syntax/lexer/lexer.ml", line 196, characters 2-13
+Called from Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), line 426, characters 4-19
+Called from Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), lines 399-428, characters 9-760
+Called from Check.scan.(fun) in file "services/check/check.ml" (inlined), line 105, characters 49-79
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.scan in file "services/check/check.ml", line 105, characters 29-80
+Called from Check.run in file "services/check/check.ml" (inlined), line 129, characters 14-38
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=336
+Raised by primitive operation at Stdlib__Array.copy in file "array.ml" (inlined), line 119, characters 46-62
+Called from Tree.node in file "lib/tree/tree.ml", line 90, characters 33-52
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 11-60
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=323
+Raised by primitive operation at Stdlib__Array.init in file "array.ml" (inlined), line 85, characters 13-27
+Called from Lexer.tree in file "syntax/lexer/lexer.ml", lines 432-442, characters 4-423
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 11-60
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=289
+Raised by primitive operation at Tree.node in file "lib/tree/tree.ml", line 73, characters 15-51
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 11-60
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=173
+Raised by primitive operation at Stdlib__Hashtbl.create in file "hashtbl.ml" (inlined), line 93, characters 52-70
+Called from Stdlib__Hashtbl.create in file "hashtbl.ml" (inlined), lines 86-93, characters 11-234
+Called from Stdlib__Hashtbl.Make.create in file "hashtbl.ml" (inlined), line 502, characters 20-43
+Called from Tree.create_store in file "lib/tree/tree.ml" (inlined), line 38, characters 38-71
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 22-53
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=161
+Raised by primitive operation at Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), lines 406-423, characters 4-335
+Called from Lexer.scan in file "syntax/lexer/lexer.ml" (inlined), lines 399-428, characters 9-760
+Called from Check.scan.(fun) in file "services/check/check.ml" (inlined), line 105, characters 49-79
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.scan in file "services/check/check.ml", line 105, characters 29-80
+Called from Check.run in file "services/check/check.ml" (inlined), line 129, characters 14-38
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=154
+Raised by primitive operation at Elaborator.slot in file "semantics/elaborator/elaborator.ml", line 29, characters 18-42
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 132, characters 18-35
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=140
+Raised by primitive operation at Surface.node in file "syntax/surface/surface.ml" (inlined), line 80, characters 2-47
+Called from Surface.atom in file "syntax/surface/surface.ml", line 168, characters 6-44
+Called from Surface.application in file "syntax/surface/surface.ml", line 136, characters 19-49
+Called from Surface.expression in file "syntax/surface/surface.ml", line 128, characters 13-54
+Called from Surface.parse in file "syntax/surface/surface.ml", line 288, characters 20-65
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=138
+Raised by primitive operation at Typing.prepare in file "semantics/typing/typing.ml" (inlined), lines 246-252, characters 2-113
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 137, characters 12-44
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=133
+Raised by primitive operation at Interner.intern in file "lib/interner/interner.ml", line 112, characters 8-74
+Called from Elaborator.symbol in file "semantics/elaborator/elaborator.ml" (inlined), lines 19-21, characters 2-111
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 131, characters 17-48
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=131
+Raised by primitive operation at Surface.node in file "syntax/surface/surface.ml" (inlined), line 80, characters 2-47
+Called from Surface.atom in file "syntax/surface/surface.ml", line 168, characters 6-44
+Called from Surface.application in file "syntax/surface/surface.ml", line 136, characters 19-49
+Called from Surface.expression in file "syntax/surface/surface.ml", line 128, characters 13-54
+Called from Surface.parse in file "syntax/surface/surface.ml", line 310, characters 15-65
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=123
+Raised by primitive operation at Surface.parse in file "syntax/surface/surface.ml", line 312, characters 6-66
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=113
+Raised by primitive operation at Interner.create_with_limits in file "lib/interner/interner.ml", lines 23-33, characters 2-183
+Called from Interner.create in file "lib/interner/interner.ml" (inlined), lines 36-38, characters 2-116
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", line 125, characters 14-47
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=95
+Raised by primitive operation at Typing.define_prepared in file "semantics/typing/typing.ml", line 308, characters 31-53
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 145, characters 12-54
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=92
+Raised by primitive operation at Typing.define_prepared in file "semantics/typing/typing.ml", line 304, characters 19-53
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 145, characters 12-54
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=77
+Raised by primitive operation at Surface.parse in file "syntax/surface/surface.ml", line 312, characters 6-79
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=75
+Raised by primitive operation at Check.from_surface.(fun) in file "services/check/check.ml", lines 118-126, characters 8-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=69
+Raised by primitive operation at Stdlib__List.rev_append in file "list.ml" (inlined), line 65, characters 27-36
+Called from Stdlib__List.rev in file "list.ml" (inlined), line 67, characters 12-27
+Called from Surface.parse in file "syntax/surface/surface.ml", line 316, characters 19-37
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=68
+Raised by primitive operation at Surface.atom in file "syntax/surface/surface.ml", line 165, characters 24-38
+Called from Surface.application in file "syntax/surface/surface.ml", line 136, characters 19-49
+Called from Surface.expression in file "syntax/surface/surface.ml", line 128, characters 13-54
+Called from Surface.parse in file "syntax/surface/surface.ml", line 288, characters 20-65
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=67
+Raised by primitive operation at Interner.intern in file "lib/interner/interner.ml", line 114, characters 34-50
+Called from Elaborator.symbol in file "semantics/elaborator/elaborator.ml" (inlined), lines 19-21, characters 2-111
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 131, characters 17-48
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=65
+Raised by primitive operation at Interner.grow.(fun) in file "lib/interner/interner.ml" (inlined), line 68, characters 30-55
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Interner.grow in file "lib/interner/interner.ml" (inlined), lines 66-68, characters 6-148
+Called from Stdlib__Array.iter in file "array.ml" (inlined), line 144, characters 31-48
+Called from Interner.grow in file "lib/interner/interner.ml", lines 65-69, characters 4-186
+Called from Interner.intern in file "lib/interner/interner.ml", line 101, characters 6-19
+Called from Elaborator.symbol in file "semantics/elaborator/elaborator.ml" (inlined), lines 19-21, characters 2-111
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 131, characters 17-48
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=62
+Raised by primitive operation at Tree.token in file "lib/tree/tree.ml", lines 62-68, characters 4-131
+Called from Lexer.tree.(fun) in file "syntax/lexer/lexer.ml" (inlined), lines 441-442, characters 8-95
+Called from Stdlib__Array.init in file "array.ml" (inlined), line 85, characters 22-27
+Called from Lexer.tree in file "syntax/lexer/lexer.ml", lines 432-442, characters 4-423
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 11-60
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=62
+Raised by primitive operation at Typing.create in file "semantics/typing/typing.ml" (inlined), line 50, characters 2-79
+Called from Typing.create in file "semantics/typing/typing.ml" (inlined), lines 46-50, characters 11-286
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", line 121, characters 15-42
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=61
+Raised by primitive operation at Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", lines 130-149, characters 4-818
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=57
+Raised by primitive operation at Typing.evaluate in file "semantics/typing/typing.ml", line 89, characters 18-32
+Called from Typing.define_prepared in file "semantics/typing/typing.ml", line 298, characters 14-39
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 145, characters 12-54
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=57
+Raised by primitive operation at Tree.node in file "lib/tree/tree.ml", lines 85-91, characters 4-156
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 11-60
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=56
+Raised by primitive operation at Source.slice in file "lib/source/source.ml", line 16, characters 41-78
+Called from Interner.intern in file "lib/interner/interner.ml", line 107, characters 14-48
+Called from Elaborator.symbol in file "semantics/elaborator/elaborator.ml" (inlined), lines 19-21, characters 2-111
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 131, characters 17-48
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=53
+Raised by primitive operation at Typing.infer_value in file "semantics/typing/typing.ml", line 165, characters 6-29
+Called from Typing.validated_type in file "semantics/typing/typing.ml" (inlined), line 234, characters 19-55
+Called from Typing.prepare in file "semantics/typing/typing.ml" (inlined), line 248, characters 12-39
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 137, characters 12-44
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=53
+Raised by primitive operation at Stdlib__Hashtbl.create in file "hashtbl.ml" (inlined), line 93, characters 2-72
+Called from Stdlib__Hashtbl.create in file "hashtbl.ml" (inlined), lines 86-93, characters 11-234
+Called from Stdlib__Hashtbl.Make.create in file "hashtbl.ml" (inlined), line 502, characters 20-43
+Called from Tree.create_store in file "lib/tree/tree.ml" (inlined), line 38, characters 38-71
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 22-53
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=52
+Raised by primitive operation at Surface.parse in file "syntax/surface/surface.ml", line 256, characters 15-72
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=51
+Raised by primitive operation at Typing.infer_value in file "semantics/typing/typing.ml", line 165, characters 6-29
+Called from Typing.check_value in file "semantics/typing/typing.ml", line 199, characters 8-67
+Called from Typing.define_prepared in file "semantics/typing/typing.ml", line 297, characters 2-41
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 145, characters 12-54
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=50
+Raised by primitive operation at Stdlib__Bytes.sub in file "bytes.ml" (inlined), line 86, characters 12-22
+Called from Stdlib__String.sub in file "string.ml" (inlined), line 52, characters 2-23
+Called from Source.slice in file "lib/source/source.ml", line 16, characters 46-78
+Called from Interner.intern in file "lib/interner/interner.ml", line 107, characters 14-48
+Called from Elaborator.symbol in file "semantics/elaborator/elaborator.ml" (inlined), lines 19-21, characters 2-111
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 131, characters 17-48
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=50
+Raised by primitive operation at Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 123-127, characters 4-118
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=50
+Raised by primitive operation at Surface.universe in file "syntax/surface/surface.ml", line 123, characters 21-32
+Called from Surface.atom in file "syntax/surface/surface.ml", line 164, characters 14-42
+Called from Surface.application in file "syntax/surface/surface.ml", line 136, characters 19-49
+Called from Surface.expression in file "syntax/surface/surface.ml", line 128, characters 13-54
+Called from Surface.parse in file "syntax/surface/surface.ml", line 288, characters 20-65
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=48
+Raised by primitive operation at Stdlib__Bytes.sub in file "bytes.ml" (inlined), line 86, characters 12-22
+Called from Stdlib__String.sub in file "string.ml" (inlined), line 52, characters 2-23
+Called from Lexer.text in file "syntax/lexer/lexer.ml" (inlined), line 101, characters 2-52
+Called from Surface.parse in file "syntax/surface/surface.ml", line 293, characters 51-75
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=47
+Raised by primitive operation at Surface.atom in file "syntax/surface/surface.ml", line 165, characters 24-38
+Called from Surface.application in file "syntax/surface/surface.ml", line 136, characters 19-49
+Called from Surface.expression in file "syntax/surface/surface.ml", line 128, characters 13-54
+Called from Surface.parse in file "syntax/surface/surface.ml", line 310, characters 15-65
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=47
+Raised by primitive operation at Check.parse.(fun) in file "services/check/check.ml", lines 108-114, characters 8-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=47
+Raised by primitive operation at Elaborator.lower in file "semantics/elaborator/elaborator.ml", line 50, characters 30-47
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 135, characters 23-63
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=46
+Raised by primitive operation at Typing.evaluate in file "semantics/typing/typing.ml", line 89, characters 18-32
+Called from Typing.validated_type in file "semantics/typing/typing.ml" (inlined), line 235, characters 2-28
+Called from Typing.prepare in file "semantics/typing/typing.ml" (inlined), line 248, characters 12-39
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 137, characters 12-44
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=46
+Raised by primitive operation at Typing.define_prepared in file "semantics/typing/typing.ml", line 308, characters 26-53
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 145, characters 12-54
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=44
+Raised by primitive operation at Elaborator.lower in file "semantics/elaborator/elaborator.ml", line 50, characters 30-47
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 142, characters 8-80
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=41
+Raised by primitive operation at Tree.create_store in file "lib/tree/tree.ml" (inlined), line 38, characters 2-73
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 22-53
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=39
+Raised by primitive operation at Interner.grow in file "lib/interner/interner.ml", line 64, characters 18-42
+Called from Interner.intern in file "lib/interner/interner.ml", line 101, characters 6-19
+Called from Elaborator.symbol in file "semantics/elaborator/elaborator.ml" (inlined), lines 19-21, characters 2-111
+Called from Elaborator.check.(fun) in file "semantics/elaborator/elaborator.ml", line 131, characters 17-48
+Called from Stdlib__List.iter in file "list.ml" (inlined), line 119, characters 12-15
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", lines 129-150, characters 2-862
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=38
+Raised by primitive operation at Surface.parse in file "syntax/surface/surface.ml", lines 314-319, characters 2-137
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=38
+Raised by primitive operation at Elaborator.check in file "semantics/elaborator/elaborator.ml", line 151, characters 2-50
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=37
+Raised by primitive operation at Check.from_surface.(fun) in file "services/check/check.ml", line 124, characters 15-36
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=25
+Raised by primitive operation at Check.from_surface.(fun) in file "services/check/check.ml", line 124, characters 12-36
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=25
+Raised by primitive operation at Tree.node in file "lib/tree/tree.ml", line 90, characters 23-62
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 11-60
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=25
+Raised by primitive operation at Tree.token in file "lib/tree/tree.ml", line 67, characters 20-37
+Called from Lexer.tree.(fun) in file "syntax/lexer/lexer.ml" (inlined), lines 441-442, characters 8-95
+Called from Stdlib__Array.init in file "array.ml" (inlined), line 85, characters 22-27
+Called from Lexer.tree in file "syntax/lexer/lexer.ml", lines 432-442, characters 4-423
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 11-60
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=23
+Raised by primitive operation at Check.scan.(fun) in file "services/check/check.ml" (inlined), line 105, characters 46-79
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.scan in file "services/check/check.ml", line 105, characters 29-80
+Called from Check.run in file "services/check/check.ml" (inlined), line 129, characters 14-38
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=19
+Raised by primitive operation at Interner.create_with_limits in file "lib/interner/interner.ml", line 24, characters 12-18
+Called from Interner.create in file "lib/interner/interner.ml" (inlined), lines 36-38, characters 2-116
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", line 125, characters 14-47
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=18
+Raised by primitive operation at Check.parse.(fun) in file "services/check/check.ml", line 112, characters 14-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=16
+Raised by primitive operation at Tree.create_store in file "lib/tree/tree.ml" (inlined), line 38, characters 12-18
+Called from Surface.parse in file "syntax/surface/surface.ml", line 318, characters 22-53
+Called from Surface.parse in file "syntax/surface/surface.ml" (inlined), lines 251-319, characters 10-2539
+Called from Check.parse.(fun) in file "services/check/check.ml", line 112, characters 17-39
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.parse in file "services/check/check.ml", lines 108-114, characters 2-279
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 18-32
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
+heap=minor word_samples=11
+Raised by primitive operation at Interner.create_with_limits in file "lib/interner/interner.ml", line 32, characters 14-29
+Called from Interner.create in file "lib/interner/interner.ml" (inlined), lines 36-38, characters 2-116
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml", line 125, characters 14-47
+Called from Elaborator.check in file "semantics/elaborator/elaborator.ml" (inlined), lines 120-151, characters 10-1149
+Called from Check.from_surface.(fun) in file "services/check/check.ml", line 123, characters 28-69
+Called from Check.guard in file "services/check/check.ml" (inlined), line 89, characters 6-15
+Called from Check.from_surface in file "services/check/check.ml", lines 118-126, characters 2-366
+Called from Check.from_surface in file "services/check/check.ml" (inlined), lines 116-126, characters 17-464
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 33-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run.(fun) in file "services/check/check.ml" (inlined), line 130, characters 6-65
+Called from Stdlib__Result.bind in file "result.ml" (inlined), line 30, characters 36-39
+Called from Check.run in file "services/check/check.ml" (inlined), lines 129-130, characters 2-120
+Called from Dune__exe__Performance.checking.(fun) in file "tools/performance.ml", line 145, characters 42-60
+Called from Dune__exe__Performance.repeat in file "tools/performance.ml", line 8, characters 28-65
+Called from Dune__exe__Performance.profile.run in file "tools/performance.ml", line 248, characters 19-42
