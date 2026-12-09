@@ -14,6 +14,7 @@ specifications beside implementation sources and retain the project's MIT notice
 | `interner` | Owner-scoped canonical spellings | `source` |
 | `source` | Immutable source snapshots and byte ranges | None |
 | `test_support` | Named cases and assertions for unit tests | None; test-only package |
+| `text_index` | Bounded byte/UTF-16 position conversion | `source`, `utf8` |
 | `tree` | Lossless green/red storage and structural queries | `source` |
 | `utf8` | Allocation-free scalar decoding and bytewise error recovery | None |
 

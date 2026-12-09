@@ -1,0 +1,20 @@
+(library
+ (name text_index)
+ (public_name agx-text-index)
+ (modules text_index)
+ (libraries agx-source agx-utf8)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name text_index_test)
+ (modules text_index_test)
+ (libraries agx-text-index agx-test-support))
+
+(install
+ (section lib)
+ (files text_index.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))

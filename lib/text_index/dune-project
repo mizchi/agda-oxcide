@@ -1,0 +1,3 @@
+(lang dune 3.20)
+(name agx-text-index)
+(package (name agx-text-index) (license MIT))
