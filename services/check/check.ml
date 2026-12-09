@@ -85,21 +85,8 @@ let lexical_diagnostic tokens =
         }
   | [] -> None
 
-let run ?(max_bytes = 16 * 1024 * 1024) ?(max_steps = 1_000_000) ?solve source =
-  try
-    let tokens = Lexer.scan ~max_bytes source in
-    match lexical_diagnostic tokens with
-    | Some diagnostic -> Error diagnostic
-    | None -> (
-        try
-          let syntax = Surface.parse tokens in
-          let semantics = Elaborator.check ~max_steps ?solve syntax in
-          Ok { syntax; semantics }
-        with
-        | Surface.Error diagnostic ->
-            at_token tokens Syntax diagnostic.token diagnostic.message
-        | Elaborator.Error diagnostic ->
-            at_token tokens Typing diagnostic.token diagnostic.message)
+let guard action =
+  try action ()
   with
   | Lexer.Resource_exhausted _ | Surface.Resource_exhausted
   | Elaborator.Resource_exhausted | Kernel.Resource_exhausted _
@@ -114,3 +101,30 @@ let run ?(max_bytes = 16 * 1024 * 1024) ?(max_steps = 1_000_000) ?solve source =
         column = 1;
         message = "checking resource budget exhausted";
       }
+
+let scan ?max_bytes source = guard (fun () -> Ok (Lexer.scan ?max_bytes source))
+
+let parse tokens =
+  guard (fun () ->
+      match lexical_diagnostic tokens with
+      | Some diagnostic -> Error diagnostic
+      | None -> (
+          try Ok (Surface.parse tokens)
+          with Surface.Error diagnostic ->
+            at_token tokens Syntax diagnostic.token diagnostic.message))
+
+let from_surface ?(max_steps = 1_000_000) ?solve syntax =
+  let tokens = Surface.tokens syntax in
+  guard (fun () ->
+      match lexical_diagnostic tokens with
+      | Some diagnostic -> Error diagnostic
+      | None -> (
+          try
+            let semantics = Elaborator.check ~max_steps ?solve syntax in
+            Ok { syntax; semantics }
+          with Elaborator.Error diagnostic ->
+            at_token tokens Typing diagnostic.token diagnostic.message))
+
+let run ?max_bytes ?max_steps ?solve source =
+  Result.bind (scan ?max_bytes source) (fun tokens ->
+      Result.bind (parse tokens) (from_surface ?max_steps ?solve))

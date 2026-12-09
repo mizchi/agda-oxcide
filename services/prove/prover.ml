@@ -75,7 +75,7 @@ let render names term =
   print names term;
   Builder.contents builder
 
-let run ?max_bytes ?max_steps ?(max_search = 4096) ?(max_goals = 64) source =
+let search ?(max_search = 4096) ?(max_goals = 64) check =
   if max_search < 0 || max_goals < 0 then
     invalid_arg "Prover.run: negative limit";
   let remaining = ref max_search in
@@ -91,7 +91,7 @@ let run ?max_bytes ?max_steps ?(max_search = 4096) ?(max_goals = 64) source =
         Some term
   in
   try
-    match Check.run ?max_bytes ?max_steps ~solve source with
+    match check solve with
     | Error diagnostic -> Error diagnostic
     | Ok checked ->
         let solutions =
@@ -104,10 +104,18 @@ let run ?max_bytes ?max_steps ?(max_search = 4096) ?(max_goals = 64) source =
   with Search_limit ->
     Error
       {
-        kind = Check.Resource;
+        Check.kind = Check.Resource;
         start = 0;
         length = 0;
         line = 1;
         column = 1;
         message = "proof search or output budget exhausted";
       }
+
+let run ?max_bytes ?max_steps ?max_search ?max_goals source =
+  search ?max_search ?max_goals (fun solve ->
+      Check.run ?max_bytes ?max_steps ~solve source)
+
+let from_surface ?max_steps ?max_search ?max_goals syntax =
+  search ?max_search ?max_goals (fun solve ->
+      Check.from_surface ?max_steps ~solve syntax)

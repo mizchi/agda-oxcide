@@ -44,6 +44,16 @@ let suppressed_lexical_messages_do_not_become_clean () =
         "suppressed failure changed category"
   | None -> fail "suppressed lexical errors became clean"
 
+let checking_reuses_the_exact_surface_owner () =
+  let tokens =
+    Result.get_ok (Check.scan (Source.of_string "U : Set₁\nU = Set"))
+  in
+  let syntax = Result.get_ok (Check.parse tokens) in
+  let checked = Result.get_ok (Check.from_surface syntax) in
+  same syntax (Check.syntax checked);
+  same tokens (Surface.tokens (Check.syntax checked));
+  equal_int ~expected:1 (Check.declarations checked)
+
 let () =
   run "check"
     [
@@ -54,4 +64,6 @@ let () =
         syntax_goals_and_resource_failures_are_not_success;
       case "suppressed lexical messages do not become clean"
         suppressed_lexical_messages_do_not_become_clean;
+      case "checking reuses the exact surface owner"
+        checking_reuses_the_exact_surface_owner;
     ]

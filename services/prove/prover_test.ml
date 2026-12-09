@@ -46,6 +46,13 @@ let search_limits_are_distinct_from_no_candidate () =
         "search exhaustion became a type error"
   | Ok _ -> fail "exhausted proof search succeeded"
 
+let proof_search_reuses_cached_surface_views () =
+  let tokens = Lexer.scan (Source.of_string "id : (A : Set) → A → A\nid = ?") in
+  let syntax = Result.get_ok (Check.parse tokens) in
+  let result = Result.get_ok (Prover.from_surface syntax) in
+  same syntax (Check.syntax result.checked);
+  equal_int ~expected:1 (List.length result.solutions)
+
 let () =
   run "prover"
     [
@@ -57,4 +64,6 @@ let () =
         unprovable_and_malicious_candidates_never_publish;
       case "search limits differ from no candidate found"
         search_limits_are_distinct_from_no_candidate;
+      case "proof search reuses cached surface views"
+        proof_search_reuses_cached_surface_views;
     ]

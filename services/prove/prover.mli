@@ -15,3 +15,10 @@ val run :
   (t, Check.diagnostic) result
 (** Bounded function-introduction and assumption search. Every candidate is
     checked again as part of the completed definition before results publish. *)
+
+val from_surface :
+  ?max_steps:int ->
+  ?max_search:int ->
+  ?max_goals:int ->
+  Surface.t ->
+  (t, Check.diagnostic) result
