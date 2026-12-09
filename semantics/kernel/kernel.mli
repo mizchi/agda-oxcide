@@ -1,0 +1,41 @@
+type visibility = Explicit | Implicit
+
+type term =
+  | Var of int
+  | Global of int
+  | Sort of int
+  | Pi of visibility * term * term
+  | Lam of visibility * term
+  | App of visibility * term * term
+
+type error =
+  | Unbound_variable of int
+  | Unknown_global of int
+  | Expected_type
+  | Cannot_infer_lambda
+  | Not_a_function
+  | Visibility_mismatch
+  | Type_mismatch
+  | Invalid_universe
+
+exception Error of error
+
+type resource = Steps | Depth | Globals
+
+exception Resource_exhausted of resource
+
+type t
+
+val create : ?max_steps:int -> ?max_depth:int -> ?max_globals:int -> unit -> t
+val globals : t -> int
+
+val define : t -> type_:term -> body:term -> int
+(** Validate the annotation and body before publishing an acyclic definition.
+    References can only name earlier checked globals. *)
+
+val check : t -> type_:term -> term -> unit
+val infer : t -> term -> term
+val normalize : t -> type_:term -> term -> term
+val global_type : t -> int -> term
+val definition : t -> int -> term
+val error_message : error -> string
