@@ -9,7 +9,7 @@
 (test
  (name interner_test)
  (modules interner_test)
- (libraries agx-interner))
+ (libraries agx-interner agx-test-support))
 
 (install
  (section lib)

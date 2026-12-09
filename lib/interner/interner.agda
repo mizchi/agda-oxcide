@@ -2,7 +2,7 @@
 
 module interner where
 
-open import Agda.Builtin.Nat using (Nat; zero; suc)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Maybe using (Maybe; just; nothing)
@@ -68,3 +68,46 @@ intern-found fresh bytes entries with lookup bytes entries in evidence
 hit-preserves-table : (fresh existing : Nat) (bytes : List Nat) (entries : List Entry) →
   lookup bytes entries ≡ just existing → intern fresh bytes entries ≡ interned existing entries
 hit-preserves-table fresh existing bytes entries evidence rewrite evidence = refl
+
+-- Model a single immutable quota. The implementation applies independent quotas
+-- to retained bytes, spelling length, and collision chains. Machine integers,
+-- array resizing, and exception atomicity require executable conformance checks.
+data _≤_ : Nat → Nat → Set where
+  zero≤ : {n : Nat} → zero ≤ n
+  suc≤ : {m n : Nat} → m ≤ n → suc m ≤ suc n
+
+≤-reflexive : (n : Nat) → n ≤ n
+≤-reflexive zero = zero≤
+≤-reflexive (suc n) = suc≤ (≤-reflexive n)
+
+≤-weaken : {m n : Nat} → m ≤ n → m ≤ suc n
+≤-weaken zero≤ = zero≤
+≤-weaken (suc≤ evidence) = suc≤ (≤-weaken evidence)
+
+reserve : Nat → Nat → Maybe Nat
+reserve remaining zero = just remaining
+reserve zero (suc requested) = nothing
+reserve (suc remaining) (suc requested) = reserve remaining requested
+
+reservation-does-not-add-credit : (remaining requested left : Nat) →
+  reserve remaining requested ≡ just left → left ≤ remaining
+reservation-does-not-add-credit remaining zero .remaining refl = ≤-reflexive remaining
+reservation-does-not-add-credit zero (suc requested) left ()
+reservation-does-not-add-credit (suc remaining) (suc requested) left evidence =
+  ≤-weaken (reservation-does-not-add-credit remaining requested left evidence)
+
+reservation-conserves-credit : (remaining requested left : Nat) →
+  reserve remaining requested ≡ just left → requested + left ≡ remaining
+reservation-conserves-credit remaining zero .remaining refl = refl
+reservation-conserves-credit zero (suc requested) left ()
+reservation-conserves-credit (suc remaining) (suc requested) left evidence
+  rewrite reservation-conserves-credit remaining requested left evidence = refl
+
+charge : Nat → Nat → Nat
+charge remaining requested with reserve remaining requested
+... | just left = left
+... | nothing = remaining
+
+rejected-charge-preserves-credit : (remaining requested : Nat) →
+  reserve remaining requested ≡ nothing → charge remaining requested ≡ remaining
+rejected-charge-preserves-credit remaining requested evidence rewrite evidence = refl
