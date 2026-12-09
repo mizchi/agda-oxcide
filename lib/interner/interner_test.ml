@@ -152,6 +152,22 @@ let dense_identities_are_canonical_and_owner_scoped () =
   invalid_argument (fun () ->
       ignore (Interner.index (Interner.create ~capacity:1) first))
 
+let lookup_misses_do_not_consume_capacity_or_identity () =
+  let table = Interner.create ~capacity:1 in
+  let lookup text =
+    Interner.lookup table (Source.of_string text) ~start:0
+      ~length:(String.length text)
+  in
+  for _ = 1 to 100 do
+    require (lookup "missing" = None) "a missing spelling was invented"
+  done;
+  equal_int ~expected:0 (Interner.length table);
+  equal_int ~expected:0 (Interner.retained_bytes table);
+  let symbol = intern table "present" in
+  same symbol (Option.get (lookup "present"));
+  require (lookup "missing" = None) "a full table inserted a miss";
+  equal_int ~expected:0 (Interner.index table symbol)
+
 let () =
   run "interner"
     [
@@ -175,4 +191,6 @@ let () =
         oversized_accounting_limits_do_not_overflow;
       case "dense identities are canonical and owner-scoped"
         dense_identities_are_canonical_and_owner_scoped;
+      case "lookup misses do not consume capacity or identity"
+        lookup_misses_do_not_consume_capacity_or_identity;
     ]

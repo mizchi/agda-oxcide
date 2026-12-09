@@ -28,6 +28,11 @@ val intern : t -> Source.t -> start:int -> length:int -> symbol
     limit even when other limits have space. *)
 
 val text : t -> symbol -> string
+
+val lookup : t -> Source.t -> start:int -> length:int -> symbol option
+(** Read without inserting or consuming retained-byte or identity budgets. Range
+    and spelling limits still apply. *)
+
 val same : symbol -> symbol -> bool
 
 val index : t -> symbol -> int

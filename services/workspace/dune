@@ -1,0 +1,27 @@
+(library
+ (name workspace)
+ (public_name agx-services.workspace)
+ (modules workspace)
+ (libraries
+  agx-source
+  agx-utf8
+  agx-interner
+  agx-incremental
+  agx-text-index
+  agx-syntax.lexer
+  agx-syntax.surface
+  agx-services.check
+  agx-services.format
+  agx-services.lint
+  agx-services.prove)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name workspace_test)
+ (modules workspace_test)
+ (libraries agx-services.workspace agx-test-support))
+
+(install
+ (section lib)
+ (files workspace.agda))

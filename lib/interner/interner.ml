@@ -69,18 +69,28 @@ let grow interner =
       interner.buckets;
     interner.buckets <- buckets)
 
-let intern interner source ~start ~length =
+let[@zero_alloc] hash_slice interner source ~start ~length =
   if
     start < 0 || length < 0
     || start > Source.length source
     || length > Source.length source - start
-  then invalid_arg "Interner.intern: invalid byte range";
+  then invalid_arg "Interner: invalid byte range";
   if length > interner.max_length then raise (Resource_exhausted Spelling_bytes);
   let hash = ref interner.seed in
   for index = start to start + length - 1 do
     hash := !hash lxor Char.code (Source.byte source index) * 65599 land max_int
   done;
-  let hash = !hash in
+  !hash
+
+let lookup interner source ~start ~length =
+  let hash = hash_slice interner source ~start ~length in
+  let bucket = interner.buckets.(bucket_index hash interner.buckets) in
+  match find hash source start length bucket with
+  | symbol -> Some symbol
+  | exception Not_found -> None
+
+let intern interner source ~start ~length =
+  let hash = hash_slice interner source ~start ~length in
   let bucket = interner.buckets.(bucket_index hash interner.buckets) in
   match find hash source start length bucket with
   | symbol -> symbol
