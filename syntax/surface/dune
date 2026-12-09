@@ -14,7 +14,3 @@
 (install
  (section lib)
  (files surface.agda))
-
-(install
- (section share)
- (files ../../LICENSE))

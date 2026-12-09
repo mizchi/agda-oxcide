@@ -22,7 +22,3 @@
 (install
  (section lib)
  (files check.agda))
-
-(install
- (section share)
- (files ../../LICENSE))

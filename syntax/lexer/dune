@@ -14,7 +14,3 @@
 (install
  (section lib)
  (files lexer.agda))
-
-(install
- (section share)
- (files ../../LICENSE))

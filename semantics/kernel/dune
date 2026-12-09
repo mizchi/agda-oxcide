@@ -13,7 +13,3 @@
 (install
  (section lib)
  (files kernel.agda))
-
-(install
- (section share)
- (files ../../LICENSE))

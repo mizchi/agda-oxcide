@@ -19,7 +19,3 @@
 (install
  (section lib)
  (files elaborator.agda))
-
-(install
- (section share)
- (files ../../LICENSE))
