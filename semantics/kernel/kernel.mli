@@ -25,6 +25,7 @@ type resource = Steps | Depth | Globals
 exception Resource_exhausted of resource
 
 type t
+type expected
 
 val create : ?max_steps:int -> ?max_depth:int -> ?max_globals:int -> unit -> t
 val globals : t -> int
@@ -32,6 +33,15 @@ val globals : t -> int
 val define : t -> type_:term -> body:term -> int
 (** Validate the annotation and body before publishing an acyclic definition.
     References can only name earlier checked globals. *)
+
+val prepare : t -> term -> expected
+val visibility : expected -> visibility option
+
+val enter : expected -> expected
+(** Open a dependent codomain with a fresh neutral local. *)
+
+val define_prepared : expected -> body:term -> int
+(** Only a root expected type can publish a checked global. *)
 
 val check : t -> type_:term -> term -> unit
 val infer : t -> term -> term

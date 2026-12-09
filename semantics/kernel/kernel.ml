@@ -56,11 +56,15 @@ let tick kernel depth =
   if kernel.remaining = 0 then raise (Resource_exhausted Steps);
   kernel.remaining <- kernel.remaining - 1
 
+let rec lookup_at values remaining requested =
+  match values with
+  | value :: _ when remaining = 0 -> value
+  | _ :: rest -> lookup_at rest (remaining - 1) requested
+  | [] -> raise (Error (Unbound_variable requested))
+
 let lookup values index =
   if index < 0 then raise (Error (Unbound_variable index));
-  match List.nth_opt values index with
-  | Some value -> value
-  | None -> raise (Error (Unbound_variable index))
+  lookup_at values index index
 
 let binding kernel index =
   if index < 0 || index >= kernel.count then
@@ -229,6 +233,29 @@ let validated_type kernel type_ =
   ignore (universe (infer_value kernel 0 [] [] 0 type_));
   evaluate kernel 0 [] type_
 
+type expected = { kernel : t; type_ : value; level : int }
+
+let prepare kernel type_ =
+  { kernel; type_ = validated_type kernel type_; level = 0 }
+
+let visibility expected =
+  match expected.type_ with
+  | Function (visibility, _, _) -> Some visibility
+  | _ -> None
+
+let enter expected =
+  tick expected.kernel expected.level;
+  match expected.type_ with
+  | Function (_, _, codomain) ->
+      {
+        expected with
+        level = expected.level + 1;
+        type_ =
+          instantiate expected.kernel (expected.level + 1) codomain
+            (Neutral (Local expected.level));
+      }
+  | _ -> raise (Error Not_a_function)
+
 let check kernel ~type_ term =
   check_value kernel 0 [] [] 0 term (validated_type kernel type_)
 
@@ -238,9 +265,12 @@ let normalize kernel ~type_ term =
   check kernel ~type_ term;
   quote kernel 0 0 (evaluate kernel 0 [] term)
 
-let define kernel ~type_ ~body =
+let define_prepared expected ~body =
+  if expected.level <> 0 then
+    invalid_arg "Kernel.define_prepared: expected a closed root type";
+  let kernel = expected.kernel in
   if kernel.count = kernel.max_globals then raise (Resource_exhausted Globals);
-  let type_ = validated_type kernel type_ in
+  let type_ = expected.type_ in
   check_value kernel 0 [] [] 0 body type_;
   let value = evaluate kernel 0 [] body in
   if kernel.count = Array.length kernel.bindings then (
@@ -256,6 +286,7 @@ let define kernel ~type_ ~body =
   kernel.count <- id + 1;
   id
 
+let define kernel ~type_ ~body = define_prepared (prepare kernel type_) ~body
 let global_type kernel index = quote kernel 0 0 (binding kernel index).type_
 let definition kernel index = (binding kernel index).body
 

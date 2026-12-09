@@ -23,6 +23,9 @@ refusal. Hits remain available when entry and retained-byte budgets are full.
 A resource failure is distinct from an invalid source range and from a semantic
 error. There is no global symbol pool or reset that changes published meanings.
 
+Symbols expose owner-checked dense indices assigned on successful insertion.
+Resolution can use direct slots without introducing another name hash table.
+
 `interner.agda` proves canonical insertion and identity preservation in a list
 model, plus quota monotonicity and credit preservation on refusal. These are
 model laws, not a refinement proof of OxCaml machine arithmetic, bucket indexing,

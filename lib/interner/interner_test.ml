@@ -142,6 +142,16 @@ let oversized_accounting_limits_do_not_overflow () =
   same original (intern table "abc");
   equal_int ~expected:3 (Interner.retained_bytes table)
 
+let dense_identities_are_canonical_and_owner_scoped () =
+  let table = Interner.create ~capacity:3 in
+  let first = intern table "first" in
+  let second = intern table "second" in
+  equal_int ~expected:0 (Interner.index table first);
+  equal_int ~expected:1 (Interner.index table second);
+  equal_int ~expected:0 (Interner.index table (intern table "first"));
+  invalid_argument (fun () ->
+      ignore (Interner.index (Interner.create ~capacity:1) first))
+
 let () =
   run "interner"
     [
@@ -163,4 +173,6 @@ let () =
         owners_ranges_and_limits_are_checked;
       case "large accounting limits do not overflow"
         oversized_accounting_limits_do_not_overflow;
+      case "dense identities are canonical and owner-scoped"
+        dense_identities_are_canonical_and_owner_scoped;
     ]

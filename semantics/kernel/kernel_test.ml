@@ -113,6 +113,18 @@ let resource_refusal_never_publishes_a_definition () =
       ignore (define kernel ~type_:(Sort 1) ~body:(Sort 0)));
   invalid_argument (fun () -> ignore (create ~max_steps:(-1) ()))
 
+let expected_type_cursors_share_checked_semantics () =
+  let kernel = create () in
+  let root = prepare kernel (identity_type Implicit 0) in
+  require (visibility root = Some Implicit) "implicit head was lost";
+  let opened = enter root in
+  require (visibility opened = Some Explicit) "dependent codomain did not open";
+  invalid_argument (fun () ->
+      ignore (define_prepared opened ~body:(identity Explicit)));
+  equal_int ~expected:0 (globals kernel);
+  ignore (define_prepared root ~body:(identity Implicit));
+  equal_int ~expected:1 (globals kernel)
+
 let () =
   run "kernel"
     [
@@ -131,4 +143,6 @@ let () =
       case "visibility is part of typing" visibility_is_part_of_typing;
       case "resource refusal never publishes a definition"
         resource_refusal_never_publishes_a_definition;
+      case "expected-type cursors share checked semantics"
+        expected_type_cursors_share_checked_semantics;
     ]

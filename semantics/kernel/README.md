@@ -5,6 +5,10 @@ lambda abstraction, application, de Bruijn variables, and previously checked
 globals. Universes are stratified and noncumulative. Bidirectional checking
 separates inferable terms from lambdas that require an expected function type.
 
+Opaque expected-type cursors let elaborators and proof assistance inspect
+visibility and open dependent codomains using the same semantic closures. Only
+the original closed root can publish a definition after its body is checked.
+
 Evaluation uses shared closures and environments. Conversion compares semantic
 values, including function eta, without generating text or eagerly normalizing
 the whole module. Global lookup reads already checked semantic values. A global

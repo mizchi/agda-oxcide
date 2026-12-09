@@ -1,4 +1,4 @@
-type symbol = { owner : unit ref; spelling : string; hash : int }
+type symbol = { owner : unit ref; spelling : string; hash : int; index : int }
 
 type t = {
   owner : unit ref;
@@ -98,7 +98,9 @@ let intern interner source ~start ~length =
         | Some spelling -> spelling
         | None -> assert false
       in
-      let symbol = { owner = interner.owner; spelling; hash } in
+      let symbol =
+        { owner = interner.owner; spelling; hash; index = interner.count }
+      in
       interner.buckets.(index) <- symbol :: bucket;
       interner.count <- interner.count + 1;
       interner.bytes <- interner.bytes + length;
@@ -110,3 +112,8 @@ let text interner (symbol : symbol) =
   symbol.spelling
 
 let same left right = left == right
+
+let[@zero_alloc] index interner (symbol : symbol) =
+  if symbol.owner != interner.owner then
+    invalid_arg "Interner.index: foreign owner";
+  symbol.index
