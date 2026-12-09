@@ -76,24 +76,40 @@ let rec lower context locals depth (expression : Surface.expression) =
       let argument = lower context locals (depth + 1) argument in
       Kernel.App (visibility mode, fn, argument)
 
-let rec body context expected locals depth parameters
+type solver =
+  Kernel.expected ->
+  string option list ->
+  Surface.expression ->
+  Kernel.term option
+
+let rec body context solve expected locals depth parameters
     (expression : Surface.expression) =
   if depth > 128 then raise Resource_exhausted;
   match (parameters, expression.form) with
   | [], Surface.Lambda (binder, inner) ->
-      body context expected locals depth [ binder ] inner
+      body context solve expected locals depth [ binder ] inner
+  | [], Surface.Goal -> (
+      match solve with
+      | None -> fail expression.first "unsolved goal"
+      | Some solve -> (
+          let names =
+            List.map (Option.map (Interner.text context.names)) locals
+          in
+          match solve expected names expression with
+          | Some term -> term
+          | None -> fail expression.first "unsolved goal"))
   | [], _ -> lower context locals depth expression
   | parameter :: rest, _ -> (
       match Kernel.visibility expected with
       | Some Kernel.Implicit when parameter.visibility = Surface.Explicit ->
           Kernel.Lam
             ( Kernel.Implicit,
-              body context (Kernel.enter expected) (None :: locals) (depth + 1)
-                parameters expression )
+              body context solve (Kernel.enter expected) (None :: locals)
+                (depth + 1) parameters expression )
       | Some required when required = visibility parameter.visibility ->
           Kernel.Lam
             ( required,
-              body context (Kernel.enter expected)
+              body context solve (Kernel.enter expected)
                 (introduce context locals parameter)
                 (depth + 1) rest expression )
       | Some _ ->
@@ -101,7 +117,7 @@ let rec body context expected locals depth parameters
             "function parameter visibility does not match its type"
       | None -> fail expression.first "too many function parameters")
 
-let check ?(max_steps = 1_000_000) file =
+let check ?(max_steps = 1_000_000) ?solve file =
   let kernel = Kernel.create ~max_steps () in
   let context =
     {
@@ -123,7 +139,7 @@ let check ?(max_steps = 1_000_000) file =
           fail declaration.signature.first (Kernel.error_message error)
       in
       let term =
-        body context expected [] 0 declaration.parameters declaration.body
+        body context solve expected [] 0 declaration.parameters declaration.body
       in
       let global =
         try Kernel.define_prepared expected ~body:term

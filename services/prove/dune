@@ -1,0 +1,23 @@
+(library
+ (name prover)
+ (public_name agx-services.prove)
+ (modules prover)
+ (libraries
+  agx-builder
+  agx-source
+  agx-syntax.lexer
+  agx-syntax.surface
+  agx-semantics.kernel
+  agx-semantics.elaborator
+  agx-services.check)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name prover_test)
+ (modules prover_test)
+ (libraries agx-services.prove agx-test-support))
+
+(install
+ (section lib)
+ (files prover.agda))

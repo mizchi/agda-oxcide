@@ -1,9 +1,9 @@
 exception Input_limit
 exception Stop of int
 
-let usage = "Usage: agx <check|fmt|lint> [OPTIONS] FILE..."
+let usage = "Usage: agx <check|fmt|lint|prove> [OPTIONS] FILE..."
 
-type workflow = Checking | Formatting | Linting
+type workflow = Checking | Formatting | Linting | Proving
 
 let one_line text =
   let limit = ref (min 4096 (String.length text)) in
@@ -52,18 +52,27 @@ let execute mode arguments =
   let remaining_steps = ref 1_000_000 in
   let files = ref [] in
   let check_format = ref false in
+  let remaining_search = ref 4096 in
+  let remaining_goals = ref 64 in
   let nonnegative name target value =
     if value < 0 then raise (Arg.Bad (name ^ " must be nonnegative"));
     target := value
   in
   let options =
-    (if mode = Formatting then
+    (if mode = Proving then
        [
-         ( "--check",
-           Arg.Set check_format,
-           " Check formatting without writing output" );
+         ( "--max-search",
+           Arg.Int (nonnegative "max-search" remaining_search),
+           " Shared proof search budget" );
        ]
      else [])
+    @ (if mode = Formatting then
+         [
+           ( "--check",
+             Arg.Set check_format,
+             " Check formatting without writing output" );
+         ]
+       else [])
     @ [
         ( "-",
           Arg.Unit (fun () -> files := "-" :: !files),
@@ -112,6 +121,26 @@ let execute mode arguments =
                 Printf.printf "checked %s (%d definitions)\n%!" display
                   (Check.declarations result)
             | Error diagnostic -> report display diagnostic)
+        | Proving -> (
+            match
+              Prover.run ~max_bytes:!max_bytes ~max_steps:!remaining_steps
+                ~max_search:!remaining_search ~max_goals:!remaining_goals source
+            with
+            | Error diagnostic -> report display diagnostic
+            | Ok result ->
+                remaining_steps := Check.remaining_steps result.checked;
+                remaining_search := result.remaining_search;
+                remaining_goals :=
+                  !remaining_goals - List.length result.solutions;
+                let tokens = Surface.tokens (Check.syntax result.checked) in
+                List.iter
+                  (fun (solution : Prover.solution) ->
+                    let token = Lexer.token tokens solution.token in
+                    Printf.printf "proof %s:%d:%d\n%s\n%!" display token.#line
+                      token.#column solution.replacement)
+                  result.solutions;
+                if result.solutions = [] then
+                  Printf.printf "no goals %s\n%!" display)
         | Formatting | Linting ->
             let tokens = Lexer.scan ~max_bytes:!max_bytes source in
             (match Check.lexical_diagnostic tokens with
@@ -143,12 +172,13 @@ let main () =
   match Array.to_list Sys.argv with
   | [ _; "--help" ] | [ _; "-h" ] -> print_endline usage
   | [ _; "--version" ] -> print_endline "agx (development)"
-  | _ :: (("check" | "fmt" | "lint") as command) :: _ ->
+  | _ :: (("check" | "fmt" | "lint" | "prove") as command) :: _ ->
       let mode =
         match command with
         | "check" -> Checking
         | "fmt" -> Formatting
-        | _ -> Linting
+        | "lint" -> Linting
+        | _ -> Proving
       in
       execute mode (Array.sub Sys.argv 1 (Array.length Sys.argv - 1))
   | _ -> raise (Arg.Bad usage)

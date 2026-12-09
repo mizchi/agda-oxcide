@@ -56,3 +56,12 @@ expect_exit 1 fmt "$scratch/invalid.agda"
 expect_exit 1 lint "$scratch/goal.agda"
 grep -q 'visible unsolved goal' "$scratch/output"
 echo 'agx: source checking, stdin, bounded input, diagnostics, and exit statuses passed'
+printf 'id : (A : Set) → A → A\nid = ?\n' >"$scratch/proof.agda"
+"$agx" prove "$scratch/proof.agda" >"$scratch/proof"
+grep -q '^proof ' "$scratch/proof"
+candidate=$(sed -n '2p' "$scratch/proof")
+printf 'id : (A : Set) → A → A\nid = %s\n' "$candidate" >"$scratch/completed.agda"
+"$agx" check "$scratch/completed.agda" | grep -q '(1 definitions)'
+expect_exit 3 prove --max-search 0 "$scratch/proof.agda"
+expect_exit 1 prove "$scratch/goal.agda"
+echo 'agx: proof candidates check again through the ordinary source workflow'

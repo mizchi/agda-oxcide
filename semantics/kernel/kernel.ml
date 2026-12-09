@@ -234,10 +234,31 @@ let validated_type kernel type_ =
   ignore (universe (infer_value kernel 0 [] [] 0 type_));
   evaluate kernel 0 [] type_
 
-type expected = { kernel : t; type_ : value; level : int }
+type expected = {
+  kernel : t;
+  type_ : value;
+  level : int;
+  types : value list;
+  environment : value list;
+}
 
 let prepare kernel type_ =
-  { kernel; type_ = validated_type kernel type_; level = 0 }
+  {
+    kernel;
+    type_ = validated_type kernel type_;
+    level = 0;
+    types = [];
+    environment = [];
+  }
+
+let locals expected = expected.level
+
+let accepts expected term =
+  try
+    check_value expected.kernel 0 expected.types expected.environment
+      expected.level term expected.type_;
+    true
+  with Error _ -> false
 
 let visibility expected =
   match expected.type_ with
@@ -247,13 +268,14 @@ let visibility expected =
 let enter expected =
   tick expected.kernel expected.level;
   match expected.type_ with
-  | Function (_, _, codomain) ->
+  | Function (_, domain, codomain) ->
+      let fresh = Neutral (Local expected.level) in
       {
         expected with
         level = expected.level + 1;
-        type_ =
-          instantiate expected.kernel (expected.level + 1) codomain
-            (Neutral (Local expected.level));
+        types = domain :: expected.types;
+        environment = fresh :: expected.environment;
+        type_ = instantiate expected.kernel (expected.level + 1) codomain fresh;
       }
   | _ -> raise (Error Not_a_function)
 

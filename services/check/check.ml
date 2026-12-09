@@ -85,7 +85,7 @@ let lexical_diagnostic tokens =
         }
   | [] -> None
 
-let run ?(max_bytes = 16 * 1024 * 1024) ?(max_steps = 1_000_000) source =
+let run ?(max_bytes = 16 * 1024 * 1024) ?(max_steps = 1_000_000) ?solve source =
   try
     let tokens = Lexer.scan ~max_bytes source in
     match lexical_diagnostic tokens with
@@ -93,7 +93,7 @@ let run ?(max_bytes = 16 * 1024 * 1024) ?(max_steps = 1_000_000) source =
     | None -> (
         try
           let syntax = Surface.parse tokens in
-          let semantics = Elaborator.check ~max_steps syntax in
+          let semantics = Elaborator.check ~max_steps ?solve syntax in
           Ok { syntax; semantics }
         with
         | Surface.Error diagnostic ->

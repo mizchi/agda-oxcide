@@ -125,6 +125,23 @@ let expected_type_cursors_share_checked_semantics () =
   ignore (define_prepared root ~body:(identity Implicit));
   equal_int ~expected:1 (globals kernel)
 
+let open_candidates_use_the_typed_context_and_shared_budget () =
+  let expected =
+    prepare (create ()) (identity_type Explicit 0) |> enter |> enter
+  in
+  equal_int ~expected:2 (locals expected);
+  require (accepts expected (Var 0)) "the local inhabitant was refused";
+  require
+    (not (accepts expected (Var 1)))
+    "a type was mistaken for its inhabitant";
+  let expected = prepare (create ~max_steps:8 ()) (Sort 0) in
+  raises ~expected:"shared kernel fuel exhaustion"
+    ~matches:(function Resource_exhausted Steps -> true | _ -> false)
+    (fun () ->
+      for _ = 1 to 100 do
+        ignore (accepts expected (Var 0))
+      done)
+
 let () =
   run "kernel"
     [
@@ -145,4 +162,6 @@ let () =
         resource_refusal_never_publishes_a_definition;
       case "expected-type cursors share checked semantics"
         expected_type_cursors_share_checked_semantics;
+      case "open candidates use typed context and shared fuel"
+        open_candidates_use_the_typed_context_and_shared_budget;
     ]

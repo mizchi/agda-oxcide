@@ -4,7 +4,13 @@ type diagnostic = { token : int; message : string }
 exception Error of diagnostic
 exception Resource_exhausted
 
-val check : ?max_steps:int -> Surface.t -> t
+type solver =
+  Kernel.expected ->
+  string option list ->
+  Surface.expression ->
+  Kernel.term option
+
+val check : ?max_steps:int -> ?solve:solver -> Surface.t -> t
 val declarations : t -> int
 
 val kernel : t -> Kernel.t

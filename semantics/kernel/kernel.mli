@@ -37,6 +37,11 @@ val define : t -> type_:term -> body:term -> int
 
 val prepare : t -> term -> expected
 val visibility : expected -> visibility option
+val locals : expected -> int
+
+val accepts : expected -> term -> bool
+(** Check an open candidate against the cursor's typed local context. Refusal
+    consumes work; resource exhaustion propagates instead of becoming false. *)
 
 val enter : expected -> expected
 (** Open a dependent codomain with a fresh neutral local. *)

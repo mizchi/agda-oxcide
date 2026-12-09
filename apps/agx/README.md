@@ -15,6 +15,12 @@ FILE...` checks without modifying input. `agx lint FILE...` reports style issues
 and visible goals using the same token origins and formatting fixes. These are
 initial rule sets, not a complete pretty-printer or semantic linter.
 
+`agx prove FILE...` searches function-body goals using function introduction and
+local assumptions. It prints complete candidate source only after the module
+checks with those candidates installed. It never modifies the input. Search and
+goal budgets are shared across files; `--max-search` controls search work. This
+is not yet general application, equality, or metavariable proof search.
+
 Exit statuses are 0 success, 1 rejected source or tooling diagnostics, 2 invalid usage, 3 exhausted
 resource budget, 4 I/O failure, and 70 internal failure. The safe model records
 that protocol; it does not refine OS input or the entire executable.
