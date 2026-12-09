@@ -2,3 +2,8 @@
  (name source_test)
  (modules source_test)
  (libraries agx_core))
+
+(test
+ (name tree_test)
+ (modules tree_test)
+ (libraries agx_core))
