@@ -1,0 +1,20 @@
+(library
+ (name formatter)
+ (public_name agx-services.format)
+ (modules formatter)
+ (libraries agx-builder agx-source agx-syntax.lexer)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name formatter_test)
+ (modules formatter_test)
+ (libraries
+  agx-services.format
+  agx-semantics.elaborator
+  agx-syntax.surface
+  agx-test-support))
+
+(install
+ (section lib)
+ (files formatter.agda))

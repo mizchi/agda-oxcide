@@ -1,0 +1,16 @@
+(library
+ (name linter)
+ (public_name agx-services.lint)
+ (modules linter)
+ (libraries agx-source agx-utf8 agx-syntax.lexer agx-services.format)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name linter_test)
+ (modules linter_test)
+ (libraries agx-services.lint agx-test-support))
+
+(install
+ (section lib)
+ (files linter.agda))
