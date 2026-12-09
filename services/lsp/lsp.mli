@@ -6,8 +6,9 @@ val handle : t -> Json.t -> step
 
 val receive : t -> string -> step
 (** A serial LSP session over the shared workspace. Full-text synchronization,
-    versioned diagnostics, formatting edits, and flat document symbols use the
-    same cached syntax. Only implemented capabilities are advertised. *)
+    versioned diagnostics, formatting edits, flat document symbols, and checked
+    proof actions use the same cached syntax. Proof actions require negotiated
+    support for code-action literals and versioned document edits. *)
 
 val serve : in_channel -> out_channel -> int
 (** Serve framed messages until exit or EOF. Protocol output is framed JSON

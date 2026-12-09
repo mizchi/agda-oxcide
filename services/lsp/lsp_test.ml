@@ -224,6 +224,181 @@ let framed_sessions_keep_stdout_free_of_unframed_text () =
           done;
           equal_int ~expected:3 !replies))
 
+let proof_capabilities =
+  object_
+    [
+      ( "workspace",
+        object_
+          [ ("workspaceEdit", object_ [ ("documentChanges", Json.bool true) ]) ]
+      );
+      ( "textDocument",
+        object_
+          [
+            ( "codeAction",
+              object_
+                [
+                  ( "codeActionLiteralSupport",
+                    object_
+                      [
+                        ( "codeActionKind",
+                          object_
+                            [
+                              ("valueSet", Json.array [ Json.string "quickfix" ]);
+                            ] );
+                      ] );
+                ] );
+          ] );
+    ]
+
+let initialize_proofs session =
+  call session "initialize" (object_ [ ("capabilities", proof_capabilities) ])
+
+let action_params ?(only = [ "quickfix" ]) first last =
+  let point column =
+    object_ [ ("line", Json.int 1); ("character", Json.int column) ]
+  in
+  object_
+    [
+      ("textDocument", identifier);
+      ("range", object_ [ ("start", point first); ("end", point last) ]);
+      ( "context",
+        object_
+          [
+            ("diagnostics", Json.array []);
+            ("only", Json.array (List.map Json.string only));
+          ] );
+    ]
+
+let edits_from_action value =
+  match value with
+  | Json.Array [ action ] -> (
+      match field (field action "edit") "documentChanges" with
+      | Json.Array [ document ] -> document
+      | _ -> fail "missing versioned document edit")
+  | _ -> fail "expected one checked proof action"
+
+let checked_proof_actions_reuse_queries_and_recheck_as_source () =
+  let workspace = Workspace.create () in
+  let session = Lsp.create ~workspace () in
+  let capabilities =
+    field (result (initialize_proofs session)) "capabilities"
+  in
+  require
+    (field capabilities "codeActionProvider" = Json.bool true)
+    "proof actions were not negotiated";
+  ignore (open_document session goal);
+  let action =
+    result (call session "textDocument/codeAction" (action_params 9 9))
+  in
+  let edit = edits_from_action action in
+  equal_int ~expected:1 (int_field (field edit "textDocument") "version");
+  let document = Option.get (Workspace.find workspace ~uri) in
+  let index = Workspace.positions document in
+  let replacement =
+    match field edit "edits" with
+    | Json.Array [ edit ] ->
+        let range = field edit "range" in
+        let offset name =
+          let point = field range name in
+          Text_index.byte_offset index ~line:(int_field point "line")
+            ~character:(int_field point "character")
+        in
+        let start = offset "start" in
+        let finish = offset "end" in
+        let inserted =
+          match field edit "newText" with
+          | Json.String value -> value
+          | _ -> fail "missing proof text"
+        in
+        Result.get_ok
+          (Source.replace
+             (Workspace.source document)
+             ~start ~removed:(finish - start) ~inserted)
+    | _ -> fail "expected one goal edit"
+  in
+  require
+    (Result.is_ok (Check.run replacement))
+    "returned proof edit does not check as source";
+  ignore (replace session 2 goal);
+  let refreshed =
+    edits_from_action
+      (result (call session "textDocument/codeAction" (action_params 9 9)))
+  in
+  equal_int ~expected:2 (int_field (field refreshed "textDocument") "version");
+  equal_int ~expected:1 (Workspace.statistics document).proofs;
+  equal_int ~expected:1 (Workspace.statistics document).parses;
+  ignore (replace session 3 (Source.text replacement));
+  require
+    (Result.is_ok (Workspace.check document))
+    "accepted edit did not clear the goal"
+
+let proof_actions_respect_capabilities_ranges_and_failure () =
+  let plain = Lsp.create () in
+  ignore (initialize plain);
+  equal_int ~expected:(-32601)
+    (error_code (call plain "textDocument/codeAction" (action_params 9 9)));
+  let session = Lsp.create () in
+  ignore (initialize_proofs session);
+  ignore (open_document session goal);
+  List.iter
+    (fun parameters ->
+      require
+        (result (call session "textDocument/codeAction" parameters)
+        = Json.array [])
+        "offered a proof outside the requested range or kind")
+    [
+      action_params 0 8; action_params 0 9; action_params ~only:[ "source" ] 9 9;
+    ];
+  equal_int ~expected:(-32602)
+    (error_code (call session "textDocument/codeAction" (action_params 10 9)));
+  ignore (replace session 2 "bad : (A : Set) → A\nbad = ?\n");
+  require
+    (result (call session "textDocument/codeAction" (action_params 6 7))
+    = Json.array [])
+    "invented an inhabitant for an arbitrary type"
+
+let full_text_batches_publish_only_the_last_valid_snapshot () =
+  let workspace = Workspace.create () in
+  let session = Lsp.create ~workspace () in
+  ignore (initialize session);
+  ignore (open_document session valid);
+  let document = Option.get (Workspace.find workspace ~uri) in
+  let checked = Result.get_ok (Workspace.check document) in
+  ignore
+    (change session 2
+       [
+         object_ [ ("text", Json.string goal) ];
+         object_ [ ("text", Json.string valid) ];
+       ]);
+  same checked (Result.get_ok (Workspace.check document));
+  equal_int ~expected:1 (Workspace.statistics document).scans;
+  ignore (change session 3 []);
+  equal_int ~expected:3 (Workspace.version document);
+  same checked (Result.get_ok (Workspace.check document));
+  ignore
+    (change session 4
+       [
+         object_ [ ("text", Json.string goal) ];
+         object_ [ ("text", Json.string valid); ("range", object_ []) ];
+       ]);
+  require
+    (Workspace.find workspace ~uri = None)
+    "partially published a rejected change batch"
+
+let resource_failures_are_distinct_from_absent_actions () =
+  let workspace = Workspace.create ~max_steps:0 () in
+  let session = Lsp.create ~workspace () in
+  ignore (initialize_proofs session);
+  ignore (open_document session goal);
+  equal_int ~expected:(-32001)
+    (error_code (call session "textDocument/codeAction" (action_params 9 9)));
+  let session = Lsp.create () in
+  ignore (initialize session);
+  ignore
+    (open_document session (String.concat "" (List.init 4097 (fun _ -> " \n"))));
+  equal_int ~expected:(-32001)
+    (error_code (call session "textDocument/formatting" format_params))
+
 let () =
   run "lsp"
     [
@@ -241,4 +416,12 @@ let () =
         protocol_errors_recover_without_spurious_notification_replies;
       case "framed sessions emit only framed JSON"
         framed_sessions_keep_stdout_free_of_unframed_text;
+      case "proof actions reuse queries and check again as source"
+        checked_proof_actions_reuse_queries_and_recheck_as_source;
+      case "proof actions respect capabilities, ranges, and failure"
+        proof_actions_respect_capabilities_ranges_and_failure;
+      case "full-text batches publish only the last valid snapshot"
+        full_text_batches_publish_only_the_last_valid_snapshot;
+      case "resource failures differ from absent proof actions"
+        resource_failures_are_distinct_from_absent_actions;
     ]

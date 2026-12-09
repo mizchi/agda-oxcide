@@ -12,6 +12,7 @@
   agx-services.check
   agx-services.format
   agx-services.lint
+  agx-services.prove
   agx-services.workspace)
  (ocamlopt_flags
   (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))

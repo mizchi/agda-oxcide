@@ -1,5 +1,11 @@
 type phase = Created | Running | Shutdown | Exited of int
-type t = { workspace : Workspace.t; mutable phase : phase }
+
+type t = {
+  workspace : Workspace.t;
+  mutable phase : phase;
+  mutable proof_actions : bool;
+}
+
 type step = { messages : Json.t list; exit_code : int option }
 
 exception Request_error of int * string
@@ -8,7 +14,7 @@ let create ?workspace () =
   let workspace =
     match workspace with Some value -> value | None -> Workspace.create ()
   in
-  { workspace; phase = Created }
+  { workspace; phase = Created; proof_actions = false }
 
 let invalid message = raise (Request_error (-32602, message))
 
@@ -126,22 +132,53 @@ let document session value =
   | Some document -> (identifier, document)
   | None -> invalid "document is not open; reopen it before requesting analysis"
 
+let object_path value path =
+  List.fold_left
+    (fun value name ->
+      match Json.member value name with
+      | None -> object_ []
+      | Some value -> require_object value)
+    value path
+
+let supports_proof_actions capabilities =
+  let workspace = object_path capabilities [ "workspace"; "workspaceEdit" ] in
+  let versioned =
+    match Json.member workspace "documentChanges" with
+    | None | Some (Json.Bool false) -> false
+    | Some (Json.Bool true) -> true
+    | _ -> invalid "expected documentChanges boolean"
+  in
+  let actions = object_path capabilities [ "textDocument"; "codeAction" ] in
+  let literals =
+    match Json.member actions "codeActionLiteralSupport" with
+    | None -> false
+    | Some value ->
+        ignore (require_object value);
+        true
+  in
+  versioned && literals
+
 let initialize session request =
   let value = params request in
-  ignore (require_object (required value "capabilities"));
+  let capabilities = require_object (required value "capabilities") in
+  session.proof_actions <- supports_proof_actions capabilities;
   session.phase <- Running;
   object_
     [
       ( "capabilities",
         object_
-          [
-            ("positionEncoding", Json.string "utf-16");
-            ( "textDocumentSync",
-              object_ [ ("openClose", Json.bool true); ("change", Json.int 1) ]
-            );
-            ("documentFormattingProvider", Json.bool true);
-            ("documentSymbolProvider", Json.bool true);
-          ] );
+          ([
+             ("positionEncoding", Json.string "utf-16");
+             ( "textDocumentSync",
+               object_ [ ("openClose", Json.bool true); ("change", Json.int 1) ]
+             );
+             ("documentFormattingProvider", Json.bool true);
+             ("documentSymbolProvider", Json.bool true);
+           ]
+          @
+          if session.proof_actions then
+            [ ("codeActionProvider", Json.bool true) ]
+          else []) );
       ( "serverInfo",
         object_
           [
@@ -265,6 +302,125 @@ let symbols session value =
                ])
            declarations)
 
+type selected_range = {
+  first_line : int;
+  first_column : int;
+  last_line : int;
+  last_column : int;
+}
+
+let selected_range value =
+  let value = require_object value in
+  let position name =
+    let value = require_object (required value name) in
+    let line = integer (required value "line") in
+    let column = integer (required value "character") in
+    if line < 0 || column < 0 then invalid "negative editor position";
+    (line, column)
+  in
+  let first_line, first_column = position "start" in
+  let last_line, last_column = position "end" in
+  if
+    first_line > last_line
+    || (first_line = last_line && first_column > last_column)
+  then invalid "reversed editor range";
+  { first_line; first_column; last_line; last_column }
+
+let touches document selection (token : Lexer.token) =
+  let index = Workspace.positions document in
+  let first = Text_index.position index ~offset:token.#start in
+  let last = Text_index.position index ~offset:(token.#start + token.#length) in
+  let before left_line left_column right_line right_column =
+    left_line < right_line
+    || (left_line = right_line && left_column < right_column)
+  in
+  if
+    selection.first_line = selection.last_line
+    && selection.first_column = selection.last_column
+  then
+    not
+      (before selection.last_line selection.last_column first.#line
+         first.#character
+      || before last.#line last.#character selection.first_line
+           selection.first_column)
+  else
+    before first.#line first.#character selection.last_line
+      selection.last_column
+    && before selection.first_line selection.first_column last.#line
+         last.#character
+
+let wants_quickfix context =
+  let context = require_object context in
+  (match required context "diagnostics" with
+  | Json.Array _ -> ()
+  | _ -> invalid "expected diagnostics array");
+  match Json.member context "only" with
+  | None -> true
+  | Some (Json.Array kinds) ->
+      List.fold_left
+        (fun accepts kind ->
+          let kind = text kind in
+          accepts || kind = "" || kind = "quickfix")
+        false kinds
+  | _ -> invalid "expected code action kinds array"
+
+let proof_actions session value =
+  let _, document = document session value in
+  let selection = selected_range (required value "range") in
+  if not (wants_quickfix (required value "context")) then Json.array []
+  else
+    match Workspace.prove document with
+    | Error error when error.kind = Check.Resource -> resource ()
+    | Error _ -> Json.array []
+    | Ok result ->
+        let tokens = Surface.tokens (Check.syntax result.checked) in
+        if
+          not
+            (List.exists
+               (fun (solution : Prover.solution) ->
+                 touches document selection (Lexer.token tokens solution.token))
+               result.solutions)
+        then Json.array []
+        else
+          let remaining = ref (1024 * 1024) in
+          let edits =
+            List.map
+              (fun (solution : Prover.solution) ->
+                if String.length solution.replacement > !remaining then
+                  resource ();
+                remaining := !remaining - String.length solution.replacement;
+                let token = Lexer.token tokens solution.token in
+                object_
+                  [
+                    ("range", range document token.#start token.#length);
+                    ("newText", Json.string solution.replacement);
+                  ])
+              result.solutions
+          in
+          let document_edit =
+            object_
+              [
+                ( "textDocument",
+                  object_
+                    [
+                      ("uri", Json.string (Workspace.uri document));
+                      ("version", Json.int (Workspace.version document));
+                    ] );
+                ("edits", Json.array edits);
+              ]
+          in
+          Json.array
+            [
+              object_
+                [
+                  ("title", Json.string "Fill checked goals in this document");
+                  ("kind", Json.string "quickfix");
+                  ( "edit",
+                    object_
+                      [ ("documentChanges", Json.array [ document_edit ]) ] );
+                ];
+            ]
+
 let log message =
   Json_rpc.notification ~method_:"window/logMessage"
     (object_
@@ -325,6 +481,9 @@ let dispatch session (request : Json_rpc.request) =
               reply (formatting session (params request))
           | "textDocument/documentSymbol" when not notification ->
               reply (symbols session (params request))
+          | "textDocument/codeAction"
+            when (not notification) && session.proof_actions ->
+              reply (proof_actions session (params request))
           | "initialize" -> reject (-32600) "server is already initialized"
           | _ ->
               if notification then []
