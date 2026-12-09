@@ -34,7 +34,7 @@ jobs:
           path: |
             ~/.opam
             _opam
-          key: opam-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('justfile', 'flake.nix', 'flake.lock') }}
+          key: opam-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/setup_switch.sh', 'flake.nix', 'flake.lock') }}
       - name: Hydrate the exact toolchain and compile the test tools
         run: nix develop --command just setup build
       - uses: useblacksmith/run-testbox@9b976c32aa3bcbffb348889673585a5deee1b2f3

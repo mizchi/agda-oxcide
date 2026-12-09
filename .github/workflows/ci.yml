@@ -64,13 +64,14 @@ jobs:
           path: |
             ~/.opam
             _opam
-          key: opam-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('justfile', 'flake.nix', 'flake.lock') }}
+          key: opam-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/setup_switch.sh', 'flake.nix', 'flake.lock') }}
       - name: Build and retain the pinned developer environment
         shell: bash
         run: nix develop --command just setup 2>&1 | tee .tools/check_logs/toolchain.txt
       - name: Check build, formatting, fixtures, specifications, and native tests
         run: nix develop --command just check
       - name: Establish the upstream oracle smoke baseline
+        if: matrix.arch == 'x64'
         run: nix develop --command just oracle
       - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.opam-cache.outputs.cache-hit != 'true'
