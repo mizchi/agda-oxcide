@@ -1,0 +1,6 @@
+[submodule "tests/_fixtures/git/standard-library"]
+	path = tests/_fixtures/git/standard-library
+	url = https://github.com/agda/agda-stdlib.git
+[submodule "tests/_fixtures/git/cubical"]
+	path = tests/_fixtures/git/cubical
+	url = https://github.com/agda/cubical.git
