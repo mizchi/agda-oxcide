@@ -23,6 +23,13 @@ GitHub CLI authentication alone is not evidence of a usable Testbox credential.
 Installing or configuring a CLI is not evidence that remote tests ran. The CLI
 is a developer utility and must never become an agx runtime dependency.
 
+The owner subsequently clarified that larger runners are free for this project
+and explicitly encouraged sizing up when it saves time. Keep heavy verification
+on 32-vCPU x64 / 16-vCPU ARM64 and adjust from measurements. Add the pinned
+begin/run Testbox workflow, authenticated usage instructions, and raw environment/
+verification artifact retention. The CLI reports no authenticated organization;
+actual session execution remains distinct from workflow hydration validation.
+
 References:
 - https://docs.blacksmith.sh/blacksmith-runners/overview
 - https://docs.blacksmith.sh/blacksmith-testbox/overview.md
