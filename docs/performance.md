@@ -2,8 +2,8 @@
 
 Use the compile-time allocation contracts on hot functions and measure specific
 workloads separately. The performance executable uses native OxCaml with `-O3`,
-`-g`, and `-zero-alloc-check all`. Its libraries are the two workspace packages
-under test and the compiler's bundled `Runtime_events` library.
+`-g`, and `-zero-alloc-check all`. It uses repository-owned libraries and the
+compiler's bundled `Runtime_events` library.
 
 ## Allocation contracts
 
@@ -25,6 +25,8 @@ under test and the compiler's bundled `Runtime_events` library.
 ```sh
 just bench
 just bench scan_swar_late --iterations 50000 --warmup 2 --runs 11
+just bench check_fresh --iterations 10000 --warmup 2 --runs 11
+just bench check_changed --iterations 10000 --warmup 2 --runs 11
 ```
 
 `just bench` emits CSV with one row per measured batch. The paired scalar and
@@ -35,6 +37,16 @@ therefore includes the comparison implementation as well as copying. The copy
 path serves as an allocation control. Both paths check the expected checksum
 for each batch. Input setup, warmup, checksum validation, and CSV output sit
 outside the timed window.
+
+Four checking cases exercise one through four universe-valued definitions in
+the implemented source subset. `check_fresh` constructs new syntax and checked
+state for each operation. `check_cached` reads prechecked document queries.
+`check_noop_update` advances a document version using identical text stored in a
+distinct string. `check_changed` alternates two checked source snapshots with
+different universe annotations and values. Each case has isolated document
+state and checks its declaration-count checksum. These measure different work;
+their ratios are not an upstream Agda speed comparison. A fresh state here is
+not a cold process, filesystem, package build, or representative Agda corpus.
 
 Elapsed nanoseconds come from the monotonic runtime timestamp. The process CPU
 clock is recorded separately as `cpu_ns`. The `Gc.allocated_bytes` delta is

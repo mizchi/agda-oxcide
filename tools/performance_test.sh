@@ -14,8 +14,11 @@ printf '%s\n' "$bench" | awk -F, '
   /^scan_/ && $6 > 512 { exit 1 }
   $1 == "source_equal" && ($8 != 512 || $6 > 512) { exit 1 }
   $1 == "source_copy" && ($8 != 512 || $7 <= 8) { exit 1 }
+  /^check_/ && $8 != 2560 { exit 1 }
+  /^check_(cached|noop_update),/ && $6 > 512 { exit 1 }
+  /^check_(fresh|changed),/ && $7 <= 8 { exit 1 }
   { counts[$1]++ }
-  END { if (length(counts) != 8) exit 1; for (name in counts) if (counts[name] != 2) exit 1 }
+  END { if (length(counts) != 12) exit 1; for (name in counts) if (counts[name] != 2) exit 1 }
 '
 
 partial=$("$performance" bench scan_scalar_early --iterations 5 --warmup 0 --runs 1)

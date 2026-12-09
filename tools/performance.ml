@@ -79,6 +79,98 @@ let sources () =
     { name = "source_copy"; run = source_copy inputs; results };
   ]
 
+let checked = function
+  | Ok result -> Check.declarations result
+  | Error (diagnostic : Check.diagnostic) ->
+      failwith ("checking benchmark: " ^ diagnostic.message)
+
+let checking_sources level =
+  Array.init variants (fun variant ->
+      Source.of_string
+        (List.init (variant + 1) (fun index ->
+             Printf.sprintf "U%d : Set%s\nU%d = Set%s\n" index
+               (if level = 0 then "₁" else "₂")
+               index
+               (if level = 0 then "" else "₁"))
+        |> String.concat ""))
+
+type document_input = {
+  workspace : Workspace.t;
+  document : Workspace.document;
+  original : Source.t;
+  identical : Source.t;
+  alternative : Source.t;
+}
+
+let checking_documents originals alternatives =
+  let workspace = Workspace.create () in
+  Array.mapi
+    (fun variant original ->
+      let document =
+        Workspace.open_document workspace
+          ~uri:("agx-bench:///" ^ string_of_int variant)
+          ~version:1 original
+      in
+      ignore (checked (Workspace.check document));
+      let identical =
+        Source.of_string
+          (String.init (Source.length original) (Source.byte original))
+      in
+      {
+        workspace;
+        document;
+        original;
+        identical;
+        alternative = alternatives.(variant);
+      })
+    originals
+
+let checking () =
+  let originals = checking_sources 0 in
+  let alternatives = checking_sources 1 in
+  let results = Array.init variants (fun variant -> variant + 1) in
+  let cached = checking_documents originals alternatives in
+  let noop = checking_documents originals alternatives in
+  let changed = checking_documents originals alternatives in
+  let update input source =
+    Workspace.change input.workspace input.document
+      ~version:(Workspace.version input.document + 1)
+      source;
+    checked (Workspace.check input.document)
+  in
+  [
+    {
+      name = "check_fresh";
+      results;
+      run = repeat (fun source -> checked (Check.run source)) originals;
+    };
+    {
+      name = "check_cached";
+      results;
+      run =
+        repeat (fun input -> checked (Workspace.check input.document)) cached;
+    };
+    {
+      name = "check_noop_update";
+      results;
+      run = repeat (fun input -> update input input.identical) noop;
+    };
+    {
+      name = "check_changed";
+      results;
+      run =
+        repeat
+          (fun input ->
+            let source =
+              if Workspace.version input.document land 1 = 1 then
+                input.alternative
+              else input.original
+            in
+            update input source)
+          changed;
+    };
+  ]
+
 let workloads () =
   List.concat_map scans
     [
@@ -86,7 +178,7 @@ let workloads () =
       ("late", fun index -> scan_size - index - 1);
       ("miss", fun _ -> scan_size);
     ]
-  @ sources ()
+  @ sources () @ checking ()
 
 let check_checksum workload iterations actual =
   let cycle = Array.fold_left ( + ) 0 workload.results in

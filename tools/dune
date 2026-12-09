@@ -7,7 +7,12 @@
  (name performance)
  (modules performance)
  (modes native)
- (libraries agx-byte-scan agx-source runtime_events)
+ (libraries
+  agx-byte-scan
+  agx-source
+  agx-services.check
+  agx-services.workspace
+  runtime_events)
  (ocamlopt_flags
   (:standard -g -O3 -zero-alloc-check all)))
 
