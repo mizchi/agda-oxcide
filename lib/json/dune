@@ -1,0 +1,20 @@
+(library
+ (name json)
+ (public_name agx-json)
+ (modules json)
+ (libraries agx-builder agx-utf8)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name json_test)
+ (modules json_test)
+ (libraries agx-json agx-test-support))
+
+(install
+ (section lib)
+ (files json.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))
