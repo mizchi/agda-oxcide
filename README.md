@@ -34,7 +34,8 @@ work, without managing opam or a compiler-development environment.
 Predictable resource use is part of performance. The current interner bounds
 spelling storage and collision chains; incremental queries bound visits and
 dependency depth. These limits refuse work explicitly and preserve completed
-results. Request-wide budgets and cancellation still need to be implemented.
+results. Semantic requests share reduction and proof-search budgets. Preemptive
+cancellation and a total process-memory limit remain future work.
 
 This repository is at the beginning of Phase 1. `agx check` implements an initial
 dependent-function subset, including the owned explicit/implicit identity fixture.

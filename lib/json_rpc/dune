@@ -1,0 +1,20 @@
+(library
+ (name json_rpc)
+ (public_name agx-json-rpc)
+ (modules json_rpc)
+ (libraries agx-json)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name json_rpc_test)
+ (modules json_rpc_test)
+ (libraries agx-json-rpc agx-test-support))
+
+(install
+ (section lib)
+ (files json_rpc.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))

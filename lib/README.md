@@ -12,11 +12,13 @@ specifications beside implementation sources and retain the project's MIT notice
 | `byte_scan` | Scalar and SWAR byte search | None |
 | `incremental` | Typed dependency queries and result backdating | None |
 | `interner` | Owner-scoped canonical spellings | `source` |
+| `json` | Bounded JSON parsing and serialization with exact number lexemes | `builder`, `utf8` |
+| `json_rpc` | Bounded Content-Length transport and request envelopes | `json` |
 | `source` | Immutable source snapshots and byte ranges | None |
 | `test_support` | Named cases and assertions for unit tests | None; test-only package |
 | `text_index` | Bounded byte/UTF-16 position conversion | `source`, `utf8` |
 | `tree` | Lossless green/red storage and structural queries | `source` |
-| `utf8` | Allocation-free scalar decoding and bytewise error recovery | None |
+| `utf8` | Allocation-free scalar decoding, encoding, and bytewise recovery | None |
 
 All libraries use the bundled OxCaml standard library and runtime. There are no
 third-party OCaml dependencies. The root `dune-workspace` connects the packages;
