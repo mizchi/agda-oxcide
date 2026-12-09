@@ -1,0 +1,25 @@
+(library
+ (name elaborator)
+ (public_name agx-semantics.elaborator)
+ (modules elaborator)
+ (libraries
+  agx-interner
+  agx-source
+  agx-syntax.lexer
+  agx-syntax.surface
+  agx-semantics.kernel)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name elaborator_test)
+ (modules elaborator_test)
+ (libraries agx-semantics.elaborator agx-test-support))
+
+(install
+ (section lib)
+ (files elaborator.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))

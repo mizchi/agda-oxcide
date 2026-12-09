@@ -29,6 +29,7 @@ type expected
 
 val create : ?max_steps:int -> ?max_depth:int -> ?max_globals:int -> unit -> t
 val globals : t -> int
+val remaining_steps : t -> int
 
 val define : t -> type_:term -> body:term -> int
 (** Validate the annotation and body before publishing an acyclic definition.

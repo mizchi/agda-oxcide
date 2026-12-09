@@ -50,6 +50,7 @@ let create ?(max_steps = 1_000_000) ?(max_depth = 256) ?(max_globals = 100_000)
   { remaining = max_steps; max_depth; max_globals; bindings = [||]; count = 0 }
 
 let globals kernel = kernel.count
+let remaining_steps kernel = kernel.remaining
 
 let tick kernel depth =
   if depth > kernel.max_depth then raise (Resource_exhausted Depth);
