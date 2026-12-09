@@ -1,0 +1,19 @@
+(library
+ (name test_support)
+ (public_name agx-test-support)
+ (modules test_support)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name test_support_test)
+ (modules test_support_test)
+ (libraries agx-test-support))
+
+(install
+ (section lib)
+ (files test_support.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))

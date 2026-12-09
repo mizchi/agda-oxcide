@@ -8,7 +8,7 @@
 (test
  (name source_test)
  (modules source_test)
- (libraries agx-source))
+ (libraries agx-source agx-test-support))
 
 (install
  (section lib)

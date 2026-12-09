@@ -8,7 +8,7 @@
 (test
  (name builder_test)
  (modules builder_test)
- (libraries agx-builder))
+ (libraries agx-builder agx-test-support))
 
 (install
  (section lib)

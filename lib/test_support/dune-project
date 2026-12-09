@@ -1,0 +1,6 @@
+(lang dune 3.20)
+(name agx-test-support)
+
+(package
+ (name agx-test-support)
+ (license MIT))

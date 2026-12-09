@@ -5,7 +5,7 @@ implementation, interface, safe Agda model, and colocated unit tests. Dependenci
 are declared explicitly in the local `dune` file. Packages install their
 specifications beside implementation sources and retain the project's MIT notice.
 
-| Library | Responsibility | Workspace dependencies |
+| Library | Responsibility | Runtime workspace dependencies |
 | --- | --- | --- |
 | `allocator` | Owned byte storage and generation-checked allocations | None |
 | `builder` | Reusable byte-string construction | None |
@@ -13,6 +13,7 @@ specifications beside implementation sources and retain the project's MIT notice
 | `incremental` | Typed dependency queries and result backdating | None |
 | `interner` | Owner-scoped canonical spellings | `source` |
 | `source` | Immutable source snapshots and byte ranges | None |
+| `test_support` | Named cases and assertions for unit tests | None; test-only package |
 | `tree` | Lossless green/red storage and structural queries | `source` |
 
 All libraries use the bundled OxCaml standard library and runtime. There are no
