@@ -162,7 +162,9 @@ let check_fixtures () =
 
 let check_proofs agda =
   let implementations =
-    List.concat_map files [ "src"; "tools" ] |> List.filter (suffix ".ml")
+    List.concat_map files [ "lib"; "tools" ]
+    |> List.filter (fun path ->
+           suffix ".ml" path && not (suffix "_test.ml" path))
   in
   if implementations = [] then fail "no implementations discovered";
   List.iter
@@ -173,9 +175,12 @@ let check_proofs agda =
       let basename =
         Filename.remove_extension (Filename.basename implementation)
       in
+      let adjacent name =
+        Filename.concat (Filename.dirname implementation) name
+      in
       if
-        (not (Sys.file_exists ("tests/" ^ basename ^ "_test.ml")))
-        && not (Sys.file_exists ("tools/" ^ basename ^ "_test.sh"))
+        (not (Sys.file_exists (adjacent (basename ^ "_test.ml"))))
+        && not (Sys.file_exists (adjacent (basename ^ "_test.sh")))
       then fail ("missing module tests: " ^ implementation);
       if not (contains (read_file specification) "--safe") then
         fail ("specification does not declare --safe: " ^ specification);
@@ -246,12 +251,12 @@ let check_naming () =
          (function 'a' .. 'z' | '0' .. '9' | '_' | '.' -> true | _ -> false)
          name
   in
-  List.concat_map files [ "src"; "tools"; "tests"; "docs" ]
+  List.concat_map files [ "lib"; "tools"; "tests"; "docs" ]
   |> List.iter (fun path ->
          if not (String.starts_with ~prefix:"tests/_fixtures/git/" path) then
            let name = Filename.basename path in
            if
-             (not (List.mem name [ "README.md"; "dune" ]))
+             (not (List.mem name [ "README.md"; "dune"; "dune-project" ]))
              && (not (suffix ".agdai" name))
              && not (valid name)
            then fail ("unaligned filename: " ^ path));
@@ -263,11 +268,17 @@ let parse_sexp text =
   let position = ref 0 in
   let size = String.length text in
   let rec whitespace () =
-    while
-      !position < size && List.mem text.[!position] [ ' '; '\t'; '\n'; '\r' ]
-    do
-      incr position
-    done
+    if !position < size then
+      match text.[!position] with
+      | ' ' | '\t' | '\n' | '\r' ->
+          incr position;
+          whitespace ()
+      | ';' ->
+          while !position < size && text.[!position] <> '\n' do
+            incr position
+          done;
+          whitespace ()
+      | _ -> ()
   and value () =
     whitespace ();
     if !position = size then fail "incomplete dependency report";
@@ -296,7 +307,9 @@ let parse_sexp text =
         let start = !position in
         while
           !position < size
-          && not (List.mem text.[!position] [ '('; ')'; ' '; '\t'; '\n'; '\r' ])
+          && not
+               (List.mem text.[!position]
+                  [ '('; ')'; ';'; ' '; '\t'; '\n'; '\r' ])
         do
           incr position
         done;
@@ -317,6 +330,21 @@ let parse_sexp text =
   result
 
 let check_dependencies () =
+  let public_names = ref [] in
+  let rec libraries = function
+    | Group (Atom "library" :: fields) ->
+        List.iter
+          (function
+            | Group [ Atom "public_name"; Atom name ] ->
+                public_names := name :: !public_names
+            | _ -> ())
+          fields
+    | Group children -> List.iter libraries children
+    | Atom _ -> ()
+  in
+  files "lib"
+  |> List.filter (fun path -> Filename.basename path = "dune")
+  |> List.iter (fun path -> libraries (parse_sexp ("(" ^ read_file path ^ ")")));
   let report = run [ "dune"; "describe"; "external-lib-deps" ] |> parse_sexp in
   let seen = ref 0 in
   let rec inspect = function
@@ -324,7 +352,9 @@ let check_dependencies () =
         incr seen;
         List.iter
           (function
-            | Group [ Atom "unix"; Atom "required" ] -> ()
+            | Group [ Atom name; Atom "required" ]
+              when name = "unix" || List.mem name !public_names ->
+                ()
             | Group (Atom name :: _) ->
                 fail ("forbidden external OCaml dependency: " ^ name)
             | _ -> fail "invalid external dependency entry")

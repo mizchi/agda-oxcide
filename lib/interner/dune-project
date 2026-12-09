@@ -1,0 +1,6 @@
+(lang dune 3.20)
+(name agx-interner)
+
+(package
+ (name agx-interner)
+ (license MIT))

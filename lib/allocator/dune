@@ -1,0 +1,19 @@
+(library
+ (name allocator)
+ (public_name agx-allocator)
+ (modules allocator)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name allocator_test)
+ (modules allocator_test)
+ (libraries agx-allocator))
+
+(install
+ (section lib)
+ (files allocator.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))

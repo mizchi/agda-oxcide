@@ -9,6 +9,11 @@
   `source.ml`, `source.mli`, `source.agda`, and `source_test.ml`.
 - Keep Agda specifications and proofs beside the implementation they describe.
   Do not create a root-level proof directory.
+- Keep shared libraries under `lib/` as explicit workspace packages. Colocate
+  unit tests with their library; reserve `tests/` for cross-library tests and fixtures.
+- Express tests as named behavioral cases with clear expected and actual values.
+  Prefer small functions over long monolithic test blocks. Preserve exhaustive
+  boundary coverage when improving readability.
 - Treat performance as a design constraint. Measure before claiming an improvement.
 - Keep OxCaml code free of third-party OCaml/opam dependencies. The bundled
   standard library and runtime are allowed. Keep the Rust Cranelift bridge and

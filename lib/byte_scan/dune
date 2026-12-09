@@ -1,0 +1,19 @@
+(library
+ (name byte_scan)
+ (public_name agx-byte-scan)
+ (modules byte_scan)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name byte_scan_test)
+ (modules byte_scan_test)
+ (libraries agx-byte-scan))
+
+(install
+ (section lib)
+ (files byte_scan.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))

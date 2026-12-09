@@ -62,8 +62,8 @@ recipes, and command logs are available under `.tools/check_logs/`.
 
 Use `just build` and `just test` for native iteration, and `just fmt` to apply
 formatting. For a targeted build, enter `nix develop` and run
-`opam exec --switch=. -- dune build tests/allocator_test.exe`. Dune reuses incremental
-outputs in `_build/`.
+`opam exec --switch=. -- dune build lib/allocator/allocator_test.exe`. Dune reuses
+incremental outputs in `_build/`.
 `just toolchain` shows the resolved tools. All of these are development tools.
 Distributed `agx` executables must not require opam, Dune, Nix, Rust, or Agda.
 
@@ -71,6 +71,14 @@ Distributed `agx` executables must not require opam, Dune, Nix, Rust, or Agda.
 `nix build .#oxcaml_checked` also runs that revision's full upstream suite.
 
 All source and project documentation is written in English.
+
+## Workspace
+
+Shared infrastructure lives in [`lib/`](lib/README.md) as separate Dune packages.
+Each library keeps its implementation, interface, Agda specification, and unit
+tests together. [`tests/`](tests/_fixtures/README.md) contains cross-library tests
+and the pinned compatibility corpus; `tools/` contains developer orchestration.
+The root `dune-workspace` connects the packages and their declared dependencies.
 
 ## License
 

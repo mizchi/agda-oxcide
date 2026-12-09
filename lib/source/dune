@@ -1,0 +1,19 @@
+(library
+ (name source)
+ (public_name agx-source)
+ (modules source)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name source_test)
+ (modules source_test)
+ (libraries agx-source))
+
+(install
+ (section lib)
+ (files source.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))

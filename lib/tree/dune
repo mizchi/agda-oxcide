@@ -1,0 +1,20 @@
+(library
+ (name tree)
+ (public_name agx-tree)
+ (modules tree)
+ (libraries agx-source)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name tree_test)
+ (modules tree_test)
+ (libraries agx-tree))
+
+(install
+ (section lib)
+ (files tree.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))
