@@ -2,9 +2,9 @@
 
 ## Project code
 
-The project's own license is pending the owner's choice. Do not infer a license
-for project-authored code from a fixture's license. No production implementation
-has been copied from upstream Agda or from the fixtures.
+The owner selected MIT for original agx code; the root `LICENSE` contains the
+grant. This grant does not relicense external fixtures or dependencies. No
+production implementation has been copied from upstream Agda or from the fixtures.
 
 ## Compatibility fixtures
 

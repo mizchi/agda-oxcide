@@ -43,3 +43,9 @@ modifying the user's global toolchain. These are developer dependencies;
 distributed `agx` executables must not require opam, Dune, Nix, Rust, or Agda.
 
 All source and project documentation is written in English.
+
+## License
+
+Original agx code is [MIT licensed](LICENSE). External fixtures and dependencies
+retain their own licenses, including file-level exceptions. See
+[licensing and provenance](docs/licensing.md).

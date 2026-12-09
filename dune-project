@@ -3,4 +3,5 @@
 
 (package
  (name agx)
+ (license MIT)
  (synopsis "An integrated OxCaml toolchain for Agda"))
