@@ -1,0 +1,20 @@
+(library
+ (name surface)
+ (public_name agx-syntax.surface)
+ (modules surface)
+ (libraries agx-source agx-tree agx-syntax.lexer agx-utf8)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name surface_test)
+ (modules surface_test)
+ (libraries agx-syntax.surface agx-test-support))
+
+(install
+ (section lib)
+ (files surface.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))

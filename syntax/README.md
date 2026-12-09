@@ -8,6 +8,7 @@ data structures under `lib/`; do not depend on a native backend.
 | Component | Responsibility | Public library |
 | --- | --- | --- |
 | `lexer` | Lossless tokens, source positions, lexical diagnostics | `agx-syntax.lexer` |
+| `surface` | Source-owned grammatical views for dependent functions | `agx-syntax.surface` |
 
 Semantic infrastructure belongs in `semantics/`; user-facing workflows belong
 in `services/`, product entrypoints in `apps/`, and developer orchestration in
