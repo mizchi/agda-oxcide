@@ -2,13 +2,13 @@ type t = string
 
 type error = Invalid_range | Too_large
 
-let of_string text = text
+let[@zero_alloc] of_string text = text
 let text source = source
-let length = String.length
-let byte = String.get
+let[@zero_alloc] length source = String.length source
+let[@zero_alloc] byte source index = String.get source index
 
 (* Subtraction after the lower-bound checks avoids overflow in [start + length]. *)
-let contains source ~start ~length =
+let[@zero_alloc] contains source ~start ~length =
   start >= 0 && length >= 0
   && start <= String.length source
   && length <= String.length source - start
@@ -17,7 +17,7 @@ let slice source ~start ~length =
   if contains source ~start ~length then Some (String.sub source start length)
   else None
 
-let equal_slice source ~start other ~other_start ~length =
+let[@zero_alloc] equal_slice source ~start other ~other_start ~length =
   if not (contains source ~start ~length)
      || not (contains other ~start:other_start ~length)
   then false
