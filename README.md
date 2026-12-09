@@ -47,6 +47,11 @@ safe specifications, fixture provenance, and filename checks. Run
 `dune exec tools/check.exe -- oracle` for the upstream compatibility smoke baseline.
 Development checks are implemented in OxCaml under `tools/`; Python is not required.
 
+`nix build .#oxcaml_checked` additionally builds and runs the external compiler's
+full upstream suite. Normal development builds the same pinned compiler source
+and configuration, then runs agx's own native tests, proof checks, and allocation
+checks; it does not rerun the external compiler's full suite on every source edit.
+
 All source and project documentation is written in English.
 
 ## License
