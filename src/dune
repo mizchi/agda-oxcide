@@ -2,4 +2,5 @@
 
 (library
  (name agx_core)
- (ocamlopt_flags (:standard -O3 -zero-alloc-check all)))
+ (public_name agx.core)
+ (ocamlopt_flags (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))

@@ -65,6 +65,25 @@ let () =
   require (rejects (fun () -> ignore (Incremental.get engine hidden_read))) "untracked read accepted";
   let other_engine = Incremental.create () in
   require (rejects (fun () -> ignore (Incremental.get other_engine parity))) "foreign query accepted";
+  let other_input = Incremental.input other_engine ~equal:Int.equal 42 in
+  let cross_engine_read = Incremental.derive engine ~equal:Int.equal (fun _ ->
+    Incremental.get other_engine (Incremental.source other_input)) in
+  require (rejects (fun () -> ignore (Incremental.get engine cross_engine_read)))
+    "untracked cross-engine read accepted";
+  let cross_engine_write = Incremental.derive engine ~equal:Int.equal (fun _ ->
+    Incremental.set other_engine other_input 43; 0) in
+  require (rejects (fun () -> ignore (Incremental.get engine cross_engine_write)))
+    "cross-engine mutation during evaluation accepted";
+  require (Incremental.get other_engine (Incremental.source other_input) = 42)
+    "cross-engine failure changed an input or poisoned evaluation context";
+  let isolated_domain = Incremental.derive engine ~equal:Int.equal (fun _ ->
+    (* This isolated test starts one domain, without a production domain pool. *)
+    let worker = (Domain.Safe.spawn [@alert "-do_not_spawn_domains"]) (fun () ->
+      let isolated = Incremental.create () in
+      let value = Incremental.input isolated ~equal:Int.equal 7 in
+      Incremental.get isolated (Incremental.source value)) in
+    Domain.join worker) in
+  require (Incremental.get engine isolated_domain = 7) "evaluation guard leaked across domains";
   for value = 0 to 1000 do
     Incremental.set engine input value;
     require (Incremental.get engine downstream = 10 + value mod 2) "incremental differs from fresh result"

@@ -132,6 +132,7 @@ let check_native () =
   if not (contains (run ["ocamlopt"; "-help"]) "-extension-universe") then
     fail "native checks require OxCaml; use nix develop";
   Printf.printf "OxCaml %s%!" (run ["ocamlopt"; "-version"]);
+  print_string (run ["dune"; "build"; "@all"]);
   print_string (run ["dune"; "runtest"; "--force"]);
   print_string (run ["sh"; "tools/check_test.sh"; Sys.executable_name]);
   flush stdout

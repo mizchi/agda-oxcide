@@ -11,6 +11,11 @@ and 'a input = 'a query
 
 exception Cycle of int
 
+(* A reader is the only route to inputs during evaluation, even when a callback
+   captures a different engine. Mode-safe thread-local state keeps independent
+   threads and preemptible fibers isolated without a process-global flag. *)
+let evaluating = Domain.Safe.TLS.new_key (fun () -> false)
+
 let create () = { revision = 0; next_id = 0; active = [] }
 
 let fresh_id engine =
@@ -35,7 +40,7 @@ let same_engine expected actual =
 
 let set engine (input : 'a input) value =
   same_engine engine input.engine;
-  if engine.active <> [] then invalid_arg "Incremental.set: mutation during a query";
+  if Domain.Safe.TLS.get evaluating then invalid_arg "Incremental.set: mutation during a query";
   match input.recipe, input.value with
   | Input, Some previous ->
       if not (input.equal previous value) then begin
@@ -104,7 +109,10 @@ let read (reader : reader) (query : 'a query) =
 
 let get engine (query : 'a query) =
   same_engine engine query.engine;
-  if engine.active <> [] then invalid_arg "Incremental.get: use the supplied reader in a query";
-  ensure query
+  if Domain.Safe.TLS.get evaluating then invalid_arg "Incremental.get: use the supplied reader in a query";
+  Domain.Safe.TLS.set evaluating true;
+  match ensure query with
+  | result -> Domain.Safe.TLS.set evaluating false; result
+  | exception error -> Domain.Safe.TLS.set evaluating false; raise error
 
 let executions query = query.executions

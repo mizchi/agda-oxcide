@@ -1,6 +1,6 @@
 {-# OPTIONS --safe --without-K #-}
 
-module bump where
+module allocator where
 
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.Equality using (_≡_; refl)

@@ -9,8 +9,8 @@
  (libraries agx_core))
 
 (test
- (name bump_test)
- (modules bump_test)
+ (name allocator_test)
+ (modules allocator_test)
  (libraries agx_core))
 
 (test

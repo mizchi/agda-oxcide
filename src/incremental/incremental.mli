@@ -8,11 +8,11 @@ type 'a input
 
 exception Cycle of int
 
-val create : unit -> engine
-val input : engine -> equal:('a -> 'a -> bool) -> 'a -> 'a input
-val source : 'a input -> 'a query
-val derive : engine -> equal:('a -> 'a -> bool) -> (reader -> 'a) -> 'a query
-val set : engine -> 'a input -> 'a -> unit
-val get : engine -> 'a query -> 'a
-val read : reader -> 'a query -> 'a
-val executions : 'a query -> int
+val create : unit -> engine @@ portable
+val input : engine -> equal:('a -> 'a -> bool) -> 'a -> 'a input @@ portable
+val source : 'a input -> 'a query @@ portable
+val derive : engine -> equal:('a -> 'a -> bool) -> (reader -> 'a) -> 'a query @@ portable
+val set : engine -> 'a input -> 'a -> unit @@ portable
+val get : engine -> 'a query -> 'a @@ portable
+val read : reader -> 'a query -> 'a @@ portable
+val executions : 'a query -> int @@ portable

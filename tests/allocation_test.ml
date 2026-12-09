@@ -27,12 +27,12 @@ let () =
       if compare_sources left right then incr checksum
     done;
     !checksum);
-  let arena = Bump.create ~capacity:64 in
-  measure "unboxed_bump_handle" (fun () ->
+  let arena = Allocator.create ~capacity:64 in
+  measure "unboxed_allocator_handle" (fun () ->
     let checksum = ref 0 in
     for _ = 1 to iterations do
-      Bump.reset arena;
-      let allocation = Bump.alloc arena ~size:8 ~alignment:8 in
+      Allocator.reset arena;
+      let allocation = Allocator.alloc arena ~size:8 ~alignment:8 in
       checksum := !checksum + allocation.#length
     done;
     !checksum);
@@ -54,4 +54,13 @@ let () =
       let found = Interner.intern interner text ~start:0 ~length:10 in
       if Interner.same found expected then incr checksum
     done;
+    !checksum);
+  let engine = Incremental.create () in
+  let input = Incremental.input engine ~equal:Int.equal 42 in
+  let query = Incremental.derive engine ~equal:Int.equal (fun reader ->
+    Incremental.read reader (Incremental.source input)) in
+  ignore (Incremental.get engine query);
+  measure "incremental_cached_read" (fun () ->
+    let checksum = ref 0 in
+    for _ = 1 to iterations do checksum := !checksum + Incremental.get engine query done;
     !checksum)
