@@ -4,6 +4,9 @@
 - Work directly on `main` until the project owner changes this policy.
 - Make small commits using Conventional Commits. Never prefix titles with `[codex]`.
 - Record decisions, rationale, evidence, and open questions in `docs/logs/`.
+- Use lowercase `snake_case` for authored filenames, except standard names such
+  as `README.md`, `AGENTS.md`, and tool-required names. Align module basenames:
+  `source.ml`, `source.mli`, `source.agda`, and `source_test.ml`.
 - Keep Agda specifications and proofs beside the implementation they describe.
   Do not create a root-level proof directory.
 - Treat performance as a design constraint. Measure before claiming an improvement.
