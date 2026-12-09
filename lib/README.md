@@ -15,6 +15,7 @@ specifications beside implementation sources and retain the project's MIT notice
 | `source` | Immutable source snapshots and byte ranges | None |
 | `test_support` | Named cases and assertions for unit tests | None; test-only package |
 | `tree` | Lossless green/red storage and structural queries | `source` |
+| `utf8` | Allocation-free scalar decoding and bytewise error recovery | None |
 
 All libraries use the bundled OxCaml standard library and runtime. There are no
 third-party OCaml dependencies. The root `dune-workspace` connects the packages;

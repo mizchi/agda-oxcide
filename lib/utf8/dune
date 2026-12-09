@@ -1,0 +1,19 @@
+(library
+ (name utf8)
+ (public_name agx-utf8)
+ (modules utf8)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name utf8_test)
+ (modules utf8_test)
+ (libraries agx-utf8 agx-test-support))
+
+(install
+ (section lib)
+ (files utf8.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))
