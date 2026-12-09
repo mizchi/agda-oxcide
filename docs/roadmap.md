@@ -22,6 +22,19 @@ An upstream-Agda pass establishes the oracle baseline only. Tokenization,
 formatting, or parsing a package does not mean agx supports that package. Each
 stage records its own result; missing stages fail the completion gate.
 
+### Performance TODOs
+
+- [ ] Establish an agx baseline once its file-processing entry point can handle
+  selected pinned Agda fixtures. Profile that entry point and measure each
+  implemented stage on cold runs, warm runs, and single-file edits. Record the
+  fixture revision, build profile, machine, accepted results and diagnostics,
+  and raw samples for elapsed time, CPU time, heap allocation, and peak RSS.
+  Record upstream Agda separately on equivalent completed workloads.
+- [ ] Design performance targets after measuring the baseline. Set budgets for
+  cold checking, tail latency after edits, and memory on each reference
+  platform. Identify the hot functions that need compile-time `[@zero_alloc]`
+  contracts. Set regression tolerances using measured run-to-run variation.
+
 ## Phase 2: specification self-hosting
 
 Check every colocated Agda specification with agx. Retain independent upstream

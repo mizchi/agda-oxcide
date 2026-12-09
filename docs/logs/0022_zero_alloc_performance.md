@@ -39,3 +39,7 @@ probe, `[@zero_alloc]` rejected a function that returned `Bytes.make`.
 The measured ranking depends on the match position. The copying path used less
 time on the 32-byte input and added 64 heap bytes per operation. Use actual input
 distributions and separate GC measurements before choosing a production default.
+
+The workload registry exercises the infrastructure packages on synthetic inputs.
+The [performance TODOs](../roadmap.md#performance-todos) track the baseline and
+target design for the agx file-processing entry point once it is available.
