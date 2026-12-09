@@ -65,3 +65,23 @@ printf 'id : (A : Set) → A → A\nid = %s\n' "$candidate" >"$scratch/completed
 expect_exit 3 prove --max-search 0 "$scratch/proof.agda"
 expect_exit 1 prove "$scratch/goal.agda"
 echo 'agx: proof candidates check again through the ordinary source workflow'
+
+frame() {
+  message=$1
+  length=$(printf '%s' "$message" | wc -c | tr -d ' ')
+  printf 'Content-Length: %s\r\n\r\n%s' "$length" "$message"
+}
+{
+  frame '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{}}}'
+  frame '{"jsonrpc":"2.0","id":2,"method":"shutdown"}'
+  frame '{"jsonrpc":"2.0","method":"exit"}'
+} >"$scratch/lsp_input"
+PATH=/nonexistent "$agx" lsp <"$scratch/lsp_input" >"$scratch/lsp_output" 2>"$scratch/lsp_error"
+test ! -s "$scratch/lsp_error"
+grep -q '"positionEncoding":"utf-16"' "$scratch/lsp_output"
+test "$(grep -o 'Content-Length:' "$scratch/lsp_output" | wc -l | tr -d ' ')" -eq 2
+printf 'Content-Length: -1\r\n\r\n' >"$scratch/lsp_bad"
+expect_exit 2 lsp <"$scratch/lsp_bad"
+grep -q 'protocol: invalid Content-Length' "$scratch/output"
+expect_exit 1 lsp </dev/null
+echo 'agx: standalone language server framing and lifecycle passed'

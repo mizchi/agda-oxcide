@@ -1,7 +1,8 @@
 exception Input_limit
 exception Stop of int
 
-let usage = "Usage: agx <check|fmt|lint|prove> [OPTIONS] FILE..."
+let usage =
+  "Usage: agx <check|fmt|lint|prove> [OPTIONS] FILE...\n       agx lsp"
 
 type workflow = Checking | Formatting | Linting | Proving
 
@@ -172,6 +173,10 @@ let main () =
   match Array.to_list Sys.argv with
   | [ _; "--help" ] | [ _; "-h" ] -> print_endline usage
   | [ _; "--version" ] -> print_endline "agx (development)"
+  | [ _; "lsp" ] ->
+      set_binary_mode_in stdin true;
+      set_binary_mode_out stdout true;
+      raise (Stop (Lsp.serve stdin stdout))
   | _ :: (("check" | "fmt" | "lint" | "prove") as command) :: _ ->
       let mode =
         match command with
@@ -193,6 +198,9 @@ let () =
   | Sys_error message ->
       prerr_endline ("agx: io: " ^ one_line message);
       exit 4
+  | Json_rpc.Framing_error message ->
+      prerr_endline ("agx: protocol: " ^ one_line message);
+      exit 2
   | error ->
       prerr_endline
         ("agx: internal error: " ^ one_line (Printexc.to_string error));

@@ -21,6 +21,10 @@ checks with those candidates installed. It never modifies the input. Search and
 goal budgets are shared across files; `--max-search` controls search work. This
 is not yet general application, equality, or metavariable proof search.
 
-Exit statuses are 0 success, 1 rejected source or tooling diagnostics, 2 invalid usage, 3 exhausted
+`agx lsp` serves the initial language server over framed standard input/output.
+It shares cached analysis across diagnostics, formatting, and document symbols.
+See [the service](../../services/lsp/README.md) for capabilities and bounds.
+
+Exit statuses are 0 success, 1 rejected source or tooling diagnostics, 2 invalid usage or framing, 3 exhausted
 resource budget, 4 I/O failure, and 70 internal failure. The safe model records
 that protocol; it does not refine OS input or the entire executable.

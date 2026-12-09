@@ -104,7 +104,6 @@ let with_tokens tokens action =
           with Formatter.Resource_exhausted -> tooling_limit ()))
 
 let open_document workspace ~uri ~version source =
-  if version < 0 then invalid_arg "Workspace.open_document: negative version";
   let spelling = uri_source uri in
   if Option.is_some (find workspace ~uri) then raise Already_open;
   if workspace.open_count = workspace.max_documents then

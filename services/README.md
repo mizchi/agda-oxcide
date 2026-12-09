@@ -11,6 +11,7 @@ reuse these in-process APIs; developer orchestration remains under `tools/`.
 | `lint` | Ordered style/goal diagnostics with shared formatting fixes | `agx-services.lint` |
 | `prove` | Bounded introduction/assumption search with type rechecking | `agx-services.prove` |
 | `workspace` | Versioned documents with shared incremental analysis queries | `agx-services.workspace` |
+| `lsp` | Editor synchronization, diagnostics, formatting, and document symbols | `agx-services.lsp` |
 
 Only the documented dependent-function subset currently checks. Unsupported
 declarations and unresolved goals fail; upstream package compatibility is not

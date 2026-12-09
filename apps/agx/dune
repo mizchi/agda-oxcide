@@ -6,12 +6,14 @@
  (libraries
   agx-builder
   agx-source
+  agx-json-rpc
   agx-syntax.lexer
   agx-syntax.surface
   agx-services.check
   agx-services.format
   agx-services.lint
-  agx-services.prove)
+  agx-services.prove
+  agx-services.lsp)
  (ocamlopt_flags
   (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
 

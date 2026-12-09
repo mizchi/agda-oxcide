@@ -1,0 +1,26 @@
+(library
+ (name lsp)
+ (public_name agx-services.lsp)
+ (modules lsp)
+ (libraries
+  agx-json
+  agx-json-rpc
+  agx-source
+  agx-text-index
+  agx-syntax.lexer
+  agx-syntax.surface
+  agx-services.check
+  agx-services.format
+  agx-services.lint
+  agx-services.workspace)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name lsp_test)
+ (modules lsp_test)
+ (libraries agx-services.lsp agx-test-support))
+
+(install
+ (section lib)
+ (files lsp.agda))
