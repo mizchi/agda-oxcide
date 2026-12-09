@@ -6,4 +6,5 @@
   agx-builder
   agx-incremental
   agx-interner
-  agx-source))
+  agx-source
+  agx-test-support))
