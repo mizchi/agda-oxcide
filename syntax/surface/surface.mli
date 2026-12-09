@@ -33,5 +33,8 @@ exception Resource_exhausted
 val parse : ?max_depth:int -> ?max_nodes:int -> Lexer.t -> t
 val tokens : t -> Lexer.t
 val declarations : t -> declaration list
+
 val tree : t -> Tree.green
+(** Materialize the lossless green tree on first access and reuse it thereafter. *)
+
 val module_name : t -> int list

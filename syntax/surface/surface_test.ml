@@ -15,7 +15,9 @@ let identity_views_keep_the_original_syntax () =
      identity value = value\n"
   in
   let file = parse text in
-  equal_string ~expected:text (Tree.to_string (Surface.tree file));
+  let tree = Surface.tree file in
+  equal_string ~expected:text (Tree.to_string tree);
+  same tree (Surface.tree file);
   equal_int ~expected:1 (List.length (Surface.declarations file));
   match Surface.declarations file with
   | [ declaration ] -> (

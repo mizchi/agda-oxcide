@@ -22,7 +22,7 @@ type declaration = {
 type t = {
   tokens : Lexer.t;
   declarations : declaration list;
-  tree : Tree.green;
+  tree : Tree.green Lazy.t;
   module_name : int list;
 }
 
@@ -41,7 +41,7 @@ type cursor = {
 
 let tokens (file : t) = file.tokens
 let declarations file = file.declarations
-let tree file = file.tree
+let tree file = Lazy.force file.tree
 let module_name file = file.module_name
 
 let peek cursor =
@@ -315,5 +315,5 @@ let parse ?(max_depth = 128) ?(max_nodes = 100_000) tokens =
     tokens;
     declarations = List.rev !reversed;
     module_name;
-    tree = Lexer.tree (Tree.create_store ~capacity:0) tokens;
+    tree = lazy (Lexer.tree (Tree.create_store ~capacity:0) tokens);
   }
