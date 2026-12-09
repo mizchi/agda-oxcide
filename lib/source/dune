@@ -2,7 +2,8 @@
  (name source)
  (public_name agx-source)
  (modules source)
- (ocamlopt_flags (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
 
 (test
  (name source_test)

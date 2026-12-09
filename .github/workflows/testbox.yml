@@ -29,9 +29,13 @@ jobs:
         with:
           primary-key: nix-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('flake.nix', 'flake.lock') }}
           save: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            ~/.opam
+            _opam
+          key: opam-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('justfile', 'flake.nix', 'flake.lock') }}
       - name: Hydrate the exact toolchain and compile the test tools
-        run: |
-          mkdir -p .tools
-          nix develop --profile .tools/testbox-profile --command dune build @all
+        run: nix develop --command just setup build
       - uses: useblacksmith/run-testbox@9b976c32aa3bcbffb348889673585a5deee1b2f3
         if: always()

@@ -38,19 +38,37 @@ established. See [the roadmap](docs/roadmap.md) for acceptance criteria and
 
 ## Development
 
-`nix develop --profile .tools/dev_profile` supplies a pinned OxCaml compiler, Dune, Agda, and verification utilities without
-modifying the user's global toolchain. These are developer dependencies;
-distributed `agx` executables must not require opam, Dune, Nix, Rust, or Agda.
+On Apple Silicon macOS or x86-64 and ARM64 Linux, install Git, Nix with flakes
+enabled, and `just`, then run the following from the checkout.
 
-Run `tools/check.sh all` inside that environment for module tests,
-safe specifications, fixture provenance, and filename checks. Run
-`tools/check.sh oracle` for the upstream compatibility smoke baseline.
-Development checks are implemented in OxCaml under `tools/`; Python is not required.
+```sh
+just setup
+just check
+just oracle
+```
 
-`nix build .#oxcaml_checked` additionally builds and runs the external compiler's
-full upstream suite. Normal development builds the same pinned compiler source
-and configuration, then runs agx's own native tests, proof checks, and allocation
-checks; it does not rerun the external compiler's full suite on every source edit.
+`just setup` checks out the pinned fixture submodules and installs OxCaml
+`5.4.0-ox9`, Dune `3.22.2+ox`, and the OxCaml fork of OCamlFormat `0.29.0+ox`
+into the local `_opam/` switch. The first run builds OxCaml from source. Nix
+supplies Agda 2.8.0, opam, and the system tools for the build and verification.
+The setup retains the Nix environment in `.tools/dev-profile`. If `just` is absent
+from your shell, start with `nix develop --command just setup`.
+
+`just check` runs the development build, formatting check, and the OxCaml
+verifier under `tools/` for native and allocation tests, safe specifications,
+fixture provenance, filename checks, and the dependency policy. `just oracle`
+exercises the upstream Agda compatibility smoke baseline. CI uses the same
+recipes, and command logs are available under `.tools/check_logs/`.
+
+Use `just build` and `just test` for native iteration, and `just fmt` to apply
+formatting. For a targeted build, enter `nix develop` and run
+`opam exec --switch=. -- dune build lib/allocator/allocator_test.exe`. Dune reuses
+incremental outputs in `_build/`.
+`just toolchain` shows the resolved tools. All of these are development tools.
+Distributed `agx` executables must not require opam, Dune, Nix, Rust, or Agda.
+
+`nix build .#oxcaml` builds the pinned upstream compiler revision for qualification.
+`nix build .#oxcaml_checked` also runs that revision's full upstream suite.
 
 All source and project documentation is written in English.
 

@@ -17,8 +17,8 @@ With a separately authenticated Blacksmith CLI:
 
 ```sh
 blacksmith testbox warmup testbox.yml --job testbox --idle-timeout 10
-blacksmith testbox run --id <returned-id> "nix develop --command tools/check.sh all"
-blacksmith testbox run --id <returned-id> "nix develop --command tools/check.sh oracle"
+blacksmith testbox run --id <returned-id> "nix develop --command just check"
+blacksmith testbox run --id <returned-id> "nix develop --command just oracle"
 blacksmith testbox stop --id <returned-id>
 ```
 

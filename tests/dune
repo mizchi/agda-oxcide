@@ -1,4 +1,9 @@
 (test
  (name allocation_test)
  (modules allocation_test)
- (libraries agx-allocator agx-builder agx-incremental agx-interner agx-source))
+ (libraries
+  agx-allocator
+  agx-builder
+  agx-incremental
+  agx-interner
+  agx-source))

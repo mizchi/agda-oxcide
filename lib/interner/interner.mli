@@ -1,5 +1,6 @@
-(** A single-owner, capacity-bounded string interner. Only misses copy text. *)
 type t
+(** A single-owner, capacity-bounded string interner. Only misses copy text. *)
+
 type symbol
 
 exception Capacity_exhausted

@@ -2,7 +2,8 @@
  (name byte_scan)
  (public_name agx-byte-scan)
  (modules byte_scan)
- (ocamlopt_flags (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
 
 (test
  (name byte_scan_test)

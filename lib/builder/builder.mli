@@ -1,5 +1,5 @@
-(** A reusable, single-owner byte builder. Published strings never alias it. *)
 type t
+(** A reusable, single-owner byte builder. Published strings never alias it. *)
 
 val create : initial_capacity:int -> limit:int -> t
 val length : t -> int [@@zero_alloc]
