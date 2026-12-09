@@ -68,3 +68,32 @@ let[@zero_alloc] valid text =
     else position := !position + scalar.#width
   done;
   !accepted
+
+let[@zero_alloc] encode_into output ~offset scalar =
+  if scalar < 0 || scalar > 0x10ffff || (scalar >= 0xd800 && scalar <= 0xdfff)
+  then invalid_arg "Utf8.encode_into: invalid scalar";
+  let width =
+    if scalar < 0x80 then 1
+    else if scalar < 0x800 then 2
+    else if scalar < 0x10000 then 3
+    else 4
+  in
+  if
+    offset < 0
+    || offset > Bytes.length output
+    || width > Bytes.length output - offset
+  then invalid_arg "Utf8.encode_into: output range";
+  (if width = 1 then Bytes.unsafe_set output offset (Char.unsafe_chr scalar)
+   else
+     let leading =
+       if width = 2 then 0xc0 lor (scalar lsr 6)
+       else if width = 3 then 0xe0 lor (scalar lsr 12)
+       else 0xf0 lor (scalar lsr 18)
+     in
+     Bytes.unsafe_set output offset (Char.unsafe_chr leading);
+     for index = 1 to width - 1 do
+       let shift = (width - index - 1) * 6 in
+       Bytes.unsafe_set output (offset + index)
+         (Char.unsafe_chr (0x80 lor ((scalar lsr shift) land 0x3f)))
+     done);
+  width

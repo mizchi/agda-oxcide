@@ -9,3 +9,8 @@ val decode : string -> offset:int -> decoded
 
 val is_space : int -> bool [@@zero_alloc]
 val valid : string -> bool [@@zero_alloc]
+
+val encode_into : bytes -> offset:int -> int -> int
+[@@zero_alloc]
+(** Write one validated scalar and return its byte width. Invalid scalars and
+    insufficient ranges are rejected before changing output. *)

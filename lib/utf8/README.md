@@ -1,6 +1,7 @@
 # UTF-8
 
-Decode RFC 3629 scalars into an unboxed product without per-scalar allocation.
+Decode RFC 3629 scalars into an unboxed product and encode into caller-owned
+storage without per-scalar allocation. Validate scalar/range bounds before writes.
 Bounds are checked before reading continuation bytes. Malformed input reports
 scalar -1 with width one, so syntax storage can preserve and diagnose each byte.
 The whitespace predicate uses the Unicode White_Space code points.

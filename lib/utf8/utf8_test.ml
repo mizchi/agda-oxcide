@@ -2,13 +2,23 @@ open Test_support
 
 let every_unicode_scalar_agrees_with_the_standard_encoder () =
   let buffer = Bytes.create 4 in
+  let encoded = Bytes.create 4 in
   for scalar = 0 to 0x10ffff do
     if Uchar.is_valid scalar then (
       let width = Bytes.set_utf_8_uchar buffer 0 (Uchar.of_int scalar) in
+      equal_int ~expected:width (Utf8.encode_into encoded ~offset:0 scalar);
+      for index = 0 to width - 1 do
+        require
+          (Bytes.get encoded index = Bytes.get buffer index)
+          "owned encoder differs from the standard encoder"
+      done;
       let text = Bytes.sub_string buffer 0 width in
       let decoded = Utf8.decode text ~offset:0 in
       equal_int ~expected:scalar decoded.#scalar;
       equal_int ~expected:width decoded.#width)
+    else
+      invalid_argument (fun () ->
+          ignore (Utf8.encode_into encoded ~offset:0 scalar))
   done
 
 let malformed_sequences_never_become_scalars () =
@@ -69,6 +79,21 @@ let whitespace_and_boundaries_are_explicit () =
           ()))
     [ -1; 1; min_int; max_int ]
 
+let rejected_encoding_preserves_the_destination () =
+  let output = Bytes.of_string "sentinel" in
+  List.iter
+    (fun scalar ->
+      invalid_argument (fun () ->
+          ignore (Utf8.encode_into output ~offset:0 scalar));
+      equal_string ~expected:"sentinel" (Bytes.to_string output))
+    [ -1; 0xd800; 0xdfff; 0x110000; max_int ];
+  List.iter
+    (fun offset ->
+      invalid_argument (fun () ->
+          ignore (Utf8.encode_into output ~offset 0x10ffff));
+      equal_string ~expected:"sentinel" (Bytes.to_string output))
+    [ -1; 7; max_int ]
+
 let () =
   run "utf8"
     [
@@ -80,4 +105,6 @@ let () =
         byte_sequences_agree_with_the_standard_decoder;
       case "whitespace and boundaries are explicit"
         whitespace_and_boundaries_are_explicit;
+      case "rejected encoding preserves the destination"
+        rejected_encoding_preserves_the_destination;
     ]
