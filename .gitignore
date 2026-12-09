@@ -1,0 +1,9 @@
+/_build/
+/.tools/
+/result
+/target/
+*.agdai
+*.cmi
+*.cmx
+*.o
+__pycache__/

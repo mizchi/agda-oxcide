@@ -1,0 +1,17 @@
+# Working agreements
+
+- Write source, documentation, diagnostics, tests, and commit messages in English.
+- Work directly on `main` until the project owner changes this policy.
+- Make small commits using Conventional Commits. Never prefix titles with `[codex]`.
+- Record decisions, rationale, evidence, and open questions in `docs/logs/`.
+- Keep Agda specifications and proofs beside the implementation they describe.
+  Do not create a root-level proof directory.
+- Treat performance as a design constraint. Measure before claiming an improvement.
+- Preserve all source bytes, including trivia and malformed input, in syntax storage.
+- Never accept unsupported syntax, unchecked declarations, or unresolved goals as success.
+- Distinguish specification proofs, executable conformance tests, and end-to-end
+  implementation refinement. Do not describe one as another.
+- Run the checks relevant to each change. If a PR is created, verify its CI result.
+- Prefix shell commands with `rtk`; use `rtk proxy` for unsupported commands.
+
+See `/Users/nishimura/.codex/RTK.md` for the local shell convention.
