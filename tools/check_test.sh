@@ -31,7 +31,7 @@ fi
 cat > "$scratch/dune" <<'MOCK'
 #!/bin/sh
 echo '; bundled and declared workspace libraries are allowed'
-echo '(default ((external_deps ((unix required) (agx-source required)))))'
+echo '(default ((external_deps ((unix required) (runtime_events required) (agx-source required)))))'
 MOCK
 PATH="$scratch:$PATH" "$checker" dependencies > /dev/null
 cat > "$scratch/dune" <<'MOCK'

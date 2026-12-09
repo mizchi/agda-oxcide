@@ -31,12 +31,11 @@ Hydration validation is not evidence that an authenticated Testbox session ran.
 
 ## Benchmarks
 
-The current native suite measures allocation of small infrastructure primitives.
-It does not benchmark Agda checking or native program execution, which are not
-implemented. Before extending it into timing comparisons, retain full base/head
-SHAs, compiler and fixture revisions, CPU/memory/cgroup data, flags, warmup rules,
-raw repetitions, checksums, failures, and paired execution order. Keep cold builds,
-warm builds, no-op edits, and semantic edits separate. Preserve slower samples and
-report limitations; do not infer a speedup from a runner upgrade or one timing.
+Use the [performance tool](performance.md) for timing and heap measurements of
+infrastructure primitives. For a remote comparison, retain full base/head SHAs,
+compiler and fixture revisions, CPU/memory/cgroup data, flags, warmup rules, raw
+repetitions, checksums, failures, and paired execution order. Keep cold builds,
+warm builds, no-op edits, and semantic edits separate. Preserve slower samples
+and report limitations alongside the results.
 
 Blacksmith is development infrastructure, not a dependency of agx executables.
