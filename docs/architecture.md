@@ -9,6 +9,33 @@ offsets on demand. Formatting, diagnostics, navigation, and elaboration use this
 same syntax infrastructure. Byte offsets and editor character positions are
 different types and require explicit conversion.
 
+## A continuous surface-to-semantics infrastructure
+
+The syntax layer retains tokens, comments, layout, delimiters, recovery nodes,
+and original spelling. Typed surface views expose grammatical roles over those
+same nodes without copying them into a second, lossy AST. Name resolution,
+elaboration, and checking attach query results through snapshot-scoped syntax
+identities; semantic state is never mutable payload inside an interned green node.
+Identical text in two scopes can resolve differently.
+
+HIR nodes carry origin links back to surface syntax. Desugaring may map several
+surface nodes to one semantic node, or one surface node to several semantic nodes.
+Represent those mappings explicitly, including synthetic nodes and expansion
+origins. An absolute byte offset, a structural hash, or an arena index alone is
+not a durable identity across edits. Reuse requires a validated correspondence
+between snapshots, owners, and query dependencies.
+
+The formatter reads surface views; syntax lints do the same. Semantic lints and
+the type checker share resolved and checked views and the same query engine.
+Tools can operate on incomplete code, but recovery is never permission for the
+checker or compiler to accept that code. Diagnostics and fixes retain exact source
+origins and are invalidated when those origins change. A malformed byte is still
+retained, even if no semantic view can be constructed for it.
+
+Trivia is observable by formatting and diagnostics. In Agda, whitespace can also
+change layout and therefore semantics. Semantic invalidation must depend on the
+validated layout-aware surface result rather than simply ignoring all trivia.
+
 The semantic representation is HIR: scoped dependent terms, declaration identities,
 metavariables, universe constraints, and erasure information. Bidirectional
 elaboration and a small checking kernel are distinct trust boundaries. Reduction
