@@ -29,3 +29,7 @@ val intern : t -> Source.t -> start:int -> length:int -> symbol
 
 val text : t -> symbol -> string
 val same : symbol -> symbol -> bool
+
+val index : t -> symbol -> int
+[@@zero_alloc]
+(** Stable dense identity in this owner, assigned only to successful insertions. *)

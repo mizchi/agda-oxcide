@@ -113,6 +113,10 @@ let rec files path =
 let with_extension extension path = Filename.remove_extension path ^ extension
 let suffix extension path = Filename.check_suffix path extension
 
+let implementation_roots =
+  [ "lib"; "syntax"; "semantics"; "services"; "apps"; "backends"; "tools" ]
+  |> List.filter Sys.file_exists
+
 let check_fixtures () =
   List.iter
     (fun fixture ->
@@ -162,7 +166,7 @@ let check_fixtures () =
 
 let check_proofs agda =
   let implementations =
-    List.concat_map files [ "lib"; "tools" ]
+    List.concat_map files implementation_roots
     |> List.filter (fun path ->
            suffix ".ml" path && not (suffix "_test.ml" path))
   in
@@ -251,7 +255,7 @@ let check_naming () =
          (function 'a' .. 'z' | '0' .. '9' | '_' | '.' -> true | _ -> false)
          name
   in
-  List.concat_map files [ "lib"; "tools"; "tests"; "docs" ]
+  List.concat_map files (implementation_roots @ [ "tests"; "docs" ])
   |> List.iter (fun path ->
          if not (String.starts_with ~prefix:"tests/_fixtures/git/" path) then
            let name = Filename.basename path in
@@ -342,7 +346,7 @@ let check_dependencies () =
     | Group children -> List.iter libraries children
     | Atom _ -> ()
   in
-  files "lib"
+  List.concat_map files implementation_roots
   |> List.filter (fun path -> Filename.basename path = "dune")
   |> List.iter (fun path -> libraries (parse_sexp ("(" ^ read_file path ^ ")")));
   let report = run [ "dune"; "describe"; "external-lib-deps" ] |> parse_sexp in

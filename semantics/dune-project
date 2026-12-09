@@ -1,0 +1,3 @@
+(lang dune 3.20)
+(name agx-semantics)
+(package (name agx-semantics) (license MIT))

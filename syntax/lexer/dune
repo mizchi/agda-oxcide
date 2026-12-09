@@ -1,0 +1,16 @@
+(library
+ (name lexer)
+ (public_name agx-syntax.lexer)
+ (modules lexer)
+ (libraries agx-source agx-tree agx-utf8)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name lexer_test)
+ (modules lexer_test)
+ (libraries agx-syntax.lexer agx-test-support))
+
+(install
+ (section lib)
+ (files lexer.agda))

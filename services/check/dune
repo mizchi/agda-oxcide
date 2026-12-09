@@ -1,0 +1,24 @@
+(library
+ (name check)
+ (public_name agx-services.check)
+ (modules check)
+ (libraries
+  agx-source
+  agx-utf8
+  agx-interner
+  agx-syntax.lexer
+  agx-syntax.surface
+  agx-semantics.elaborator
+  agx-semantics.kernel)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(test
+ (name check_test)
+ (modules check_test)
+ (libraries agx-services.check agx-test-support)
+ (deps ../../tests/_fixtures/owned/identity.agda))
+
+(install
+ (section lib)
+ (files check.agda))
