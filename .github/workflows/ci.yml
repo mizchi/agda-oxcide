@@ -64,7 +64,7 @@ jobs:
           path: |
             ~/.opam
             _opam
-          key: opam-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('justfile', 'flake.nix', 'flake.lock') }}
+          key: opam-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tools/setup_switch.sh', 'flake.nix', 'flake.lock') }}
       - name: Build and retain the pinned developer environment
         shell: bash
         run: nix develop --command just setup 2>&1 | tee .tools/check_logs/toolchain.txt
