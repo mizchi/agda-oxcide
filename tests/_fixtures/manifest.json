@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "fixtures": [
+    {
+      "name": "standard_library",
+      "path": "tests/_fixtures/git/standard_library",
+      "upstream": "https://github.com/agda/agda-stdlib",
+      "revision": "2a5a0dec0a3cb5c87468ce101388a513d39dbf10",
+      "release": "v2.4",
+      "license": "MIT",
+      "notices": {
+        "LICENCE": "5e3d2ff549b60ca7466ea71c2adb6bec4fe9f55daef0a479ebdfcd621af1599f"
+      },
+      "oracle_version": "2.8.0",
+      "entrypoints": [
+        "src/Data/Nat/Properties.agda",
+        "src/Data/List/Properties.agda"
+      ],
+      "include": [
+        "tests/_fixtures/git/standard_library/src"
+      ],
+      "flags": [],
+      "agx_status": "not_implemented"
+    },
+    {
+      "name": "cubical",
+      "path": "tests/_fixtures/git/cubical",
+      "upstream": "https://github.com/agda/cubical",
+      "revision": "b150186d2544e7efeddd31e5d14a8b9ecbb100f7",
+      "release": "v0.9",
+      "license": "MIT AND BSD-3-Clause",
+      "notices": {
+        "LICENSE": "c3fbd54b18ff05791cd4b9fa0b731f07580015806b22926d9b85816862e6690e",
+        "Cubical/Tactics/Reflection.agda": "846fe907e4bc6a6bd11fc2a5b4fa798a48e2cf697931bc906dcdbe168a103ff3"
+      },
+      "oracle_version": "2.8.0",
+      "entrypoints": [
+        "Cubical/Foundations/Prelude.agda",
+        "Cubical/Data/Nat/Properties.agda"
+      ],
+      "include": [
+        "tests/_fixtures/git/cubical"
+      ],
+      "flags": [
+        "--cubical",
+        "--no-import-sorts",
+        "--guardedness"
+      ],
+      "agx_status": "not_implemented"
+    }
+  ]
+}
