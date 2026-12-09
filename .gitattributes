@@ -1,0 +1,7 @@
+# OxCaml uses OCaml source extensions; GitHub Linguist has no separate OxCaml entry.
+*.ml linguist-language=OCaml
+*.mli linguist-language=OCaml
+*.agda linguist-language=Agda
+
+# Upstream compatibility inputs retain their own provenance and language mix.
+tests/_fixtures/git/** linguist-vendored
