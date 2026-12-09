@@ -60,22 +60,37 @@ let lexical_message = function
   | Lexer.Unterminated_literal -> "unterminated literal"
   | Lexer.Unterminated_hole -> "unterminated goal"
 
+let lexical_diagnostic tokens =
+  match Lexer.diagnostics tokens with
+  | diagnostic :: _ ->
+      let line, column = location (Lexer.source tokens) diagnostic.start in
+      Some
+        {
+          kind = Lexical;
+          start = diagnostic.start;
+          length = diagnostic.length;
+          line;
+          column;
+          message = lexical_message diagnostic.error;
+        }
+  | [] when Lexer.has_errors tokens ->
+      Some
+        {
+          kind = Lexical;
+          start = 0;
+          length = 0;
+          line = 1;
+          column = 1;
+          message = "source contains lexical errors";
+        }
+  | [] -> None
+
 let run ?(max_bytes = 16 * 1024 * 1024) ?(max_steps = 1_000_000) source =
   try
     let tokens = Lexer.scan ~max_bytes source in
-    match Lexer.diagnostics tokens with
-    | diagnostic :: _ ->
-        let line, column = location source diagnostic.start in
-        Error
-          {
-            kind = Lexical;
-            start = diagnostic.start;
-            length = diagnostic.length;
-            line;
-            column;
-            message = lexical_message diagnostic.error;
-          }
-    | [] -> (
+    match lexical_diagnostic tokens with
+    | Some diagnostic -> Error diagnostic
+    | None -> (
         try
           let syntax = Surface.parse tokens in
           let semantics = Elaborator.check ~max_steps syntax in

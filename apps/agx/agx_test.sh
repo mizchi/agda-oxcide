@@ -5,7 +5,7 @@ identity=$2
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT HUP INT TERM
 
-"$agx" --help | grep -q 'Usage: agx check'
+"$agx" --help | grep -q 'Usage: agx'
 "$agx" --version | grep -q 'agx (development)'
 "$agx" check "$identity" | grep -q '(2 definitions)'
 PATH=/nonexistent "$agx" check "$identity" >"$scratch/standalone"
@@ -44,4 +44,15 @@ expect_exit 3 check --max-bytes 14 "$scratch/exact.agda"
 expect_exit 4 check "$scratch/missing.agda"
 printf '' | "$agx" check --max-bytes 0 - | grep -q '(0 definitions)'
 printf 'U : Set₁\nU = Set\n' | "$agx" check - | grep -q '(1 definitions)'
+printf 'U : Set₁  \nU = Set  ' >"$scratch/style.agda"
+expect_exit 1 fmt --check "$scratch/style.agda"
+expect_exit 1 lint "$scratch/style.agda"
+grep -q 'trailing whitespace' "$scratch/output"
+"$agx" fmt "$scratch/style.agda" >"$scratch/formatted.agda"
+"$agx" fmt --check "$scratch/formatted.agda"
+"$agx" lint "$scratch/formatted.agda"
+"$agx" check "$scratch/formatted.agda" | grep -q '(1 definitions)'
+expect_exit 1 fmt "$scratch/invalid.agda"
+expect_exit 1 lint "$scratch/goal.agda"
+grep -q 'visible unsolved goal' "$scratch/output"
 echo 'agx: source checking, stdin, bounded input, diagnostics, and exit statuses passed'

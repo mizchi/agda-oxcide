@@ -35,6 +35,15 @@ let syntax_goals_and_resource_failures_are_not_success () =
       require (diagnostic.kind = Check.Resource) "budget became a type error"
   | Ok _ -> fail "an exhausted check succeeded"
 
+let suppressed_lexical_messages_do_not_become_clean () =
+  let tokens = Lexer.scan ~max_diagnostics:0 (Source.of_string "\xff") in
+  match Check.lexical_diagnostic tokens with
+  | Some diagnostic ->
+      require
+        (diagnostic.kind = Check.Lexical)
+        "suppressed failure changed category"
+  | None -> fail "suppressed lexical errors became clean"
+
 let () =
   run "check"
     [
@@ -43,4 +52,6 @@ let () =
       case "diagnostics retain byte origins" diagnostics_keep_exact_byte_origins;
       case "syntax, goals, and budgets never become success"
         syntax_goals_and_resource_failures_are_not_success;
+      case "suppressed lexical messages do not become clean"
+        suppressed_lexical_messages_do_not_become_clean;
     ]

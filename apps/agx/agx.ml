@@ -1,7 +1,9 @@
 exception Input_limit
 exception Stop of int
 
-let usage = "Usage: agx check [--max-bytes N] [--max-steps N] FILE..."
+let usage = "Usage: agx <check|fmt|lint> [OPTIONS] FILE..."
+
+type workflow = Checking | Formatting | Linting
 
 let one_line text =
   let limit = ref (min 4096 (String.length text)) in
@@ -32,30 +34,56 @@ let read_source path limit =
   if path = "-" then read_channel stdin limit
   else In_channel.with_open_bin path (fun channel -> read_channel channel limit)
 
-let check arguments =
+let report display (diagnostic : Check.diagnostic) =
+  let kind, code =
+    match diagnostic.kind with
+    | Check.Lexical -> ("lexical", 1)
+    | Check.Syntax -> ("syntax", 1)
+    | Check.Typing -> ("typing", 1)
+    | Check.Resource -> ("resource", 3)
+  in
+  Printf.eprintf "%s:%d:%d: %s: %s\n%!" display diagnostic.line
+    diagnostic.column kind
+    (one_line diagnostic.message);
+  raise (Stop code)
+
+let execute mode arguments =
   let max_bytes = ref (16 * 1024 * 1024) in
   let remaining_steps = ref 1_000_000 in
   let files = ref [] in
+  let check_format = ref false in
   let nonnegative name target value =
     if value < 0 then raise (Arg.Bad (name ^ " must be nonnegative"));
     target := value
   in
   let options =
-    [
-      ("-", Arg.Unit (fun () -> files := "-" :: !files), " Read standard input");
-      ( "--max-bytes",
-        Arg.Int (nonnegative "max-bytes" max_bytes),
-        " Maximum source bytes per file" );
-      ( "--max-steps",
-        Arg.Int (nonnegative "max-steps" remaining_steps),
-        " Shared kernel work budget" );
-    ]
+    (if mode = Formatting then
+       [
+         ( "--check",
+           Arg.Set check_format,
+           " Check formatting without writing output" );
+       ]
+     else [])
+    @ [
+        ( "-",
+          Arg.Unit (fun () -> files := "-" :: !files),
+          " Read standard input" );
+        ( "--max-bytes",
+          Arg.Int (nonnegative "max-bytes" max_bytes),
+          " Maximum source bytes per file" );
+        ( "--max-steps",
+          Arg.Int (nonnegative "max-steps" remaining_steps),
+          " Shared kernel work budget" );
+      ]
   in
   Arg.parse_argv ~current:(ref 0) arguments options
     (fun file -> files := file :: !files)
     usage;
   let files = List.rev !files in
-  if files = [] then raise (Arg.Bad "check expects at least one file");
+  if files = [] then raise (Arg.Bad "expected at least one file");
+  if mode = Formatting && (not !check_format) && List.length files <> 1 then
+    raise
+      (Arg.Bad "fmt writes one file to stdout; use --check for multiple files");
   if List.length files > 1024 then
     raise (Arg.Bad "at most 1024 files per request");
   let remaining_bytes = ref (64 * 1024 * 1024) in
@@ -73,33 +101,56 @@ let check arguments =
             raise (Stop 4)
       in
       remaining_bytes := !remaining_bytes - Source.length source;
-      match
-        Check.run ~max_bytes:!max_bytes ~max_steps:!remaining_steps source
-      with
-      | Ok result ->
-          remaining_steps := Check.remaining_steps result;
-          Printf.printf "checked %s (%d definitions)\n%!" display
-            (Check.declarations result)
-      | Error diagnostic ->
-          let kind, code =
-            match diagnostic.kind with
-            | Check.Lexical -> ("lexical", 1)
-            | Check.Syntax -> ("syntax", 1)
-            | Check.Typing -> ("typing", 1)
-            | Check.Resource -> ("resource", 3)
-          in
-          Printf.eprintf "%s:%d:%d: %s: %s\n%!" display diagnostic.line
-            diagnostic.column kind
-            (one_line diagnostic.message);
-          raise (Stop code))
+      try
+        match mode with
+        | Checking -> (
+            match
+              Check.run ~max_bytes:!max_bytes ~max_steps:!remaining_steps source
+            with
+            | Ok result ->
+                remaining_steps := Check.remaining_steps result;
+                Printf.printf "checked %s (%d definitions)\n%!" display
+                  (Check.declarations result)
+            | Error diagnostic -> report display diagnostic)
+        | Formatting | Linting ->
+            let tokens = Lexer.scan ~max_bytes:!max_bytes source in
+            (match Check.lexical_diagnostic tokens with
+            | Some diagnostic -> report display diagnostic
+            | None -> ());
+            if mode = Formatting then
+              if !check_format then (
+                if Formatter.plan tokens <> [] then (
+                  Printf.eprintf "%s: needs formatting\n%!" display;
+                  raise (Stop 1)))
+              else print_string (Formatter.render tokens)
+            else
+              let result = Linter.inspect tokens in
+              List.iter
+                (fun (diagnostic : Linter.diagnostic) ->
+                  Printf.eprintf "%s:%d:%d: lint: %s\n%!" display
+                    diagnostic.line diagnostic.column diagnostic.message)
+                result.diagnostics;
+              if result.omitted <> 0 then
+                Printf.eprintf "%s: %d more diagnostics omitted\n%!" display
+                  result.omitted;
+              if not (Linter.clean result) then raise (Stop 1)
+      with Lexer.Resource_exhausted _ | Formatter.Resource_exhausted ->
+        Printf.eprintf "%s: resource: tooling budget exhausted\n%!" display;
+        raise (Stop 3))
     files
 
 let main () =
   match Array.to_list Sys.argv with
   | [ _; "--help" ] | [ _; "-h" ] -> print_endline usage
   | [ _; "--version" ] -> print_endline "agx (development)"
-  | _ :: "check" :: _ ->
-      check (Array.sub Sys.argv 1 (Array.length Sys.argv - 1))
+  | _ :: (("check" | "fmt" | "lint") as command) :: _ ->
+      let mode =
+        match command with
+        | "check" -> Checking
+        | "fmt" -> Formatting
+        | _ -> Linting
+      in
+      execute mode (Array.sub Sys.argv 1 (Array.length Sys.argv - 1))
   | _ -> raise (Arg.Bad usage)
 
 let () =

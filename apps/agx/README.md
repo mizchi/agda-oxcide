@@ -10,6 +10,11 @@ file count to 1024, and shared kernel work to one million steps. Reading verifie
 EOF even at the exact byte limit. Diagnostics retain byte origins and print
 bounded single-line messages. No developer executable is invoked by agx.
 
-Exit statuses are 0 success, 1 rejected source, 2 invalid usage, 3 exhausted
+`agx fmt FILE` writes the initial formatter's output to stdout. `agx fmt --check
+FILE...` checks without modifying input. `agx lint FILE...` reports style issues
+and visible goals using the same token origins and formatting fixes. These are
+initial rule sets, not a complete pretty-printer or semantic linter.
+
+Exit statuses are 0 success, 1 rejected source or tooling diagnostics, 2 invalid usage, 3 exhausted
 resource budget, 4 I/O failure, and 70 internal failure. The safe model records
 that protocol; it does not refine OS input or the entire executable.

@@ -3,7 +3,13 @@
  (public_name agx)
  (modules agx)
  (modes native)
- (libraries agx-builder agx-source agx-services.check)
+ (libraries
+  agx-builder
+  agx-source
+  agx-syntax.lexer
+  agx-services.check
+  agx-services.format
+  agx-services.lint)
  (ocamlopt_flags
   (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
 
