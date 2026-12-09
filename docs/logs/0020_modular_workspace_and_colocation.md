@@ -15,6 +15,12 @@ the root MIT license in package installation metadata. The development verifier
 discovers implementation/specification/test associations from these colocated
 paths and continues to reject third-party OCaml dependencies.
 
+Use public package library names consistently in dependencies, including unit
+tests. Dune's dependency report can classify private aliases as external even
+when the build resolves them locally. The verifier permits exact public names
+declared by workspace libraries, not a blanket `agx-*` prefix, and its metadata
+reader accepts ordinary Dune line comments.
+
 The following slice will improve test expression with named behavioral cases and
 shared dependency-free assertions. Relocation alone is not the requested
 readability improvement, and does not complete the language toolchain.

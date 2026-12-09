@@ -8,7 +8,7 @@
 (test
  (name tree_test)
  (modules tree_test)
- (libraries tree))
+ (libraries agx-tree))
 
 (install
  (section lib)

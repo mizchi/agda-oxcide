@@ -7,7 +7,7 @@
 (test
  (name byte_scan_test)
  (modules byte_scan_test)
- (libraries byte_scan))
+ (libraries agx-byte-scan))
 
 (install
  (section lib)

@@ -172,7 +172,12 @@ let parse_sexp text =
   let position = ref 0 in
   let size = String.length text in
   let rec whitespace () =
-    while !position < size && List.mem text.[!position] [' '; '\t'; '\n'; '\r'] do incr position done
+    if !position < size then match text.[!position] with
+    | ' ' | '\t' | '\n' | '\r' -> incr position; whitespace ()
+    | ';' ->
+        while !position < size && text.[!position] <> '\n' do incr position done;
+        whitespace ()
+    | _ -> ()
   and value () =
     whitespace ();
     if !position = size then fail "incomplete dependency report";
@@ -196,7 +201,7 @@ let parse_sexp text =
         Atom (Buffer.contents output)
     | _ ->
         let start = !position in
-        while !position < size && not (List.mem text.[!position] ['('; ')'; ' '; '\t'; '\n'; '\r']) do
+        while !position < size && not (List.mem text.[!position] ['('; ')'; ';'; ' '; '\t'; '\n'; '\r']) do
           incr position
         done;
         Atom (String.sub text start (!position - start))

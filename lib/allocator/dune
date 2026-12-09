@@ -7,7 +7,7 @@
 (test
  (name allocator_test)
  (modules allocator_test)
- (libraries allocator))
+ (libraries agx-allocator))
 
 (install
  (section lib)

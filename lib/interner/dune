@@ -8,7 +8,7 @@
 (test
  (name interner_test)
  (modules interner_test)
- (libraries interner))
+ (libraries agx-interner))
 
 (install
  (section lib)

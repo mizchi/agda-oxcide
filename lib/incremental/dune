@@ -7,7 +7,7 @@
 (test
  (name incremental_test)
  (modules incremental_test)
- (libraries incremental))
+ (libraries agx-incremental))
 
 (install
  (section lib)
