@@ -53,3 +53,13 @@ check: fmt-check
 # Run compatibility smoke tests against upstream Agda.
 oracle:
     {{ run }} tools/check.sh oracle
+
+# Produce CSV samples for all workloads or one named workload.
+[positional-arguments]
+bench *args:
+    @{{ run }} dune exec --profile release tools/performance.exe -- bench "$@"
+
+# Report sampled heap allocation sites for a named workload.
+[positional-arguments]
+profile *args:
+    @{{ run }} dune exec --profile release tools/performance.exe -- profile "$@"

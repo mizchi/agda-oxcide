@@ -67,6 +67,9 @@ incremental outputs in `_build/`.
 `just toolchain` shows the resolved tools. All of these are development tools.
 Distributed `agx` executables must not require opam, Dune, Nix, Rust, or Agda.
 
+Use `just bench` to collect benchmark samples and `just profile` to investigate
+heap allocations. See [allocation and timing measurements](docs/performance.md).
+
 `nix build .#oxcaml` builds the pinned upstream compiler revision for qualification.
 `nix build .#oxcaml_checked` also runs that revision's full upstream suite.
 

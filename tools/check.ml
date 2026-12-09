@@ -353,7 +353,8 @@ let check_dependencies () =
         List.iter
           (function
             | Group [ Atom name; Atom "required" ]
-              when name = "unix" || List.mem name !public_names ->
+              when name = "unix" || name = "runtime_events"
+                   || List.mem name !public_names ->
                 ()
             | Group (Atom name :: _) ->
                 fail ("forbidden external OCaml dependency: " ^ name)
@@ -368,7 +369,8 @@ let check_dependencies () =
   if !seen = 0 then
     fail "dependency report contained no dependency declarations";
   print_endline
-    "dependencies: only bundled Unix and repository-owned OCaml libraries"
+    "dependencies: only bundled runtime libraries and repository-owned OCaml \
+     libraries"
 
 let usage =
   "Usage: tools/check.sh \

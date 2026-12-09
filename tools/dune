@@ -1,3 +1,18 @@
 (executable
  (name check)
+ (modules check)
  (libraries unix))
+
+(executable
+ (name performance)
+ (modules performance)
+ (modes native)
+ (libraries agx-byte-scan agx-source runtime_events)
+ (ocamlopt_flags
+  (:standard -g -O3 -zero-alloc-check all)))
+
+(rule
+ (alias runtest)
+ (deps performance_test.sh)
+ (action
+  (run sh %{dep:performance_test.sh} ./%{exe:performance.exe})))
