@@ -31,6 +31,11 @@ Agda packages comes first, checking our own specifications follows, and measured
 optimization continues from that foundation. End users should install agx and
 work, without managing opam or a compiler-development environment.
 
+Predictable resource use is part of performance. The current interner bounds
+spelling storage and collision chains; incremental queries bound visits and
+dependency depth. These limits refuse work explicitly and preserve completed
+results. Request-wide budgets and cancellation still need to be implemented.
+
 This repository is at the beginning of Phase 1. It is **not yet an Agda compiler**.
 Package compatibility, self-hosting, and performance superiority have not been
 established. See [the roadmap](docs/roadmap.md) for acceptance criteria and

@@ -2,13 +2,17 @@ type engine = {
   mutable revision : int;
   mutable next_id : int;
   mutable active : reader list;
+  max_steps : int;
+  max_depth : int;
+  mutable remaining_steps : int;
+  mutable depth : int;
 }
 
 and reader = {
   engine : engine;
   mutable open_ : bool;
   mutable dependencies : dependency list;
-  seen : (int, unit) Hashtbl.t;
+  seen : int array;
 }
 
 and dependency = Dependency : 'a query * int -> dependency
@@ -31,11 +35,27 @@ and 'a input = 'a query
 
 exception Cycle of int
 
+type resource = Work_steps | Dependency_depth
+
+exception Resource_exhausted of resource
+
 (* A reader is the only route to inputs during evaluation, even when a callback
    captures a different engine. Mode-safe thread-local state keeps independent
    threads and preemptible fibers isolated without a process-global flag. *)
 let evaluating = Domain.Safe.TLS.new_key (fun () -> false)
-let create () = { revision = 0; next_id = 0; active = [] }
+
+let create ?(max_steps = 1_000_000) ?(max_depth = 256) () =
+  if max_steps < 0 || max_depth < 0 then
+    invalid_arg "Incremental.create: negative resource limit";
+  {
+    revision = 0;
+    next_id = 0;
+    active = [];
+    max_steps;
+    max_depth;
+    remaining_steps = 0;
+    depth = 0;
+  }
 
 let fresh_id engine =
   if engine.next_id = max_int then
@@ -97,8 +117,23 @@ let cached query =
   | Some value -> value
   | None -> failwith "Incremental: verified query has no result"
 
+type membership = Recorded | Vacant of int | Uncached
+
+(* Dependency deduplication is optional. Four probes in a 16-slot cache bound
+   its cost. A full probe window records another dependency instead of guessing
+   membership or growing a table. Query identities are nonnegative. *)
+let rec probe_membership seen id slot remaining =
+  if seen.(slot) = id then Recorded
+  else if seen.(slot) = -1 then Vacant slot
+  else if remaining = 1 then Uncached
+  else probe_membership seen id ((slot + 1) land 15) (remaining - 1)
+
+let membership seen id = probe_membership seen id (id land 15) 4
+
 let rec ensure : type a. a query -> a =
  fun query ->
+  if query.engine.remaining_steps = 0 then raise (Resource_exhausted Work_steps);
+  query.engine.remaining_steps <- query.engine.remaining_steps - 1;
   if query.running then raise (Cycle query.id);
   if query.verified_at = query.engine.revision then cached query
   else
@@ -107,9 +142,14 @@ let rec ensure : type a. a query -> a =
         query.verified_at <- query.engine.revision;
         cached query
     | Derived compute ->
+        if query.engine.depth = query.engine.max_depth then
+          raise (Resource_exhausted Dependency_depth);
+        query.engine.depth <- query.engine.depth + 1;
         query.running <- true;
         Fun.protect
-          ~finally:(fun () -> query.running <- false)
+          ~finally:(fun () ->
+            query.running <- false;
+            query.engine.depth <- query.engine.depth - 1)
           (fun () ->
             let unchanged =
               Option.is_some query.value
@@ -128,7 +168,7 @@ let rec ensure : type a. a query -> a =
                   engine = query.engine;
                   open_ = true;
                   dependencies = [];
-                  seen = Hashtbl.create 16;
+                  seen = Array.make 16 (-1);
                 }
               in
               let previous_active = query.engine.active in
@@ -162,16 +202,21 @@ let read (reader : reader) (query : 'a query) =
   | current :: _ when current == reader -> ()
   | _ -> invalid_arg "Incremental.read: reader belongs to another evaluation");
   let value = ensure query in
-  if not (Hashtbl.mem reader.seen query.id) then (
-    Hashtbl.add reader.seen query.id ();
-    reader.dependencies <-
-      Dependency (query, query.changed_at) :: reader.dependencies);
+  (match membership reader.seen query.id with
+  | Recorded -> ()
+  | (Vacant _ | Uncached) as entry -> (
+      reader.dependencies <-
+        Dependency (query, query.changed_at) :: reader.dependencies;
+      match entry with
+      | Vacant slot -> reader.seen.(slot) <- query.id
+      | Recorded | Uncached -> ()));
   value
 
 let get engine (query : 'a query) =
   same_engine engine query.engine;
   if Domain.Safe.TLS.get evaluating then
     invalid_arg "Incremental.get: use the supplied reader in a query";
+  engine.remaining_steps <- engine.max_steps;
   Domain.Safe.TLS.set evaluating true;
   match ensure query with
   | result ->
