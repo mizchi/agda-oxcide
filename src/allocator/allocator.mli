@@ -1,8 +1,15 @@
-(** Single-owner byte arena. Reset invalidates every previous allocation.
-    This storage must never contain fabricated GC-managed values. *)
 type t
+(** Single-owner byte arena. Reset invalidates every previous allocation. This
+    storage must never contain fabricated GC-managed values. *)
+
 type owner
-type allocation = private #{ owner : owner; generation : int; offset : int; length : int }
+
+type allocation = private #{
+  owner : owner;
+  generation : int;
+  offset : int;
+  length : int;
+}
 
 exception Exhausted
 

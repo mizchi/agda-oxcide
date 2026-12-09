@@ -1,12 +1,17 @@
 let[@zero_alloc] check source start length =
-  if start < 0 || length < 0 || start > String.length source || length > String.length source - start then
-    invalid_arg "Byte_scan: invalid byte range"
+  if
+    start < 0 || length < 0
+    || start > String.length source
+    || length > String.length source - start
+  then invalid_arg "Byte_scan: invalid byte range"
 
 let[@zero_alloc] scalar source needle ~start ~length =
   check source start length;
   let position = ref start in
   let limit = start + length in
-  while !position < limit && source.[!position] <> needle do incr position done;
+  while !position < limit && source.[!position] <> needle do
+    incr position
+  done;
   !position
 
 (* Seven lanes fit below the sign bit of a native OCaml integer on the supported
@@ -29,12 +34,15 @@ let[@zero_alloc] swar source needle ~start ~length =
   let limit = start + length in
   let position = ref start in
   let candidate = ref false in
-  while not !candidate && limit - !position >= 7 do
+  while (not !candidate) && limit - !position >= 7 do
     let difference = word source !position lxor repeated in
-    candidate := (difference - low_bits) land (lnot difference) land high_bits <> 0;
+    candidate :=
+      (difference - low_bits) land lnot difference land high_bits <> 0;
     if not !candidate then position := !position + 7
   done;
   (* The mask can contain borrow-induced extra lane bits. Scalar refinement
      finds the first exact match rather than treating those bits as lane indices. *)
-  while !position < limit && source.[!position] <> needle do incr position done;
+  while !position < limit && source.[!position] <> needle do
+    incr position
+  done;
   !position
