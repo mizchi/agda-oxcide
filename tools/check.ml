@@ -163,7 +163,70 @@ let check_naming () =
     end);
   print_endline "naming: authored filenames aligned"
 
-let usage = "Usage: dune exec tools/check.exe -- <all|native|proofs|fixtures|oracle|naming> [--agda PATH]"
+type sexp = Atom of string | Group of sexp list
+
+let parse_sexp text =
+  let position = ref 0 in
+  let size = String.length text in
+  let rec whitespace () =
+    while !position < size && List.mem text.[!position] [' '; '\t'; '\n'; '\r'] do incr position done
+  and value () =
+    whitespace ();
+    if !position = size then fail "incomplete dependency report";
+    match text.[!position] with
+    | '(' -> incr position; group []
+    | ')' -> fail "unexpected closing parenthesis in dependency report"
+    | '"' ->
+        incr position;
+        let output = Buffer.create 32 in
+        let finished = ref false in
+        while not !finished do
+          if !position = size then fail "unterminated dependency atom";
+          let byte = text.[!position] in
+          incr position;
+          if byte = '"' then finished := true
+          else if byte = '\\' then begin
+            if !position = size then fail "incomplete dependency escape";
+            Buffer.add_char output text.[!position]; incr position
+          end else Buffer.add_char output byte
+        done;
+        Atom (Buffer.contents output)
+    | _ ->
+        let start = !position in
+        while !position < size && not (List.mem text.[!position] ['('; ')'; ' '; '\t'; '\n'; '\r']) do
+          incr position
+        done;
+        Atom (String.sub text start (!position - start))
+  and group reversed =
+    whitespace ();
+    if !position = size then fail "unclosed dependency group";
+    if text.[!position] = ')' then begin incr position; Group (List.rev reversed) end
+    else let next = value () in group (next :: reversed)
+  in
+  let result = value () in
+  whitespace ();
+  if !position <> size then fail "trailing dependency report data";
+  result
+
+let check_dependencies () =
+  let report = run ["dune"; "describe"; "external-lib-deps"] |> parse_sexp in
+  let seen = ref 0 in
+  let rec inspect = function
+    | Group [Atom "external_deps"; Group dependencies] ->
+        incr seen;
+        List.iter (function
+          | Group [Atom "unix"; Atom "required"] -> ()
+          | Group (Atom name :: _) -> fail ("forbidden external OCaml dependency: " ^ name)
+          | _ -> fail "invalid external dependency entry") dependencies
+    | Group (Atom "external_deps" :: _) -> fail "invalid external dependency report"
+    | Group children -> List.iter inspect children
+    | Atom _ -> ()
+  in
+  inspect report;
+  if !seen = 0 then fail "dependency report contained no dependency declarations";
+  print_endline "dependencies: only bundled Unix and repository-owned OCaml libraries"
+
+let usage = "Usage: dune exec tools/check.exe -- <all|native|proofs|fixtures|oracle|naming|dependencies> [--agda PATH]"
 
 let main () =
   let action, agda = match Array.to_list Sys.argv with
@@ -173,12 +236,13 @@ let main () =
   in
   match action with
   | "--help" | "help" -> print_endline usage; 0
-  | "all" -> check_naming (); check_fixtures (); check_proofs agda; check_native (); 0
+  | "all" -> check_naming (); check_dependencies (); check_fixtures (); check_proofs agda; check_native (); 0
   | "native" -> check_native (); 0
   | "proofs" -> check_proofs agda; 0
   | "fixtures" -> check_fixtures (); 0
   | "oracle" -> check_oracle agda; 0
   | "naming" -> check_naming (); 0
+  | "dependencies" -> check_dependencies (); 0
   | _ -> prerr_endline usage; 2
 
 let () =

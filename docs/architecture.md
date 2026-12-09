@@ -61,6 +61,15 @@ provide an Agda runtime, garbage collector, or dependent type checker.
 
 ## Ownership and allocation
 
+OxCaml modules depend only on the compiler's bundled standard library and runtime.
+Do not add third-party OCaml/opam packages, including convenience containers,
+serialization libraries, concurrency frameworks, or performance shims. Implement
+needed primitives locally with colocated specifications and tests. Bundled
+standard-library modules such as Unix are permitted for developer orchestration.
+The Rust Cranelift dependency graph is an explicit, separate backend boundary.
+Developer tools such as Git, Dune, Agda, and manifest/notice utilities are not
+dependencies of a distributed agx compiler executable.
+
 Start with compact token arrays, immutable snapshots, arena-local identities,
 append-only semantic arenas, and bounded caches. Do not intern entire files in a
 process-global table. Hashes accelerate lookup; equality confirms cache identity.

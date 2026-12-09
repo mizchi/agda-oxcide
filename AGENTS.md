@@ -10,6 +10,9 @@
 - Keep Agda specifications and proofs beside the implementation they describe.
   Do not create a root-level proof directory.
 - Treat performance as a design constraint. Measure before claiming an improvement.
+- Keep OxCaml code free of third-party OCaml/opam dependencies. The bundled
+  standard library and runtime are allowed. Keep the Rust Cranelift bridge and
+  developer-only executables distinct from the production runtime dependency graph.
 - Preserve all source bytes, including trivia and malformed input, in syntax storage.
 - Never accept unsupported syntax, unchecked declarations, or unresolved goals as success.
 - Distinguish specification proofs, executable conformance tests, and end-to-end
