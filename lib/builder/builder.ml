@@ -39,3 +39,13 @@ let append builder source =
   append_slice builder source ~start:0 ~length:(String.length source)
 
 let contents builder = Bytes.sub_string builder.storage 0 builder.used
+
+let append_bytes_slice builder source ~start ~length =
+  if
+    start < 0 || length < 0
+    || start > Bytes.length source
+    || length > Bytes.length source - start
+  then invalid_arg "Builder.append_bytes_slice: invalid byte range";
+  reserve builder length;
+  Bytes.blit source start builder.storage builder.used length;
+  builder.used <- builder.used + length

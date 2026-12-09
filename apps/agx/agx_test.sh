@@ -1,0 +1,47 @@
+#!/bin/sh
+set -eu
+agx=$1
+identity=$2
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT HUP INT TERM
+
+"$agx" --help | grep -q 'Usage: agx check'
+"$agx" --version | grep -q 'agx (development)'
+"$agx" check "$identity" | grep -q '(2 definitions)'
+PATH=/nonexistent "$agx" check "$identity" >"$scratch/standalone"
+grep -q '(2 definitions)' "$scratch/standalone"
+printf 'module M where' >"$scratch/exact.agda"
+"$agx" check --max-bytes 14 "$scratch/exact.agda" >"$scratch/exact"
+
+expect_exit() {
+  expected=$1
+  shift
+  if "$agx" "$@" >"$scratch/output" 2>&1; then
+    echo 'an invalid agx request succeeded' >&2
+    exit 1
+  else
+    actual=$?
+    test "$actual" -eq "$expected"
+  fi
+}
+
+printf 'bad : Set\nbad = Set\n' >"$scratch/bad.agda"
+expect_exit 1 check "$scratch/bad.agda"
+grep -q 'typing: type mismatch' "$scratch/output"
+printf 'goal : Set\ngoal = ?\n' >"$scratch/goal.agda"
+expect_exit 1 check "$scratch/goal.agda"
+grep -q 'unsolved goal' "$scratch/output"
+printf '\377' >"$scratch/invalid.agda"
+expect_exit 1 check "$scratch/invalid.agda"
+grep -q 'lexical: invalid UTF-8' "$scratch/output"
+expect_exit 2 check
+expect_exit 2 unknown
+expect_exit 2 check --max-steps -1 "$identity"
+expect_exit 3 check --max-steps 0 "$identity"
+expect_exit 3 check --max-bytes 1 "$identity"
+printf ' ' >>"$scratch/exact.agda"
+expect_exit 3 check --max-bytes 14 "$scratch/exact.agda"
+expect_exit 4 check "$scratch/missing.agda"
+printf '' | "$agx" check --max-bytes 0 - | grep -q '(0 definitions)'
+printf 'U : Set₁\nU = Set\n' | "$agx" check - | grep -q '(1 definitions)'
+echo 'agx: source checking, stdin, bounded input, diagnostics, and exit statuses passed'

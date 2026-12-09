@@ -46,6 +46,19 @@ let capacity_must_fit_the_limit () =
   invalid_argument (fun () ->
       ignore (Builder.create ~initial_capacity:4 ~limit:3))
 
+let byte_appends_copy_the_input_before_it_changes () =
+  let builder = Builder.create ~initial_capacity:0 ~limit:8 in
+  let input = Bytes.of_string "01234" in
+  Builder.append_bytes_slice builder input ~start:1 ~length:3;
+  Bytes.fill input 0 5 'x';
+  equal_string ~expected:"123" (Builder.contents builder);
+  List.iter
+    (fun (start, length) ->
+      invalid_argument (fun () ->
+          Builder.append_bytes_slice builder input ~start ~length))
+    [ (-1, 1); (0, -1); (1, max_int) ];
+  equal_string ~expected:"123" (Builder.contents builder)
+
 let () =
   run "builder"
     [
@@ -57,4 +70,6 @@ let () =
       case "limit failures preserve contents"
         exceeding_the_limit_leaves_contents_unchanged;
       case "capacity fits the configured limit" capacity_must_fit_the_limit;
+      case "byte appends copy before input mutation"
+        byte_appends_copy_the_input_before_it_changes;
     ]

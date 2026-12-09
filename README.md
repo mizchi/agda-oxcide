@@ -36,7 +36,9 @@ spelling storage and collision chains; incremental queries bound visits and
 dependency depth. These limits refuse work explicitly and preserve completed
 results. Request-wide budgets and cancellation still need to be implemented.
 
-This repository is at the beginning of Phase 1. It is **not yet an Agda compiler**.
+This repository is at the beginning of Phase 1. `agx check` implements an initial
+dependent-function subset, including the owned explicit/implicit identity fixture.
+It is **not yet a full Agda compiler**.
 Package compatibility, self-hosting, and performance superiority have not been
 established. See [the roadmap](docs/roadmap.md) for acceptance criteria and
 [the decision log](docs/logs/0001_foundations.md) for the initial design.
@@ -71,6 +73,16 @@ formatting. For a targeted build, enter `nix develop` and run
 incremental outputs in `_build/`.
 `just toolchain` shows the resolved tools. All of these are development tools.
 Distributed `agx` executables must not require opam, Dune, Nix, Rust, or Agda.
+
+After `just build`, try the native entrypoint directly:
+
+```sh
+_build/default/apps/agx/agx.exe check tests/_fixtures/owned/identity.agda
+```
+
+Use `-` for standard input. Source byte limits, shared kernel work budgets, and
+distinct error exit statuses are documented in [the CLI](apps/agx/README.md).
+Unsupported declarations and unresolved goals fail explicitly.
 
 Use `just bench` to collect benchmark samples and `just profile` to investigate
 heap allocations. See [allocation and timing measurements](docs/performance.md).

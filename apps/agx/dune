@@ -1,0 +1,26 @@
+(executable
+ (name agx)
+ (public_name agx)
+ (modules agx)
+ (modes native)
+ (libraries agx-builder agx-source agx-services.check)
+ (ocamlopt_flags
+  (:standard -O3 -zero-alloc-check all -alert @unsafe_multidomain)))
+
+(rule
+ (alias runtest)
+ (deps agx_test.sh ../../tests/_fixtures/owned/identity.agda)
+ (action
+  (run
+   sh
+   %{dep:agx_test.sh}
+   ./%{exe:agx.exe}
+   %{dep:../../tests/_fixtures/owned/identity.agda})))
+
+(install
+ (section lib)
+ (files agx.agda))
+
+(install
+ (section share)
+ (files ../../LICENSE))
